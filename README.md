@@ -66,6 +66,13 @@ The path will look like: `C:\Program Files (x86)\Steam\steamapps\common\Deadlock
 
 5. Open your game and connect via console `connect localhost:27067`
 
+## Linux development shell
+
+On x86-64 Linux, run `nix develop` for .NET 10, clang tools, and launcher development.
+If you use direnv, run `direnv allow` once to load the shell automatically.
+For the launcher, run `cd launcher`, `bun install --frozen-lockfile`, then `bun run tauri dev`.
+Build the native server with Visual Studio on Windows or through GitHub Actions.
+
 ## Hosting on Linux (Docker)
 
 Deadlock has no Linux server, so the image runs the Windows build under Wine. It needs no Steam

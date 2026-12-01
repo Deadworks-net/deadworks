@@ -2,6 +2,7 @@
 .vs/
 .claude/
 .cursor/
+/.direnv/
 .vscode/
 x64/
 ~AutoRecover.*
