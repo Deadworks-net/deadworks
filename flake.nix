@@ -26,10 +26,12 @@
         packages = [
           pkgs.bun
           pkgs.clang-tools
+          pkgs.desktop-file-utils
           pkgs.dotnet-sdk_10
           pkgs.nodejs
           pkgs.pkg-config
           pkgs.wrapGAppsHook3
+          pkgs.xdg-utils
           rustToolchain
         ];
 
@@ -44,7 +46,11 @@
         shellHook = ''
           export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
           export LD_LIBRARY_PATH="${pkgs.libayatana-appindicator}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-          export XDG_DATA_DIRS="''${GSETTINGS_SCHEMAS_PATH:+$GSETTINGS_SCHEMAS_PATH:}''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+          # Nix saves the caller's value before adding the shell's data paths.
+          if [ -z "''${nix_saved_XDG_DATA_DIRS:-}" ]; then
+            XDG_DATA_DIRS="''${XDG_DATA_DIRS:+$XDG_DATA_DIRS:}/usr/local/share:/usr/share"
+          fi
+          export XDG_DATA_DIRS="''${GSETTINGS_SCHEMAS_PATH:+$GSETTINGS_SCHEMAS_PATH:}$XDG_DATA_DIRS"
         '';
       };
     };
