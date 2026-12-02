@@ -271,7 +271,7 @@
 		},
 		"TraceShape": {
 			"library": "server.dll",
-			"windows": "48 89 54 24 ?? 48 89 4C 24 ?? 55 53 56 57 41 54 41 56 41 57 48 8D AC 24"
+			"windows": "48 89 54 24 ?? 48 89 4C 24 ?? 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? B8"
 		},
 		"CBasePlayerController::ProcessUsercmds": {
 			"library": "server.dll",
@@ -462,10 +462,10 @@
 		"CPlayer_ObserverServices::SetObserverTarget": 28,
 		"CPlayer_ObserverServices::SetObserverMode": 31,
 		// The calls the Refresher item makes on each ability (CCitadel_Modifier_HeroRefresh).
-		"CCitadelBaseAbility::EndCooldown": 273,
-		"CCitadelBaseAbility::UsesCharges": 284,
-		"CCitadelBaseAbility::AddCharges": 286,
-		"CCitadelBaseAbility::GetMaxCharges": 314,
+		"CCitadelBaseAbility::EndCooldown": 274,
+		"CCitadelBaseAbility::UsesCharges": 285,
+		"CCitadelBaseAbility::AddCharges": 287,
+		"CCitadelBaseAbility::GetMaxCharges": 315,
 		"CAI_Navigator::StopMoving": 13,
 		"CAI_BaseNPC::VetoSchedule": 430
 	}
