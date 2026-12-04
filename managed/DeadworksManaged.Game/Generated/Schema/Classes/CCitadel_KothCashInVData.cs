@@ -17,10 +17,6 @@ public static partial class Schema {
 		/// <summary><c>CEmbeddedSubclass&lt;CBaseModifier&gt;</c>.</summary>
 		public CModifierVData? m_AuraModifier => EmbeddedSubclass<CModifierVData>(__m_AuraModifier);
 
-		private static readonly SchemaField __m_ComebackAuraModifier = new("CCitadel_KothCashInVData", "m_ComebackAuraModifier");
-		/// <summary><c>CEmbeddedSubclass&lt;CBaseModifier&gt;</c>.</summary>
-		public CModifierVData? m_ComebackAuraModifier => EmbeddedSubclass<CModifierVData>(__m_ComebackAuraModifier);
-
 		private static readonly SchemaField __m_EndParticleEnemy = new("CCitadel_KothCashInVData", "m_EndParticleEnemy");
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_EndParticleEnemy => GetBufferString(__m_EndParticleEnemy);

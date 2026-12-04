@@ -21,6 +21,18 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_NearPlayerSplitPct { get => Get<float>(__m_NearPlayerSplitPct); set => Set(__m_NearPlayerSplitPct, value); }
 
+		private static readonly SchemaField __m_flTrooperObjectiveDamageBonusEndTime = new("ObjectivesParams_t", "m_flTrooperObjectiveDamageBonusEndTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flTrooperObjectiveDamageBonusEndTime { get => Get<float>(__m_flTrooperObjectiveDamageBonusEndTime); set => Set(__m_flTrooperObjectiveDamageBonusEndTime, value); }
+
+		private static readonly SchemaField __m_flTrooperObjectiveDamageBonusMaxPct = new("ObjectivesParams_t", "m_flTrooperObjectiveDamageBonusMaxPct");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flTrooperObjectiveDamageBonusMaxPct { get => Get<float>(__m_flTrooperObjectiveDamageBonusMaxPct); set => Set(__m_flTrooperObjectiveDamageBonusMaxPct, value); }
+
+		private static readonly SchemaField __m_flTrooperObjectiveDamageBonusStartTime = new("ObjectivesParams_t", "m_flTrooperObjectiveDamageBonusStartTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flTrooperObjectiveDamageBonusStartTime { get => Get<float>(__m_flTrooperObjectiveDamageBonusStartTime); set => Set(__m_flTrooperObjectiveDamageBonusStartTime, value); }
+
 		private static readonly SchemaField __m_nBaseGuardiansGoldKill = new("ObjectivesParams_t", "m_nBaseGuardiansGoldKill");
 		/// <summary><c>int32</c>.</summary>
 		public int m_nBaseGuardiansGoldKill { get => Get<int>(__m_nBaseGuardiansGoldKill); set => Set(__m_nBaseGuardiansGoldKill, value); }

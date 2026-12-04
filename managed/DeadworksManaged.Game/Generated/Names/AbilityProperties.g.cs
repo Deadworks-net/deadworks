@@ -2669,6 +2669,8 @@ public static class AbilityProperties {
 	public const string MinDistance = "MinDistance";
 	/// <summary>On <c>ability_skyrunner_flakshot</c>, <c>citadel_weapon_skyrunner_alt</c>, <c>citadel_weapon_skyrunner_set</c>.</summary>
 	public const string MinEffectiveness = "MinEffectiveness";
+	/// <summary>On <c>ability_icebeam</c>.</summary>
+	public const string MinEffectivenessPercent = "MinEffectivenessPercent";
 	/// <summary>On <c>upgrade_celestial_guidance</c>.</summary>
 	public const string MinHeal = "MinHeal";
 	/// <summary>On <c>ability_werewolf_trackingbomb</c>.</summary>
@@ -2703,7 +2705,7 @@ public static class AbilityProperties {
 	public const string MinSlowAmount = "MinSlowAmount";
 	/// <summary>On <c>citadel_ability_chrono_kinetic_carbine</c>.</summary>
 	public const string MinSlowDuration = "MinSlowDuration";
-	/// <summary>On <c>ability_artist_tether</c>, <c>ability_icebeam</c>.</summary>
+	/// <summary>On <c>ability_artist_tether</c>.</summary>
 	public const string MinSlowPercent = "MinSlowPercent";
 	/// <summary>On <c>ability_wrecking_ball</c>.</summary>
 	public const string MinSpeed = "MinSpeed";
