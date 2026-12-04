@@ -742,7 +742,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_bot_drill_distance = new("citadel_bot_drill_distance");
 	/// <summary>Height in meters the bot drill target flies at. Default <c>8</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_height = new("citadel_bot_drill_height");
-	/// <summary>Heavy melee charge percent at which the Graves bot drill target parries. Default <c>25</c>. Flags: release, replicated, gamedll.</summary>
+	/// <summary>Heavy melee charge percent at which the Graves bot drill target parries. Default <c>50</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_parry_charge_percent = new("citadel_bot_drill_parry_charge_percent");
 	/// <summary>Seconds after landing or finishing an attack before the bot drill target returns to its start. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_reset_delay = new("citadel_bot_drill_reset_delay");
@@ -1690,7 +1690,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_extratime = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_extratime");
 	/// <summary>Default <c>1500</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_gametime = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_gametime");
-	/// <summary>Default <c>30</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	/// <summary>Default <c>20</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_pct = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_pct");
 	/// <summary>Default <c>5</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_behind_nw_pct = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_behind_nw_pct");
@@ -1698,7 +1698,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_extratime = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_extratime");
 	/// <summary>Default <c>600</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_gametime = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_gametime");
-	/// <summary>Default <c>15</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	/// <summary>Default <c>0</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_pct = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_pct");
 	/// <summary>Initial deaht penalty gold for players. Default <c>0</c>. Flags: defensive, developmentonly, replicated, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_player_starting_death_penalty_gold = new("citadel_player_starting_death_penalty_gold");
@@ -1826,7 +1826,7 @@ public static class ConVars {
 	public static readonly GameConVar<Color32> citadel_sat_volume_outline_color = new("citadel_sat_volume_outline_color");
 	/// <summary>Default <c>[255,255,255,255]</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<Color32> citadel_sat_volume_sat_color = new("citadel_sat_volume_sat_color");
-	/// <summary>If enabled, the Thanksgiving parade floats spawn when the match starts. Default <c>True</c>. Flags: release, replicated, gamedll, clientdll.</summary>
+	/// <summary>If enabled, the Thanksgiving parade floats spawn when the match starts. Default <c>False</c>. Flags: release, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_seasonal_thanksgiving = new("citadel_seasonal_thanksgiving");
 	/// <summary>Seconds after a parade float's box is broken before a new one appears on the float. Negative never respawns it. Default <c>180</c>. Flags: developmentonly, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_seasonal_thanksgiving_float_box_respawn_time = new("citadel_seasonal_thanksgiving_float_box_respawn_time");
@@ -1844,11 +1844,11 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_secure_gold_behind_max_bonus = new("citadel_secure_gold_behind_max_bonus");
 	/// <summary>Net worth deficit vs the enemy team's average (fraction of that average) at which the secure rate bonus is maxed. Default <c>0.2</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_behind_max_delta = new("citadel_secure_gold_behind_max_delta");
-	/// <summary>Default <c>1.2</c>. Flags: developmentonly, gamedll.</summary>
+	/// <summary>Default <c>1.28</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_fixed = new("citadel_secure_gold_fixed");
 	/// <summary>Default <c>0.08</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_fixed_growth = new("citadel_secure_gold_fixed_growth");
-	/// <summary>Default <c>0.00375</c>. Flags: developmentonly, gamedll.</summary>
+	/// <summary>Default <c>0.00401</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_percent = new("citadel_secure_gold_percent");
 	/// <summary>Default <c>1</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_rate = new("citadel_secure_gold_rate");

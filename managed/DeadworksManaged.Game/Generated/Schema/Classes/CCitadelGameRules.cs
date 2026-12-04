@@ -281,10 +281,6 @@ public static partial class Schema {
 		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
 		public int m_nKothTrailingBonusGold { get => Get<int>(__m_nKothTrailingBonusGold); set => Set(__m_nKothTrailingBonusGold, value); }
 
-		private static readonly SchemaField __m_nKothTrailingBonusResist = new("CCitadelGameRules", "m_nKothTrailingBonusResist");
-		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
-		public int m_nKothTrailingBonusResist { get => Get<int>(__m_nKothTrailingBonusResist); set => Set(__m_nKothTrailingBonusResist, value); }
-
 		private static readonly SchemaField __m_nKothTrailingTeam = new("CCitadelGameRules", "m_nKothTrailingTeam");
 		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
 		public int m_nKothTrailingTeam { get => Get<int>(__m_nKothTrailingTeam); set => Set(__m_nKothTrailingTeam, value); }
@@ -328,10 +324,6 @@ public static partial class Schema {
 		private static readonly SchemaField __m_pausingPlayerId = new("CCitadelGameRules", "m_pausingPlayerId");
 		/// <summary><c>CPlayerSlot</c>.</summary>
 		public int m_pausingPlayerId { get => Get<int>(__m_pausingPlayerId); set => Set(__m_pausingPlayerId, value); }
-
-		private static readonly SchemaField __m_sGameplayExperiment = new("CCitadelGameRules", "m_sGameplayExperiment");
-		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
-		public string m_sGameplayExperiment => GetString(__m_sGameplayExperiment);
 
 		private static readonly SchemaField __m_tAbandonTriggerEarlyTime = new("CCitadelGameRules", "m_tAbandonTriggerEarlyTime");
 		/// <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>

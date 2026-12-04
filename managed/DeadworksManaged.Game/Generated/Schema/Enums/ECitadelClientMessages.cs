@@ -9,7 +9,6 @@ public static partial class Schema {
 	/// <summary>Schema enum <c>ECitadelClientMessages</c>. <see href="https://deadworks.net/db/schema/server/ECitadelClientMessages">Modding database</see>.</summary>
 	public enum ECitadelClientMessages : uint {
 		CITADEL_CM_MapPing = 1002,
-		CITADEL_CM_PerformanceStats = 1003,
 		CITADEL_CM_PingWheel = 1004,
 		CITADEL_CM_ChatMsg = 1005,
 		CITADEL_CM_PerfReport = 1006,

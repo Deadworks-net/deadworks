@@ -13,5 +13,6 @@ public static partial class Schema {
 		k_EMusicQueue_KothAnnounce = 2,
 		k_EMusicQueue_RejuvDrop = 3,
 		k_EMusicQueue_CorruptedItemShopAnnounce = 4,
+		k_EMusicQueue_RejuvDrop6s = 6,
 	}
 }
