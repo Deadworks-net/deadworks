@@ -176,3 +176,17 @@ enum class EModifierEvent : uint32_t {
     MODIFIER_EVENT_COUNT = 0x6e,
     MODIFIER_EVENT_INVALID = 0xff,
 };
+
+// The VData table a subclass definition belongs to. Lookups by name or hash return null when the scope doesn't match.
+enum class EntitySubclassScope_t : uint32_t {
+    SUBCLASS_SCOPE_NONE = 0xffffffff,
+    SUBCLASS_SCOPE_MISC = 0x0,
+    SUBCLASS_SCOPE_PRECIPITATION = 0x1,
+    SUBCLASS_SCOPE_MODIFIERS = 0x2,
+    SUBCLASS_SCOPE_NPC_UNITS = 0x3,
+    SUBCLASS_SCOPE_MOVER = 0x4,
+    SUBCLASS_SCOPE_ABILITIES = 0x5,
+    SUBCLASS_SCOPE_SCALE_FUNCTIONS = 0x6,
+    SUBCLASS_SCOPE_ECON_ITEMS = 0x7,
+    SUBCLASS_SCOPE_COUNT = 0x8,
+};

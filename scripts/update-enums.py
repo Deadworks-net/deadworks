@@ -61,6 +61,7 @@ ENUMS = [
     {"file": NATIVE + "Enums.hpp", "enum": "ECurrencyType", "game": "ECurrencyType"},
     {"file": NATIVE + "Enums.hpp", "enum": "ECurrencySource", "game": "ECurrencySource"},
     {"file": NATIVE + "Enums.hpp", "enum": "EModifierEvent", "game": "EModifierEvent", "game_names": True},
+    {"file": NATIVE + "Enums.hpp", "enum": "EntitySubclassScope_t", "game": "EntitySubclassScope_t", "game_names": True},
     {"file": NATIVE + "CitadelAbilityVData.hpp", "enum": "ECitadelTargetAbilityEffects", "game": "ECitadelTargetAbilityEffects"},
 ]
 HEROES = {"file": MANAGED + "Heroes.cs", "enum": "Heroes"}

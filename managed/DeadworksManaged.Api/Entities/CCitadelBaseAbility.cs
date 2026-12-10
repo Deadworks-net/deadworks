@@ -97,8 +97,8 @@ public unsafe class CCitadelBaseAbility : CBaseEntity {
 
 			var names = new List<string>(ids.Count);
 			foreach (uint id in ids) {
-				// 4 == SUBCLASS_SCOPE_ABILITIES
-				void* vdata = NativeInterop.LookupVDataByHash(4, id);
+				// Any scope (-1): these are ability ids, and the scope numbers move between builds.
+				void* vdata = NativeInterop.LookupVDataByHash(-1, id);
 				if (vdata != null) names.Add(new CEntitySubclassVDataBase((nint)vdata).Name);
 			}
 			return names;

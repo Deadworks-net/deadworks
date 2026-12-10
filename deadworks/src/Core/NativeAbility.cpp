@@ -13,6 +13,7 @@
 #include "../SDK/CEntitySystem.hpp"
 #include "../SDK/CModifierProperty.hpp"
 #include "../SDK/Core.hpp"
+#include "../SDK/Enums.hpp"
 #include "../SDK/Util.hpp"
 
 #include <entity2/entitynetwork.h>
@@ -35,18 +36,6 @@ using RemoveSlotEntryFn = void(__fastcall *)(void *slotTable, int entryIndex);
 using LookupSubclassDefFn = void *(__fastcall *)(int typeIndex, const char *name);
 
 // --- Modifier system types ---
-
-enum class EntitySubclassScope_t : uint32_t {
-    SUBCLASS_SCOPE_NONE = 0xFFFFFFFF,
-    SUBCLASS_SCOPE_MISC = 0x0,
-    SUBCLASS_SCOPE_PRECIPITATION = 0x1,
-    SUBCLASS_SCOPE_MODIFIERS = 0x2,
-    SUBCLASS_SCOPE_NPC_UNITS = 0x3,
-    SUBCLASS_SCOPE_ABILITIES = 0x4,
-    SUBCLASS_SCOPE_SCALE_FUNCTIONS = 0x5,
-    SUBCLASS_SCOPE_LOOT_TABLES = 0x6,
-    SUBCLASS_SCOPE_COUNT = 0x7,
-};
 
 // CModifierVData is forward-declared in CModifierProperty.hpp
 
@@ -103,7 +92,8 @@ static uint32_t CloneAbilityVDataWithOverrides(
     uint32_t abilityHash,
     const char *const *overrideNames, const float *overrideValues, int32_t overrideCount)
 {
-    auto originalVData = g_Hook_LookupVDataByHash.call<__int64>(4, static_cast<int>(abilityHash));
+    auto originalVData = g_Hook_LookupVDataByHash.call<__int64>(
+        static_cast<int>(EntitySubclassScope_t::SUBCLASS_SCOPE_ABILITIES), static_cast<int>(abilityHash));
     if (!originalVData) {
         g_Log->Warning("CloneVData: ability VData not found for hash 0x{:X}", abilityHash);
         return 0;
