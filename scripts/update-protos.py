@@ -77,13 +77,36 @@ def clone_upstream(dest: Path) -> Path:
 
 # Upstream toggles `[default = 0]` on and off between dumps. It is a no-op
 # (0 is already the implicit proto2 default) so strip it to avoid churn.
-_DEFAULT_ZERO_ONLY = re.compile(r"\s*\[\s*default\s*=\s*0\s*\]")
-_DEFAULT_ZERO_IN_LIST = re.compile(r"(\[[^\]]*?)\s*,?\s*default\s*=\s*0\s*(,\s*)?([^\]]*\])")
+#
+# Since build 6745 the dumps also carry options for Valve's own protoc plugin:
+# `boxed_type` and `synthetic_default` on fields, `additional_includes` on files.
+# Their definitions are not dumped, so stock protoc rejects the files. They only
+# steer Valve's C++ codegen, so strip them too.
+_STRIPPED_FIELD_OPTIONS = {"boxed_type", "synthetic_default"}
+_STRIPPED_FILE_OPTION = re.compile(r"^option\s+additional_includes\s*=[^;]*;[ \t]*\n", re.MULTILINE)
+_BLANK_LINES = re.compile(r"\n{3,}")
+_OPTION_LIST = re.compile(r'\s*\[((?:[^\]"]|"[^"]*")*)\]')
+_OPTION_ITEM = re.compile(r'(?:[^,"]|"[^"]*")+')
 
 
-def strip_default_zero(text: str) -> str:
-    text = _DEFAULT_ZERO_ONLY.sub("", text)
-    return _DEFAULT_ZERO_IN_LIST.sub(lambda m: m.group(1) + m.group(3), text)
+def _is_stripped(option: str) -> bool:
+    name, _, value = (part.strip() for part in option.partition("="))
+    return name in _STRIPPED_FIELD_OPTIONS or (name == "default" and value == "0")
+
+
+def _strip_options(match: re.Match) -> str:
+    options = [option.strip() for option in _OPTION_ITEM.findall(match.group(1))]
+    kept = [option for option in options if not _is_stripped(option)]
+    if len(kept) == len(options):
+        return match.group(0)
+    return f" [{', '.join(kept)}]" if kept else ""
+
+
+def normalize_proto_text(text: str) -> str:
+    text = _STRIPPED_FILE_OPTION.sub("", text)
+    # Upstream never has two blank lines in a row; the removed options leave them.
+    text = _BLANK_LINES.sub("\n\n", text)
+    return _OPTION_LIST.sub(_strip_options, text)
 
 
 def normalize_protos(proto_dir: Path) -> None:
@@ -91,7 +114,7 @@ def normalize_protos(proto_dir: Path) -> None:
     changed = 0
     for proto in sorted(proto_dir.glob("*.proto")):
         original = proto.read_text(encoding="utf-8")
-        normalized = strip_default_zero(original)
+        normalized = normalize_proto_text(original)
         if normalized != original:
             proto.write_text(normalized, encoding="utf-8")
             changed += 1
