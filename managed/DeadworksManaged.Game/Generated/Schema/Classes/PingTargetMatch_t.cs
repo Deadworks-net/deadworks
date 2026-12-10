@@ -25,6 +25,10 @@ public static partial class Schema {
 		/// <summary><c>EPingSubjectSelf_t</c>. Optional. Narrow to the pinging player's own hero, or to anyone but them. Scored above allegiance, so a self row wins over the friendly row that also matches.</summary>
 		public EPingSubjectSelf_t m_eSubjectIsSelf { get => Get<EPingSubjectSelf_t>(__m_eSubjectIsSelf); set => Set(__m_eSubjectIsSelf, value); }
 
+		private static readonly SchemaField __m_eSubjectVisible = new("PingTargetMatch_t", "m_eSubjectVisible");
+		/// <summary><c>EPingTristate_t</c>.</summary>
+		public EPingTristate_t m_eSubjectVisible { get => Get<EPingTristate_t>(__m_eSubjectVisible); set => Set(__m_eSubjectVisible, value); }
+
 		private static readonly SchemaField __m_vecEntityClasses = new("PingTargetMatch_t", "m_vecEntityClasses");
 		/// <summary><c>CUtlVector&lt;Class_T&gt;</c>. Entity classes this row describes. Listing several lets one row cover a family, i.e. all the boss tiers.</summary>
 		public SchemaValueList<Class_T> m_vecEntityClasses => new(this, __m_vecEntityClasses, ListStorage.Vector);

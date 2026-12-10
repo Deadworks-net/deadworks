@@ -381,10 +381,6 @@ public static partial class Schema {
 		/// <summary><c>CTakeDamageResult</c>.</summary>
 		public CTakeDamageResult m_ragdollDamage => Embedded<CTakeDamageResult>(__m_ragdollDamage);
 
-		private static readonly SchemaField __m_sHeroBuildSerialized = new("CCitadelPlayerPawn", "m_sHeroBuildSerialized");
-		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
-		public string m_sHeroBuildSerialized => GetString(__m_sHeroBuildSerialized);
-
 		private static readonly SchemaField __m_sInCombat = new("CCitadelPlayerPawn", "m_sInCombat");
 		/// <summary><c>CCitadelRecentDamage</c>. Networked: a write is sent to clients.</summary>
 		public CCitadelRecentDamage m_sInCombat => Embedded<CCitadelRecentDamage>(__m_sInCombat);

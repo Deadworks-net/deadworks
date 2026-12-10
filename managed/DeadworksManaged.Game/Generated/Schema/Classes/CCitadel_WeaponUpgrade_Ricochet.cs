@@ -12,9 +12,5 @@ public static partial class Schema {
 		internal CCitadel_WeaponUpgrade_Ricochet() { }
 		static CCitadel_WeaponUpgrade_Ricochet ISchemaClass<CCitadel_WeaponUpgrade_Ricochet>.New() => new();
 		static string ISchemaClass<CCitadel_WeaponUpgrade_Ricochet>.NativeName => "CCitadel_WeaponUpgrade_Ricochet";
-
-		private static readonly SchemaField __m_hRicochetModifier = new("CCitadel_WeaponUpgrade_Ricochet", "m_hRicochetModifier");
-		/// <summary><c>CModifierHandleTyped&lt;CCitadel_Modifier_Ricochet_&gt;</c>. No typed mapping yet: read it through its address.</summary>
-		public RawField m_hRicochetModifier => Raw(__m_hRicochetModifier, "CModifierHandleTyped<CCitadel_Modifier_Ricochet_>");
 	}
 }

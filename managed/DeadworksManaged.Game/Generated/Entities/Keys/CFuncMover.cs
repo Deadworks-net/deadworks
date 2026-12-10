@@ -95,5 +95,7 @@ public static partial class Keys {
 		public float? time_to_reach_max_speed { get => GetValue<float>("time_to_reach_max_speed"); set => SetKey("time_to_reach_max_speed", value); }
 		/// <summary><c>float32</c> key <c>time_to_reach_zero_speed</c>, read into <c>CFuncMover.m_flTimeToReachZeroSpeed</c>.</summary>
 		public float? time_to_reach_zero_speed { get => GetValue<float>("time_to_reach_zero_speed"); set => SetKey("time_to_reach_zero_speed", value); }
+		/// <summary><c>float32</c> key <c>transition_orientation_correction_time</c>, read into <c>CFuncMover.m_flTransitionOrientationCorrectionTime</c>.</summary>
+		public float? transition_orientation_correction_time { get => GetValue<float>("transition_orientation_correction_time"); set => SetKey("transition_orientation_correction_time", value); }
 	}
 }

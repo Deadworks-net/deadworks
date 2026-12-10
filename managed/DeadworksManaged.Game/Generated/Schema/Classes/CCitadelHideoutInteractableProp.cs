@@ -50,6 +50,10 @@ public static partial class Schema {
 		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
 		public string m_strInteractLocString => GetString(__m_strInteractLocString);
 
+		private static readonly SchemaField __m_strInteractParticle = new("CCitadelHideoutInteractableProp", "m_strInteractParticle");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strInteractParticle => GetString(__m_strInteractParticle);
+
 		private static readonly SchemaField __m_strOpacityCurveString = new("CCitadelHideoutInteractableProp", "m_strOpacityCurveString");
 		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
 		public string m_strOpacityCurveString => GetString(__m_strOpacityCurveString);

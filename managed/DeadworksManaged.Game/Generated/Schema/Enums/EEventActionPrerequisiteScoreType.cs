@@ -10,5 +10,6 @@ public static partial class Schema {
 	public enum EEventActionPrerequisiteScoreType : uint {
 		Scalar = 0,
 		Automatic = 1,
+		Maximum = 2,
 	}
 }

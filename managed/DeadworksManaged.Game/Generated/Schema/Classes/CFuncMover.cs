@@ -25,6 +25,10 @@ public static partial class Schema {
 		/// <summary><c>CEntityOutputTemplate&lt;CUtlString&gt;</c>. No typed mapping yet: read it through its address.</summary>
 		public RawField m_OnNodePassed => Raw(__m_OnNodePassed, "CEntityOutputTemplate<CUtlString>");
 
+		private static readonly SchemaField __m_OnRemove = new("CFuncMover", "m_OnRemove");
+		/// <summary><c>CEntityIOOutput</c>.</summary>
+		public CEntityIOOutput m_OnRemove => Embedded<CEntityIOOutput>(__m_OnRemove);
+
 		private static readonly SchemaField __m_OnStart = new("CFuncMover", "m_OnStart");
 		/// <summary><c>CEntityIOOutput</c>.</summary>
 		public CEntityIOOutput m_OnStart => Embedded<CEntityIOOutput>(__m_OnStart);
@@ -128,6 +132,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_bStoppedDuringTransition = new("CFuncMover", "m_bStoppedDuringTransition");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bStoppedDuringTransition { get => Get<bool>(__m_bStoppedDuringTransition); set => Set(__m_bStoppedDuringTransition, value); }
+
+		private static readonly SchemaField __m_bTransitionOrientationCorrectionPending = new("CFuncMover", "m_bTransitionOrientationCorrectionPending");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bTransitionOrientationCorrectionPending { get => Get<bool>(__m_bTransitionOrientationCorrectionPending); set => Set(__m_bTransitionOrientationCorrectionPending, value); }
 
 		private static readonly SchemaField __m_eFindFollowMoverStrategy = new("CFuncMover", "m_eFindFollowMoverStrategy");
 		/// <summary><c>CFuncMover::FindFollowMoverStrategy_t</c>.</summary>
@@ -237,6 +245,10 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_flLerpToPositionTargetT { get => Get<float>(__m_flLerpToPositionTargetT); set => Set(__m_flLerpToPositionTargetT, value); }
 
+		private static readonly SchemaField __m_flMoveToT = new("CFuncMover", "m_flMoveToT");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flMoveToT { get => Get<float>(__m_flMoveToT); set => Set(__m_flMoveToT, value); }
+
 		private static readonly SchemaField __m_flPathLocation = new("CFuncMover", "m_flPathLocation");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flPathLocation { get => Get<float>(__m_flPathLocation); set => Set(__m_flPathLocation, value); }
@@ -300,6 +312,14 @@ public static partial class Schema {
 		private static readonly SchemaField __m_flTimeToReachZeroSpeed = new("CFuncMover", "m_flTimeToReachZeroSpeed");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flTimeToReachZeroSpeed { get => Get<float>(__m_flTimeToReachZeroSpeed); set => Set(__m_flTimeToReachZeroSpeed, value); }
+
+		private static readonly SchemaField __m_flTimeTransitionOrientationCorrectionStart = new("CFuncMover", "m_flTimeTransitionOrientationCorrectionStart");
+		/// <summary><c>GameTime_t</c>.</summary>
+		public GameTime m_flTimeTransitionOrientationCorrectionStart { get => Get<GameTime>(__m_flTimeTransitionOrientationCorrectionStart); set => Set(__m_flTimeTransitionOrientationCorrectionStart, value); }
+
+		private static readonly SchemaField __m_flTransitionOrientationCorrectionTime = new("CFuncMover", "m_flTransitionOrientationCorrectionTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flTransitionOrientationCorrectionTime { get => Get<float>(__m_flTransitionOrientationCorrectionTime); set => Set(__m_flTransitionOrientationCorrectionTime, value); }
 
 		private static readonly SchemaField __m_flTransitionSourcePathLocation = new("CFuncMover", "m_flTransitionSourcePathLocation");
 		/// <summary><c>float32</c>.</summary>
@@ -437,9 +457,21 @@ public static partial class Schema {
 		/// <summary><c>int32</c>.</summary>
 		public int m_nReplayingFollowMoverTransitionId { get => Get<int>(__m_nReplayingFollowMoverTransitionId); set => Set(__m_nReplayingFollowMoverTransitionId, value); }
 
+		private static readonly SchemaField __m_nTickDependenciesResolved = new("CFuncMover", "m_nTickDependenciesResolved");
+		/// <summary><c>GameTick_t</c>.</summary>
+		public int m_nTickDependenciesResolved { get => Get<int>(__m_nTickDependenciesResolved); set => Set(__m_nTickDependenciesResolved, value); }
+
 		private static readonly SchemaField __m_nTickMovementRan = new("CFuncMover", "m_nTickMovementRan");
 		/// <summary><c>GameTick_t</c>.</summary>
 		public int m_nTickMovementRan { get => Get<int>(__m_nTickMovementRan); set => Set(__m_nTickMovementRan, value); }
+
+		private static readonly SchemaField __m_qTransitionOrientationCorrection = new("CFuncMover", "m_qTransitionOrientationCorrection");
+		/// <summary><c>Quaternion</c>.</summary>
+		public Quaternion m_qTransitionOrientationCorrection { get => Get<Quaternion>(__m_qTransitionOrientationCorrection); set => Set(__m_qTransitionOrientationCorrection, value); }
+
+		private static readonly SchemaField __m_qTransitionOrientationCorrectionApplied = new("CFuncMover", "m_qTransitionOrientationCorrectionApplied");
+		/// <summary><c>Quaternion</c>.</summary>
+		public Quaternion m_qTransitionOrientationCorrectionApplied { get => Get<Quaternion>(__m_qTransitionOrientationCorrectionApplied); set => Set(__m_qTransitionOrientationCorrectionApplied, value); }
 
 		private static readonly SchemaField __m_qTransitionSourceOrientation = new("CFuncMover", "m_qTransitionSourceOrientation");
 		/// <summary><c>Quaternion</c>.</summary>
@@ -464,6 +496,9 @@ public static partial class Schema {
 		private static readonly SchemaField __m_vecTransitionHistory = new("CFuncMover", "m_vecTransitionHistory");
 		/// <summary><c>CUtlVector&lt;FuncMoverTransitionRecord_t&gt;</c>.</summary>
 		public SchemaObjectList<FuncMoverTransitionRecord_t> m_vecTransitionHistory => new(this, __m_vecTransitionHistory, ListStorage.Vector);
+
+		/// <summary>The data entry this was created from, as <see cref="CFuncMoverVData"/>, or null if it has none.</summary>
+		public CFuncMoverVData? VData => SubclassVData<CFuncMoverVData>();
 
 		/// <summary>Fires the <c>ClearFollowMoverEntity</c> input.</summary>
 		public void InputClearFollowMoverEntity() => FireInput("ClearFollowMoverEntity");
@@ -524,6 +559,9 @@ public static partial class Schema {
 
 		/// <summary>Fires the <c>SetSpeedImmediate</c> input.</summary>
 		public void InputSetSpeedImmediate(float value) => FireInput("SetSpeedImmediate", Spawner.InputText(value));
+
+		/// <summary>Fires the <c>SetT</c> input. Snap the mover to the given T value on its path.</summary>
+		public void InputSetT(float value) => FireInput("SetT", Spawner.InputText(value));
 
 		/// <summary>Fires the <c>SetTimeToBlendToNewOrientation</c> input.</summary>
 		public void InputSetTimeToBlendToNewOrientation(float value) => FireInput("SetTimeToBlendToNewOrientation", Spawner.InputText(value));

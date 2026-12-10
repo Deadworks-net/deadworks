@@ -1067,6 +1067,8 @@ public static class Inputs {
 		public const string SetSpeed = "SetSpeed";
 		/// <summary>Takes <c>float</c>.</summary>
 		public const string SetSpeedImmediate = "SetSpeedImmediate";
+		/// <summary>Takes <c>float flT</c>. Snap the mover to the given T value on its path.</summary>
+		public const string SetT = "SetT";
 		/// <summary>Takes <c>float</c>.</summary>
 		public const string SetTimeToBlendToNewOrientation = "SetTimeToBlendToNewOrientation";
 		/// <summary>Takes <c>float</c>.</summary>

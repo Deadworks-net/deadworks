@@ -32,5 +32,9 @@ public static partial class Schema {
 		private static readonly SchemaField __m_bRare = new("ItemDraftOption_t", "m_bRare");
 		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
 		public bool m_bRare { get => Get<bool>(__m_bRare); set => Set(__m_bRare, value); }
+
+		private static readonly SchemaField __m_eType = new("ItemDraftOption_t", "m_eType");
+		/// <summary><c>EItemDraftOptionType</c>. Networked: a write is sent to clients.</summary>
+		public EItemDraftOptionType m_eType { get => Get<EItemDraftOptionType>(__m_eType); set => Set(__m_eType, value); }
 	}
 }

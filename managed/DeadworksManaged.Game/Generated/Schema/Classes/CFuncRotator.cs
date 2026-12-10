@@ -45,6 +45,14 @@ public static partial class Schema {
 		/// <summary><c>QAngle</c>.</summary>
 		public Vector3 m_angLastWrittenLocal { get => Get<Vector3>(__m_angLastWrittenLocal); set => Set(__m_angLastWrittenLocal, value); }
 
+		private static readonly SchemaField __m_bIsImGuiEntTextLogging = new("CFuncRotator", "m_bIsImGuiEntTextLogging");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bIsImGuiEntTextLogging { get => Get<bool>(__m_bIsImGuiEntTextLogging); set => Set(__m_bIsImGuiEntTextLogging, value); }
+
+		private static readonly SchemaField __m_bIsImGuiLogging = new("CFuncRotator", "m_bIsImGuiLogging");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bIsImGuiLogging { get => Get<bool>(__m_bIsImGuiLogging); set => Set(__m_bIsImGuiLogging, value); }
+
 		private static readonly SchemaField __m_bIsRotating = new("CFuncRotator", "m_bIsRotating");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bIsRotating { get => Get<bool>(__m_bIsRotating); set => Set(__m_bIsRotating, value); }
@@ -144,6 +152,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_iszStopSound = new("CFuncRotator", "m_iszStopSound");
 		/// <summary><c>CGameSoundEventName</c>.</summary>
 		public string m_iszStopSound => GetString(__m_iszStopSound);
+
+		private static readonly SchemaField __m_nTickDependenciesResolved = new("CFuncRotator", "m_nTickDependenciesResolved");
+		/// <summary><c>GameTick_t</c>.</summary>
+		public int m_nTickDependenciesResolved { get => Get<int>(__m_nTickDependenciesResolved); set => Set(__m_nTickDependenciesResolved, value); }
 
 		private static readonly SchemaField __m_nTickRotateRan = new("CFuncRotator", "m_nTickRotateRan");
 		/// <summary><c>GameTick_t</c>.</summary>

@@ -17,6 +17,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
 		public bool m_bAttackParried { get => Get<bool>(__m_bAttackParried); set => Set(__m_bAttackParried, value); }
 
+		private static readonly SchemaField __m_flParryActiveTime = new("CCitadel_Ability_MeleeParry", "m_flParryActiveTime");
+		/// <summary><c>float32</c>. Networked: a write is sent to clients.</summary>
+		public float m_flParryActiveTime { get => Get<float>(__m_flParryActiveTime); set => Set(__m_flParryActiveTime, value); }
+
 		private static readonly SchemaField __m_flParryStartTime = new("CCitadel_Ability_MeleeParry", "m_flParryStartTime");
 		/// <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
 		public GameTime m_flParryStartTime { get => Get<GameTime>(__m_flParryStartTime); set => Set(__m_flParryStartTime, value); }

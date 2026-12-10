@@ -391,6 +391,9 @@ public static class ConCommands {
 	/// <summary>Restore the unit under your crosshair to full health. Flags: cheat, release, gamedll.</summary>
 	public static void citadel_heal_target(string arguments = "") => Run("citadel_heal_target", arguments);
 
+	/// <summary>Explode the nearest hideout ball as if you'd dropped a run of &lt;juggles&gt;, without shattering it. Usage: citadel_hideout_ball_explode &lt;juggles&gt; [nodamage]. Flags: cheat, gamedll.</summary>
+	public static void citadel_hideout_ball_explode(string arguments = "") => Run("citadel_hideout_ball_explode", arguments);
+
 	/// <summary>citadel_increment_killstreak [player_slot] [first_blood]. Flags: defensive, developmentonly, gamedll.</summary>
 	public static void citadel_increment_killstreak(string arguments = "") => Run("citadel_increment_killstreak", arguments);
 
@@ -579,6 +582,9 @@ public static class ConCommands {
 
 	/// <summary>Show precache info (client). Flags: defensive, developmentonly.</summary>
 	public static void cl_precacheinfo(string arguments = "") => Run("cl_precacheinfo", arguments);
+
+	/// <summary>Print client spawn group and manifest counts. Pass 'loading' to list groups still loading. Flags: developmentonly.</summary>
+	public static void cl_spawngroup_stats(string arguments = "") => Run("cl_spawngroup_stats", arguments);
 
 	/// <summary>Spew serializers. Flags: cheat.</summary>
 	public static void cl_spewserializers(string arguments = "") => Run("cl_spewserializers", arguments);
@@ -2763,6 +2769,9 @@ public static class ConCommands {
 
 	/// <summary>print soundscapes. Flags: cheat, gamedll.</summary>
 	public static void sv_soundscape_printdebuginfo(string arguments = "") => Run("sv_soundscape_printdebuginfo", arguments);
+
+	/// <summary>Print server spawn group and manifest counts. Pass 'loading' to list groups still loading. Flags: developmentonly.</summary>
+	public static void sv_spawngroup_stats(string arguments = "") => Run("sv_spawngroup_stats", arguments);
 
 	/// <summary>Spew serializer meta. Flags: cheat.</summary>
 	public static void sv_spewmeta(string arguments = "") => Run("sv_spewmeta", arguments);

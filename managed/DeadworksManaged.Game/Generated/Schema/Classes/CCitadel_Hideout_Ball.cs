@@ -13,6 +13,14 @@ public static partial class Schema {
 		static CCitadel_Hideout_Ball ISchemaClass<CCitadel_Hideout_Ball>.New() => new();
 		static string ISchemaClass<CCitadel_Hideout_Ball>.NativeName => "CCitadel_Hideout_Ball";
 
+		private static readonly SchemaField __m_bJuggleRunActive = new("CCitadel_Hideout_Ball", "m_bJuggleRunActive");
+		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+		public bool m_bJuggleRunActive { get => Get<bool>(__m_bJuggleRunActive); set => Set(__m_bJuggleRunActive, value); }
+
+		private static readonly SchemaField __m_nApexCount = new("CCitadel_Hideout_Ball", "m_nApexCount");
+		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+		public int m_nApexCount { get => Get<int>(__m_nApexCount); set => Set(__m_nApexCount, value); }
+
 		/// <summary>The data entry this was created from, as <see cref="CCitadel_Hideout_BallVData"/>, or null if it has none.</summary>
 		public CCitadel_Hideout_BallVData? VData => SubclassVData<CCitadel_Hideout_BallVData>();
 	}

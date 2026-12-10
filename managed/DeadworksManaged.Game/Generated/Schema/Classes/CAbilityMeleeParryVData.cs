@@ -61,6 +61,10 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_flBossVictimNoMeleeTime { get => Get<float>(__m_flBossVictimNoMeleeTime); set => Set(__m_flBossVictimNoMeleeTime, value); }
 
+		private static readonly SchemaField __m_flHoldExtensionTime = new("CAbilityMeleeParryVData", "m_flHoldExtensionTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flHoldExtensionTime { get => Get<float>(__m_flHoldExtensionTime); set => Set(__m_flHoldExtensionTime, value); }
+
 		private static readonly SchemaField __m_flMashProtectTime = new("CAbilityMeleeParryVData", "m_flMashProtectTime");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flMashProtectTime { get => Get<float>(__m_flMashProtectTime); set => Set(__m_flMashProtectTime, value); }

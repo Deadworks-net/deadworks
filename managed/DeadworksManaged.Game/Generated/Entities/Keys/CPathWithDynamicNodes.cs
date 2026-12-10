@@ -9,6 +9,8 @@ namespace DeadworksManaged.Game;
 public static partial class Keys {
 	/// <summary>Spawn key values of entities with the <c>CPathWithDynamicNodes</c> datamap.</summary>
 	public class CPathWithDynamicNodes : CPathSimple {
+		/// <summary><c>boolean</c> key <c>always_reevaluate_path</c>, read into <c>CPathWithDynamicNodes.m_bAlwaysReevaluateSpline</c>.</summary>
+		public bool? always_reevaluate_path { get => GetValue<bool>("always_reevaluate_path"); set => SetKey("always_reevaluate_path", value); }
 		/// <summary><c>int32</c> key <c>preferred_direction</c>, read into <c>CPathWithDynamicNodes.m_eDesiredDirection</c>.</summary>
 		public Schema.DirectionAlongSimplePath_t? preferred_direction { get => GetValue<Schema.DirectionAlongSimplePath_t>("preferred_direction"); set => SetKey("preferred_direction", value); }
 	}

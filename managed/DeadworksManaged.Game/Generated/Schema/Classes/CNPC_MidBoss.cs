@@ -13,6 +13,10 @@ public static partial class Schema {
 		static CNPC_MidBoss ISchemaClass<CNPC_MidBoss>.New() => new();
 		static string ISchemaClass<CNPC_MidBoss>.NativeName => "CNPC_MidBoss";
 
+		private static readonly SchemaField __m_bHasPlayedLowHealthSound = new("CNPC_MidBoss", "m_bHasPlayedLowHealthSound");
+		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+		public bool m_bHasPlayedLowHealthSound { get => Get<bool>(__m_bHasPlayedLowHealthSound); set => Set(__m_bHasPlayedLowHealthSound, value); }
+
 		/// <summary>The data entry this was created from, as <see cref="CNPC_MidBossVData"/>, or null if it has none.</summary>
 		public new CNPC_MidBossVData? VData => SubclassVData<CNPC_MidBossVData>();
 	}

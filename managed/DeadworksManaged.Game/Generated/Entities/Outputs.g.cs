@@ -366,6 +366,7 @@ public static class Outputs {
 		public const string OnMovementEnd = "OnMovementEnd";
 		/// <summary>Takes <c>string</c>.</summary>
 		public const string OnNodePassed = "OnNodePassed";
+		public const string OnRemove = "OnRemove";
 		public const string OnStart = "OnStart";
 		public const string OnStartForward = "OnStartForward";
 		public const string OnStartReverse = "OnStartReverse";
