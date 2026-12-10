@@ -360,6 +360,10 @@ public enum EModifierState : ushort {
 	HasEatcandyAbility = 0x161,
 	NearHalloweenCauldron = 0x162,
 	LowHealthTarget = 0x163,
-	Count = 0x164,
+	ScreenWhiteout = 0x164,
+	AltFireDisabled = 0x165,
+	HideoutViewing = 0x166,
+	HideoutViewingFireplace = 0x167,
+	Count = 0x168,
 	Invalid = 0xFFFF,
 }
