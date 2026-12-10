@@ -10,4 +10,5 @@ public enum ECitadelMatchMode : uint {
 	Tutorial = 0x6,
 	HeroLabs = 0x7,
 	Calibration = 0x8,
+	DevMM1 = 0x9,
 }

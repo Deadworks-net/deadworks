@@ -52,6 +52,7 @@ public enum TakeDamageFlags : ulong {
 	TooLow = 0x200000000000,
 	SuppressCritResistance = 0x400000000000,
 	SkyrunnerRicochet = 0x800000000000,
+	GuaranteedProc = 0x1000000000000,
 	VampirebatLovebiteProc = 0x1000000000000,
 	LuckyShot = 0x2000000000000,
 	DoNotSplitShot = 0x4000000000000,
