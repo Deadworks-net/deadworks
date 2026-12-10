@@ -17,5 +17,6 @@ public static partial class Schema {
 		k_ECitadelMatchMode_Tutorial = 6,
 		k_ECitadelMatchMode_HeroLabs = 7,
 		k_ECitadelMatchMode_NewPlayerPlacement = 8,
+		k_ECitadelMatchMode_DevMM1 = 9,
 	}
 }

@@ -13,6 +13,10 @@ public static partial class Schema {
 		static CPathWithDynamicNodes ISchemaClass<CPathWithDynamicNodes>.New() => new();
 		static string ISchemaClass<CPathWithDynamicNodes>.NativeName => "CPathWithDynamicNodes";
 
+		private static readonly SchemaField __m_bAlwaysReevaluateSpline = new("CPathWithDynamicNodes", "m_bAlwaysReevaluateSpline");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bAlwaysReevaluateSpline { get => Get<bool>(__m_bAlwaysReevaluateSpline); set => Set(__m_bAlwaysReevaluateSpline, value); }
+
 		private static readonly SchemaField __m_bIgnoreParentRotation = new("CPathWithDynamicNodes", "m_bIgnoreParentRotation");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bIgnoreParentRotation { get => Get<bool>(__m_bIgnoreParentRotation); set => Set(__m_bIgnoreParentRotation, value); }

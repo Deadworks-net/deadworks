@@ -233,6 +233,8 @@ public static class ModifierNames {
 	public const string ability_deadpack_flamethrower__firerate_buff = "ability_deadpack_flamethrower/firerate_buff";
 	/// <summary>Class <c>modifier_deadpack_flamethrower_resist_reduction</c>.</summary>
 	public const string ability_deadpack_flamethrower__resist_reduction = "ability_deadpack_flamethrower/resist_reduction";
+	/// <summary>Class <c>modifier_deadpack_shoot_sound</c>.</summary>
+	public const string ability_deadpack_primary_weapon_charge__modifier_deadpack_shoot_sound = "ability_deadpack_primary_weapon_charge/modifier_deadpack_shoot_sound";
 	/// <summary>Class <c>modifier_hero_gravity</c>.</summary>
 	public const string ability_deadpack_primary_weapon_charge__modifier_hero_gravity = "ability_deadpack_primary_weapon_charge/modifier_hero_gravity";
 	/// <summary>Class <c>modifier_deadpack_rocketselfjump</c>.</summary>
@@ -449,6 +451,8 @@ public static class ModifierNames {
 	public const string ability_frank_painaura__painaura = "ability_frank_painaura/painaura";
 	/// <summary>Class <c>modifier_frank_painaura_target</c>.</summary>
 	public const string ability_frank_painaura__painauradebuff = "ability_frank_painaura/painauradebuff";
+	/// <summary>Class <c>modifier_frank_revive_cooldown_buff</c>.</summary>
+	public const string ability_frank_revive__buff_when_revive_on_cooldown = "ability_frank_revive/buff_when_revive_on_cooldown";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string ability_frank_revive__dashslow = "ability_frank_revive/dashslow";
 	/// <summary>Class <c>modifier_frank_reviving</c>.</summary>
@@ -1447,6 +1451,8 @@ public static class ModifierNames {
 	public const string citadel_ability_sticky_bomb__modifier_citadel_sticky_bomb_on_ground = "citadel_ability_sticky_bomb/modifier_citadel_sticky_bomb_on_ground";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string citadel_ability_sticky_bomb__modifier_citadel_sticky_bomb_self_buff = "citadel_ability_sticky_bomb/modifier_citadel_sticky_bomb_self_buff";
+	/// <summary>Class <c>modifier_sticky_bomb_bonus_damage</c>.</summary>
+	public const string citadel_ability_sticky_bomb__modifier_sticky_bomb_bonus_damage = "citadel_ability_sticky_bomb/modifier_sticky_bomb_bonus_damage";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>
 	public const string citadel_ability_stomp__debuff_modifier = "citadel_ability_stomp/debuff_modifier";
 	/// <summary>Class <c>modifier_stomp_debuff</c>.</summary>
@@ -1928,6 +1934,8 @@ public static class ModifierNames {
 	public const string modifier_citadel_trooper_in_enemy_base_resist = "modifier_citadel_trooper_in_enemy_base_resist";
 	/// <summary>Class <c>modifier_citadel_unstick</c>.</summary>
 	public const string modifier_citadel_unstick = "modifier_citadel_unstick";
+	/// <summary>Class <c>modifier_citadel_hideout_viewing</c>.</summary>
+	public const string modifier_citadel_viewing_fireplace = "modifier_citadel_viewing_fireplace";
 	/// <summary>Class <c>modifier_combat_status</c>.</summary>
 	public const string modifier_combat_status = "modifier_combat_status";
 	/// <summary>Class <c>modifier_combat_status_bullet_hit</c>.</summary>
@@ -1964,6 +1972,8 @@ public static class ModifierNames {
 	public const string modifier_hero_upgrade_bonuses = "modifier_hero_upgrade_bonuses";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string modifier_hide_health = "modifier_hide_health";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string modifier_hideout_snow_run = "modifier_hideout_snow_run";
 	/// <summary>Class <c>modifier_base_aura</c>.</summary>
 	public const string modifier_idol_pickup_aura = "modifier_idol_pickup_aura";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2418,6 +2428,8 @@ public static class ModifierNames {
 	public const string upgrade_ethereal_bullets__modifier_intrinsic_base = "upgrade_ethereal_bullets/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_express_shot__express_shot_stats = "upgrade_express_shot/express_shot_stats";
+	/// <summary>Class <c>modifier_express_shot_intrinsic</c>.</summary>
+	public const string upgrade_express_shot__modifier_express_shot_intrinsic = "upgrade_express_shot/modifier_express_shot_intrinsic";
 	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
 	public const string upgrade_express_shot__notification = "upgrade_express_shot/notification";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
@@ -2684,6 +2696,8 @@ public static class ModifierNames {
 	public const string upgrade_mystic_regeneration__notification = "upgrade_mystic_regeneration/notification";
 	/// <summary>Class <c>modifier_mystic_reverb_explosion</c>.</summary>
 	public const string upgrade_mystic_reverb__modifier_mystic_reverb_explosion = "upgrade_mystic_reverb/modifier_mystic_reverb_explosion";
+	/// <summary>Class <c>modifier_mystic_reverb_lifesteal</c>.</summary>
+	public const string upgrade_mystic_reverb__modifier_mystic_reverb_lifesteal = "upgrade_mystic_reverb/modifier_mystic_reverb_lifesteal";
 	/// <summary>Class <c>modifier_mystic_reverb_proc</c>.</summary>
 	public const string upgrade_mystic_reverb__modifier_mystic_reverb_proc = "upgrade_mystic_reverb/modifier_mystic_reverb_proc";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>

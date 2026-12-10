@@ -109,6 +109,10 @@ public static partial class Schema {
 		/// <summary><c>GameTime_t</c>. Networked: a write is sent to clients. Wrapped by <c>CCitadelBaseAbility.CooldownStart</c> in DeadworksManaged.Api.</summary>
 		public GameTime m_flCooldownStart { get => Get<GameTime>(__m_flCooldownStart); set => Set(__m_flCooldownStart, value); }
 
+		private static readonly SchemaField __m_flDeferredCooldownStart = new("CCitadelBaseAbility", "m_flDeferredCooldownStart");
+		/// <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
+		public GameTime m_flDeferredCooldownStart { get => Get<GameTime>(__m_flDeferredCooldownStart); set => Set(__m_flDeferredCooldownStart, value); }
+
 		private static readonly SchemaField __m_flMovementControlActiveTime = new("CCitadelBaseAbility", "m_flMovementControlActiveTime");
 		/// <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
 		public GameTime m_flMovementControlActiveTime { get => Get<GameTime>(__m_flMovementControlActiveTime); set => Set(__m_flMovementControlActiveTime, value); }

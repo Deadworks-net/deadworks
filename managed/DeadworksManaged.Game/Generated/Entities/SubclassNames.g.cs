@@ -88,6 +88,10 @@ public static class SubclassNames {
 	/// <summary>A <c>citadel_breakable_prop_hideout</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_tough_crate_hideout = "citadel_breakable_prop_tough_crate_hideout";
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_breakable_prop_tough_crate_xmaspresent = "citadel_breakable_prop_tough_crate_xmaspresent";
+	/// <summary>A <c>citadel_breakable_prop_hideout</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_breakable_prop_tough_crate_xmaspresent_hideout = "citadel_breakable_prop_tough_crate_xmaspresent_hideout";
+	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_vase = "citadel_breakable_prop_vase";
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_wooden_crate = "citadel_breakable_prop_wooden_crate";
@@ -131,6 +135,8 @@ public static class SubclassNames {
 	public const string citadel_item_powerup_spawner_bounty_runes = "citadel_item_powerup_spawner_bounty_runes";
 	/// <summary>A <c>citadel_koth_cashin</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_koth_cashin = "citadel_koth_cashin";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_new_years_fireworks = "citadel_new_years_fireworks";
 	/// <summary>A <c>citadel_pickup</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_pickup_base = "citadel_pickup_base";
 	/// <summary>A <c>citadel_pickup_spawner</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -305,6 +311,32 @@ public static class SubclassNames {
 	public const string neutral_underground_strong = "neutral_underground_strong";
 	/// <summary>A <c>npc_trooper_neutral</c>, from <c>scripts/npc_units.vdata</c>.</summary>
 	public const string neutral_underground_weak = "neutral_underground_weak";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_chinatown_lower_random = "new_years_fireworks_chinatown_lower_random";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_chinatown_random = "new_years_fireworks_chinatown_random";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_choreo_chinatown = "new_years_fireworks_choreo_chinatown";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_choreo_example = "new_years_fireworks_choreo_example";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_empty = "new_years_fireworks_empty";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random = "new_years_fireworks_random";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_105 = "new_years_fireworks_random_105";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_bigboy = "new_years_fireworks_random_bigboy";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_finale = "new_years_fireworks_random_finale";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_hideout_110 = "new_years_fireworks_random_hideout_110";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_hideout_80 = "new_years_fireworks_random_hideout_80";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_hideout_finale = "new_years_fireworks_random_hideout_finale";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_sphere_burst = "new_years_fireworks_random_sphere_burst";
 	/// <summary>A <c>npc_barrack_boss</c>, from <c>scripts/npc_units.vdata</c>.</summary>
 	public const string npc_barrack_boss = "npc_barrack_boss";
 	/// <summary>A <c>npc_barrack_boss</c>, from <c>scripts/npc_units.vdata</c>.</summary>

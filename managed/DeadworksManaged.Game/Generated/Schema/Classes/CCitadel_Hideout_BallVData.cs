@@ -14,7 +14,7 @@ public static partial class Schema {
 		static string ISchemaClass<CCitadel_Hideout_BallVData>.NativeName => "CCitadel_Hideout_BallVData";
 
 		private static readonly SchemaField __fl_MaxExtraGravityScale = new("CCitadel_Hideout_BallVData", "fl_MaxExtraGravityScale");
-		/// <summary><c>float32</c>. The more difficult we get, the higher the gravity. So if this is 0.25, gravity multiplier will be 1 + 1.5.</summary>
+		/// <summary><c>float32</c>. The more difficult we get, the more random the gravity after each apex. So if this is 0.5, gravity multiplier will be random[1..1.5] when at max difficulty.</summary>
 		public float fl_MaxExtraGravityScale { get => Get<float>(__fl_MaxExtraGravityScale); set => Set(__fl_MaxExtraGravityScale, value); }
 
 		private static readonly SchemaField __m_AmbientParticle = new("CCitadel_Hideout_BallVData", "m_AmbientParticle");
@@ -29,21 +29,85 @@ public static partial class Schema {
 		/// <summary><c>CPiecewiseCurve</c>. Keep the player on their feet by adding more of a degree of randomness the more the juggle count goes up. No typed mapping yet: read it through its address.</summary>
 		public RawField m_ConsecutiveJugglesVsRandomness => Raw(__m_ConsecutiveJugglesVsRandomness, "CPiecewiseCurve");
 
+		private static readonly SchemaField __m_ExplosionDamageVsJuggles = new("CCitadel_Hideout_BallVData", "m_ExplosionDamageVsJuggles");
+		/// <summary><c>CPiecewiseCurve</c>. Explosion pure damage by juggle count at a shattering drop, from Explosion Damage From Juggles on. Credited to the juggler and hits every hero in line of sight, juggler included. Evaluated clamped; 0 means no damage. Juggles Required To Begin Juggle Run decides when it explodes, and a radius of 0 means no explosion. No typed mapping yet: read it through its address.</summary>
+		public RawField m_ExplosionDamageVsJuggles => Raw(__m_ExplosionDamageVsJuggles, "CPiecewiseCurve");
+
+		private static readonly SchemaField __m_ExplosionKnockbackVsJuggles = new("CCitadel_Hideout_BallVData", "m_ExplosionKnockbackVsJuggles");
+		/// <summary><c>CPiecewiseCurve</c>. Knockback speed by juggle count at the drop. Evaluated clamped. Every hero the blast damages, juggler and teammates included, is launched at this speed both upward and away from the blast. No typed mapping yet: read it through its address.</summary>
+		public RawField m_ExplosionKnockbackVsJuggles => Raw(__m_ExplosionKnockbackVsJuggles, "CPiecewiseCurve");
+
+		private static readonly SchemaField __m_ExplosionParticle = new("CCitadel_Hideout_BallVData", "m_ExplosionParticle");
+		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Particle CP0: ball position. CP1 x: explosion radius. CP3 x: difficulty 0..1, y: number of juggles, z: explosion damage. CP4: juggle tier color.</summary>
+		public string m_ExplosionParticle => GetBufferString(__m_ExplosionParticle);
+
+		private static readonly SchemaField __m_ExplosionRadiusVsJuggles = new("CCitadel_Hideout_BallVData", "m_ExplosionRadiusVsJuggles");
+		/// <summary><c>CPiecewiseCurve</c>. Explosion radius by juggle count at the drop. Evaluated clamped. No typed mapping yet: read it through its address.</summary>
+		public RawField m_ExplosionRadiusVsJuggles => Raw(__m_ExplosionRadiusVsJuggles, "CPiecewiseCurve");
+
 		private static readonly SchemaField __m_ForceVSCameraPitch = new("CCitadel_Hideout_BallVData", "m_ForceVSCameraPitch");
 		/// <summary><c>CPiecewiseCurve</c>. Looking at your feet vs looking at the horizon creates a multiplier to the kick - aim up to lob/shoot, aim down to dribble. No typed mapping yet: read it through its address.</summary>
 		public RawField m_ForceVSCameraPitch => Raw(__m_ForceVSCameraPitch, "CPiecewiseCurve");
 
-		private static readonly SchemaField __m_JuggleRunEnded = new("CCitadel_Hideout_BallVData", "m_JuggleRunEnded");
-		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Plays when the juggle run ends (the ball touches a ground surface). This is not the same as contact sounds. It's a gameplay event.</summary>
-		public string m_JuggleRunEnded => GetBufferString(__m_JuggleRunEnded);
+		private static readonly SchemaField __m_JuggleBallRenderAttributesReset = new("CCitadel_Hideout_BallVData", "m_JuggleBallRenderAttributesReset");
+		/// <summary><c>CUtlVector&lt;JuggleBallRenderAttr_t&gt;</c>. Material attributes applied on spawn and whenever a juggle run ends.</summary>
+		public SchemaObjectList<JuggleBallRenderAttr_t> m_JuggleBallRenderAttributesReset => new(this, __m_JuggleBallRenderAttributesReset, ListStorage.Vector);
+
+		private static readonly SchemaField __m_JuggleBallRenderFloatsReset = new("CCitadel_Hideout_BallVData", "m_JuggleBallRenderFloatsReset");
+		/// <summary><c>CUtlVector&lt;JuggleBallRenderFloat_t&gt;</c>. Single float material attributes applied on spawn and whenever a juggle run ends.</summary>
+		public SchemaObjectList<JuggleBallRenderFloat_t> m_JuggleBallRenderFloatsReset => new(this, __m_JuggleBallRenderFloatsReset, ListStorage.Vector);
+
+		private static readonly SchemaField __m_JuggleBodyBounceParticle = new("CCitadel_Hideout_BallVData", "m_JuggleBodyBounceParticle");
+		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Played where the ball bounces off a player during a juggle run, to match the melee hit fx.</summary>
+		public string m_JuggleBodyBounceParticle => GetBufferString(__m_JuggleBodyBounceParticle);
+
+		private static readonly SchemaField __m_JuggleRaysThresholds = new("CCitadel_Hideout_BallVData", "m_JuggleRaysThresholds");
+		/// <summary><c>CUtlVector&lt;JuggleRaysThreshold_t&gt;</c>. When a run hits one of these juggle counts, its particle plays on the ball and the previous one is killed immediately.</summary>
+		public SchemaObjectList<JuggleRaysThreshold_t> m_JuggleRaysThresholds => new(this, __m_JuggleRaysThresholds, ListStorage.Vector);
+
+		private static readonly SchemaField __m_JuggleRunEndParticle = new("CCitadel_Hideout_BallVData", "m_JuggleRunEndParticle");
+		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Played where a begun run (at least Juggles Required To Begin Juggle Run) lands with an explosion that deals no damage (below Explosion Damage From Juggles). Particle CP0: ball position. CP3 x: difficulty 0..1, y: number of juggles.</summary>
+		public string m_JuggleRunEndParticle => GetBufferString(__m_JuggleRunEndParticle);
+
+		private static readonly SchemaField __m_ResetMaterialGroup = new("CCitadel_Hideout_BallVData", "m_ResetMaterialGroup");
+		/// <summary><c>CModelMaterialGroupName</c>. Material group applied on spawn and whenever a juggle run ends.</summary>
+		public string m_ResetMaterialGroup => GetString(__m_ResetMaterialGroup);
+
+		private static readonly SchemaField __m_bJuggleMinigame = new("CCitadel_Hideout_BallVData", "m_bJuggleMinigame");
+		/// <summary><c>bool</c>. Hideout only. When off the ball never starts a juggle run, so none of the minigame below applies.</summary>
+		public bool m_bJuggleMinigame { get => Get<bool>(__m_bJuggleMinigame); set => Set(__m_bJuggleMinigame, value); }
 
 		private static readonly SchemaField __m_flBallTouchRadius = new("CCitadel_Hideout_BallVData", "m_flBallTouchRadius");
 		/// <summary><c>float32</c>. A bit of grace distance ontop of the player's capsule vs the ball radius, to make contact a little easier.</summary>
 		public float m_flBallTouchRadius { get => Get<float>(__m_flBallTouchRadius); set => Set(__m_flBallTouchRadius, value); }
 
+		private static readonly SchemaField __m_flCarefulDelay = new("CCitadel_Hideout_BallVData", "m_flCarefulDelay");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flCarefulDelay { get => Get<float>(__m_flCarefulDelay); set => Set(__m_flCarefulDelay, value); }
+
+		private static readonly SchemaField __m_flCarefulMinGap = new("CCitadel_Hideout_BallVData", "m_flCarefulMinGap");
+		/// <summary><c>float32</c>. After a Careful actually plays, wait this long before trying again. Matches the ping system's 8s repeat skip.</summary>
+		public float m_flCarefulMinGap { get => Get<float>(__m_flCarefulMinGap); set => Set(__m_flCarefulMinGap, value); }
+
 		private static readonly SchemaField __m_flDamagePositionOffset = new("CCitadel_Hideout_BallVData", "m_flDamagePositionOffset");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flDamagePositionOffset { get => Get<float>(__m_flDamagePositionOffset); set => Set(__m_flDamagePositionOffset, value); }
+
+		private static readonly SchemaField __m_flDropApologyDelay = new("CCitadel_Hideout_BallVData", "m_flDropApologyDelay");
+		/// <summary><c>float32</c>. Seconds after a begun run is dropped before the juggler says sorry. {actor}_Ping_Sorry_JuggleDrop's cooldown limits how often. Negative disables it.</summary>
+		public float m_flDropApologyDelay { get => Get<float>(__m_flDropApologyDelay); set => Set(__m_flDropApologyDelay, value); }
+
+		private static readonly SchemaField __m_flExplosionEdgeDamageFrac = new("CCitadel_Hideout_BallVData", "m_flExplosionEdgeDamageFrac");
+		/// <summary><c>float32</c>. Fraction of the explosion damage dealt at the edge of the radius.</summary>
+		public float m_flExplosionEdgeDamageFrac { get => Get<float>(__m_flExplosionEdgeDamageFrac); set => Set(__m_flExplosionEdgeDamageFrac, value); }
+
+		private static readonly SchemaField __m_flExplosionEdgeDelay = new("CCitadel_Hideout_BallVData", "m_flExplosionEdgeDelay");
+		/// <summary><c>float32</c>. Seconds for the blast to reach the edge of its radius. Each hero is hit after ( distance / radius ) of this, like a shockwave.</summary>
+		public float m_flExplosionEdgeDelay { get => Get<float>(__m_flExplosionEdgeDelay); set => Set(__m_flExplosionEdgeDelay, value); }
+
+		private static readonly SchemaField __m_flExplosionFullDamageRadiusFrac = new("CCitadel_Hideout_BallVData", "m_flExplosionFullDamageRadiusFrac");
+		/// <summary><c>float32</c>. Heroes whose collision box is within this fraction of the explosion radius take full damage. Beyond it damage eases down quadratically to Edge Damage Frac at the radius.</summary>
+		public float m_flExplosionFullDamageRadiusFrac { get => Get<float>(__m_flExplosionFullDamageRadiusFrac); set => Set(__m_flExplosionFullDamageRadiusFrac, value); }
 
 		private static readonly SchemaField __m_flForceMult = new("CCitadel_Hideout_BallVData", "m_flForceMult");
 		/// <summary><c>float32</c>.</summary>
@@ -60,6 +124,14 @@ public static partial class Schema {
 		private static readonly SchemaField __m_flInheritPlayerSpeedMultiplier = new("CCitadel_Hideout_BallVData", "m_flInheritPlayerSpeedMultiplier");
 		/// <summary><c>float32</c>. Proportion of player's speed inherited directly from the player.</summary>
 		public float m_flInheritPlayerSpeedMultiplier { get => Get<float>(__m_flInheritPlayerSpeedMultiplier); set => Set(__m_flInheritPlayerSpeedMultiplier, value); }
+
+		private static readonly SchemaField __m_flJuggleTelegraphSpin = new("CCitadel_Hideout_BallVData", "m_flJuggleTelegraphSpin");
+		/// <summary><c>float32</c>. Spin (deg/s) at full randomness, about cross( next adjustment, up ), so the ball shows which way the next juggle will drift. Negative flips it, 0 disables.</summary>
+		public float m_flJuggleTelegraphSpin { get => Get<float>(__m_flJuggleTelegraphSpin); set => Set(__m_flJuggleTelegraphSpin, value); }
+
+		private static readonly SchemaField __m_flLateralDamping = new("CCitadel_Hideout_BallVData", "m_flLateralDamping");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flLateralDamping { get => Get<float>(__m_flLateralDamping); set => Set(__m_flLateralDamping, value); }
 
 		private static readonly SchemaField __m_flMaxDistanceAway = new("CCitadel_Hideout_BallVData", "m_flMaxDistanceAway");
 		/// <summary><c>float32</c>.</summary>
@@ -85,21 +157,49 @@ public static partial class Schema {
 		/// <summary><c>float32</c>. Degrees pitch to launch the ball up.</summary>
 		public float m_flPlayerLightMeleeChipAngle { get => Get<float>(__m_flPlayerLightMeleeChipAngle); set => Set(__m_flPlayerLightMeleeChipAngle, value); }
 
+		private static readonly SchemaField __m_flPraiseThanksDelay = new("CCitadel_Hideout_BallVData", "m_flPraiseThanksDelay");
+		/// <summary><c>float32</c>. Seconds after the praise that the juggler may reply Thanks. The 25% roll is Chance25 on {actor}_Ping_Thank_You_JuggleReply.</summary>
+		public float m_flPraiseThanksDelay { get => Get<float>(__m_flPraiseThanksDelay); set => Set(__m_flPraiseThanksDelay, value); }
+
+		private static readonly SchemaField __m_flShatterRemoveDelay = new("CCitadel_Hideout_BallVData", "m_flShatterRemoveDelay");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flShatterRemoveDelay { get => Get<float>(__m_flShatterRemoveDelay); set => Set(__m_flShatterRemoveDelay, value); }
+
 		private static readonly SchemaField __m_flVPhysicsForceMul = new("CCitadel_Hideout_BallVData", "m_flVPhysicsForceMul");
 		/// <summary><c>float32</c>. When &gt; 0, then damage applies more physics impulses based on positions.</summary>
 		public float m_flVPhysicsForceMul { get => Get<float>(__m_flVPhysicsForceMul); set => Set(__m_flVPhysicsForceMul, value); }
+
+		private static readonly SchemaField __m_flWatcherRadius = new("CCitadel_Hideout_BallVData", "m_flWatcherRadius");
+		/// <summary><c>float32</c>. Praise and Careful lines come from the nearest other living hero within this distance of the juggler.</summary>
+		public float m_flWatcherRadius { get => Get<float>(__m_flWatcherRadius); set => Set(__m_flWatcherRadius, value); }
 
 		private static readonly SchemaField __m_hModel = new("CCitadel_Hideout_BallVData", "m_hModel");
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeCModel&gt;&gt;</c>. Model.</summary>
 		public string m_hModel => GetBufferString(__m_hModel);
 
-		private static readonly SchemaField __m_nMinJugglesBeforeDisplay = new("CCitadel_Hideout_BallVData", "m_nMinJugglesBeforeDisplay");
-		/// <summary><c>int32</c>. Don't show any effects at the apex of a juggled ball if it's less juggles than this.</summary>
-		public int m_nMinJugglesBeforeDisplay { get => Get<int>(__m_nMinJugglesBeforeDisplay); set => Set(__m_nMinJugglesBeforeDisplay, value); }
+		private static readonly SchemaField __m_nCarefulFromJuggles = new("CCitadel_Hideout_BallVData", "m_nCarefulFromJuggles");
+		/// <summary><c>int32</c>. From this many juggles on, each apex may have the nearest other hero say Careful &lt;juggler&gt; after Careful Delay. The chance is Chance25 in the talker rules. 0 disables it.</summary>
+		public int m_nCarefulFromJuggles { get => Get<int>(__m_nCarefulFromJuggles); set => Set(__m_nCarefulFromJuggles, value); }
+
+		private static readonly SchemaField __m_nExplosionDamageFromJuggles = new("CCitadel_Hideout_BallVData", "m_nExplosionDamageFromJuggles");
+		/// <summary><c>int32</c>. Explosions from runs shorter than this still play their effects and sound at their radius, but deal no damage and knock nobody back.</summary>
+		public int m_nExplosionDamageFromJuggles { get => Get<int>(__m_nExplosionDamageFromJuggles); set => Set(__m_nExplosionDamageFromJuggles, value); }
+
+		private static readonly SchemaField __m_nJugglesRequiredToBeginJuggleRun = new("CCitadel_Hideout_BallVData", "m_nJugglesRequiredToBeginJuggleRun");
+		/// <summary><c>int32</c>. A juggle run counts as begun from this many juggles: the counter, apex effects and labels and the landing popup show from here, dropping it shatters the ball, and walking body touches stop voiding it (below this they void the run).</summary>
+		public int m_nJugglesRequiredToBeginJuggleRun { get => Get<int>(__m_nJugglesRequiredToBeginJuggleRun); set => Set(__m_nJugglesRequiredToBeginJuggleRun, value); }
+
+		private static readonly SchemaField __m_nPraiseAtJuggles = new("CCitadel_Hideout_BallVData", "m_nPraiseAtJuggles");
+		/// <summary><c>int32</c>. When a run reaches this many juggles, the nearest watcher says Good Job (ping VO). 0 disables it.</summary>
+		public int m_nPraiseAtJuggles { get => Get<int>(__m_nPraiseAtJuggles); set => Set(__m_nPraiseAtJuggles, value); }
 
 		private static readonly SchemaField __m_strBallApexSound = new("CCitadel_Hideout_BallVData", "m_strBallApexSound");
-		/// <summary><c>CSoundEventName</c>. Play a sound each time we reach an apex above the Min Juggles Befor eDisplay value.</summary>
+		/// <summary><c>CSoundEventName</c>. Play a sound each time we reach an apex from Juggles Required To Begin Juggle Run on.</summary>
 		public string m_strBallApexSound => GetBufferString(__m_strBallApexSound);
+
+		private static readonly SchemaField __m_strExplosionSound = new("CCitadel_Hideout_BallVData", "m_strExplosionSound");
+		/// <summary><c>CSoundEventName</c>.</summary>
+		public string m_strExplosionSound => GetBufferString(__m_strExplosionSound);
 
 		private static readonly SchemaField __m_strGoalSoundName = new("CCitadel_Hideout_BallVData", "m_strGoalSoundName");
 		/// <summary><c>CSoundEventName</c>.</summary>
@@ -110,11 +210,19 @@ public static partial class Schema {
 		public string m_strHeavyKickSoundName => GetBufferString(__m_strHeavyKickSoundName);
 
 		private static readonly SchemaField __m_strJuggleRunEnded = new("CCitadel_Hideout_BallVData", "m_strJuggleRunEnded");
-		/// <summary><c>CSoundEventName</c>.</summary>
+		/// <summary><c>CSoundEventName</c>. Plays when the juggle run ends (the ball touches a ground surface). This is not the same as contact sounds. It's a gameplay event.</summary>
 		public string m_strJuggleRunEnded => GetBufferString(__m_strJuggleRunEnded);
 
 		private static readonly SchemaField __m_strKickSoundName = new("CCitadel_Hideout_BallVData", "m_strKickSoundName");
 		/// <summary><c>CSoundEventName</c>.</summary>
 		public string m_strKickSoundName => GetBufferString(__m_strKickSoundName);
+
+		private static readonly SchemaField __m_strShatterSound = new("CCitadel_Hideout_BallVData", "m_strShatterSound");
+		/// <summary><c>CSoundEventName</c>. Dropping a begun run shatters the ball: it explodes, the juggler may say Sorry, and a spawner-owned ball breaks into its model's break pieces and the spawner makes a new one. Balls without a spawner explode but stay whole.</summary>
+		public string m_strShatterSound => GetBufferString(__m_strShatterSound);
+
+		private static readonly SchemaField __m_vOriginalParticleColor = new("CCitadel_Hideout_BallVData", "m_vOriginalParticleColor");
+		/// <summary><c>Vector</c>. Original CP3 value for particle glows.</summary>
+		public Vector3 m_vOriginalParticleColor { get => Get<Vector3>(__m_vOriginalParticleColor); set => Set(__m_vOriginalParticleColor, value); }
 	}
 }

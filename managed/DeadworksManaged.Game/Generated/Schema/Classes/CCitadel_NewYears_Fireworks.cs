@@ -13,14 +13,6 @@ public static partial class Schema {
 		static CCitadel_NewYears_Fireworks ISchemaClass<CCitadel_NewYears_Fireworks>.New() => new();
 		static string ISchemaClass<CCitadel_NewYears_Fireworks>.NativeName => "CCitadel_NewYears_Fireworks";
 
-		private static readonly SchemaField __m_flFireworkIntervalMax = new("CCitadel_NewYears_Fireworks", "m_flFireworkIntervalMax");
-		/// <summary><c>float32</c>.</summary>
-		public float m_flFireworkIntervalMax { get => Get<float>(__m_flFireworkIntervalMax); set => Set(__m_flFireworkIntervalMax, value); }
-
-		private static readonly SchemaField __m_flFireworkIntervalMin = new("CCitadel_NewYears_Fireworks", "m_flFireworkIntervalMin");
-		/// <summary><c>float32</c>.</summary>
-		public float m_flFireworkIntervalMin { get => Get<float>(__m_flFireworkIntervalMin); set => Set(__m_flFireworkIntervalMin, value); }
-
 		private static readonly SchemaField __m_flStartSoundVerticalOffset = new("CCitadel_NewYears_Fireworks", "m_flStartSoundVerticalOffset");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flStartSoundVerticalOffset { get => Get<float>(__m_flStartSoundVerticalOffset); set => Set(__m_flStartSoundVerticalOffset, value); }
@@ -29,44 +21,11 @@ public static partial class Schema {
 		/// <summary><c>CUtlSymbolLarge</c>.</summary>
 		public string m_iszSoundName { get => GetString(__m_iszSoundName); set => SetString(__m_iszSoundName, value); }
 
-		private static readonly SchemaField __m_sFireworkParticle1 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle1");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle1 => GetString(__m_sFireworkParticle1);
-
-		private static readonly SchemaField __m_sFireworkParticle2 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle2");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle2 => GetString(__m_sFireworkParticle2);
-
-		private static readonly SchemaField __m_sFireworkParticle3 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle3");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle3 => GetString(__m_sFireworkParticle3);
-
-		private static readonly SchemaField __m_sFireworkParticle4 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle4");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle4 => GetString(__m_sFireworkParticle4);
-
-		private static readonly SchemaField __m_sFireworkParticle5 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle5");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle5 => GetString(__m_sFireworkParticle5);
-
-		private static readonly SchemaField __m_sFireworkParticle6 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle6");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle6 => GetString(__m_sFireworkParticle6);
-
-		private static readonly SchemaField __m_sFireworkParticle7 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle7");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle7 => GetString(__m_sFireworkParticle7);
-
-		private static readonly SchemaField __m_sFireworkParticle8 = new("CCitadel_NewYears_Fireworks", "m_sFireworkParticle8");
-		/// <summary><c>CUtlString</c>.</summary>
-		public string m_sFireworkParticle8 => GetString(__m_sFireworkParticle8);
-
 		private static readonly SchemaField __m_unShowDelaySeconds = new("CCitadel_NewYears_Fireworks", "m_unShowDelaySeconds");
 		/// <summary><c>uint32</c>.</summary>
 		public uint m_unShowDelaySeconds { get => Get<uint>(__m_unShowDelaySeconds); set => Set(__m_unShowDelaySeconds, value); }
 
-		private static readonly SchemaField __m_unShowDurationSeconds = new("CCitadel_NewYears_Fireworks", "m_unShowDurationSeconds");
-		/// <summary><c>uint32</c>.</summary>
-		public uint m_unShowDurationSeconds { get => Get<uint>(__m_unShowDurationSeconds); set => Set(__m_unShowDurationSeconds, value); }
+		/// <summary>The data entry this was created from, as <see cref="CCitadel_NewYears_FireworksVData"/>, or null if it has none.</summary>
+		public CCitadel_NewYears_FireworksVData? VData => SubclassVData<CCitadel_NewYears_FireworksVData>();
 	}
 }

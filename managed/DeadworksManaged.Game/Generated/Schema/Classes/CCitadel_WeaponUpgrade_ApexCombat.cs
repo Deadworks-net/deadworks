@@ -12,9 +12,5 @@ public static partial class Schema {
 		internal CCitadel_WeaponUpgrade_ApexCombat() { }
 		static CCitadel_WeaponUpgrade_ApexCombat ISchemaClass<CCitadel_WeaponUpgrade_ApexCombat>.New() => new();
 		static string ISchemaClass<CCitadel_WeaponUpgrade_ApexCombat>.NativeName => "CCitadel_WeaponUpgrade_ApexCombat";
-
-		private static readonly SchemaField __m_hRicochetModifier = new("CCitadel_WeaponUpgrade_ApexCombat", "m_hRicochetModifier");
-		/// <summary><c>CModifierHandleTyped&lt;CCitadel_Modifier_ApexCombat_Proc&gt;</c>. No typed mapping yet: read it through its address.</summary>
-		public RawField m_hRicochetModifier => Raw(__m_hRicochetModifier, "CModifierHandleTyped<CCitadel_Modifier_ApexCombat_Proc>");
 	}
 }

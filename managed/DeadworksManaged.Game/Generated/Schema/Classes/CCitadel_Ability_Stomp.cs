@@ -13,10 +13,6 @@ public static partial class Schema {
 		static CCitadel_Ability_Stomp ISchemaClass<CCitadel_Ability_Stomp>.New() => new();
 		static string ISchemaClass<CCitadel_Ability_Stomp>.NativeName => "CCitadel_Ability_Stomp";
 
-		private static readonly SchemaField __m_vStompDir = new("CCitadel_Ability_Stomp", "m_vStompDir");
-		/// <summary><c>Vector</c>.</summary>
-		public Vector3 m_vStompDir { get => Get<Vector3>(__m_vStompDir); set => Set(__m_vStompDir, value); }
-
 		private static readonly SchemaField __m_vStompPos = new("CCitadel_Ability_Stomp", "m_vStompPos");
 		/// <summary><c>Vector</c>.</summary>
 		public Vector3 m_vStompPos { get => Get<Vector3>(__m_vStompPos); set => Set(__m_vStompPos, value); }

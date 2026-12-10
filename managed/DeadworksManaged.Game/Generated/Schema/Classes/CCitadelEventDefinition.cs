@@ -13,6 +13,10 @@ public static partial class Schema {
 		static CCitadelEventDefinition ISchemaClass<CCitadelEventDefinition>.New() => new();
 		static string ISchemaClass<CCitadelEventDefinition>.NativeName => "CCitadelEventDefinition";
 
+		private static readonly SchemaField __m_MusicCueOverrides = new("CCitadelEventDefinition", "m_MusicCueOverrides");
+		/// <summary><c>CUtlOrderedMap&lt;EMusicState_t, CitadelMusicCueData_t&gt;</c>.</summary>
+		public SchemaMap<EMusicState_t, CitadelMusicCueData_t> m_MusicCueOverrides => new(this, __m_MusicCueOverrides);
+
 		private static readonly SchemaField __m_mapBreakablePropVDataOverride = new("CCitadelEventDefinition", "m_mapBreakablePropVDataOverride");
 		/// <summary><c>CUtlOrderedMap&lt;CUtlString, CUtlOrderedMap&lt;CUtlString, float32&gt;&gt;</c>. No typed mapping yet: read it through its address.</summary>
 		public RawField m_mapBreakablePropVDataOverride => Raw(__m_mapBreakablePropVDataOverride, "CUtlOrderedMap<CUtlString, CUtlOrderedMap<CUtlString, float32>>");

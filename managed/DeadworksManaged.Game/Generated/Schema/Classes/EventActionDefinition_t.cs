@@ -45,6 +45,10 @@ public static partial class Schema {
 		/// <summary><c>CUtlVector&lt;item_definition_index_t&gt;</c>.</summary>
 		public SchemaValueList<uint> m_vecAnyOfRequiredItemDefs => new(this, __m_vecAnyOfRequiredItemDefs, ListStorage.Vector);
 
+		private static readonly SchemaField __rtClaimableStartTime = new("EventActionDefinition_t", "rtClaimableStartTime");
+		/// <summary><c>EventStartTimestamp_t</c>.</summary>
+		public EventStartTimestamp_t rtClaimableStartTime => Embedded<EventStartTimestamp_t>(__rtClaimableStartTime);
+
 		private static readonly SchemaField __strFriendsLeaderboard = new("EventActionDefinition_t", "strFriendsLeaderboard");
 		/// <summary><c>CUtlString</c>.</summary>
 		public string strFriendsLeaderboard => GetString(__strFriendsLeaderboard);

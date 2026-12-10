@@ -25,9 +25,21 @@ public static partial class Schema {
 		/// <summary><c>CUtlVector&lt;float32&gt;</c>.</summary>
 		public SchemaValueList<float> m_SyncTimes => new(this, __m_SyncTimes, ListStorage.Vector);
 
+		private static readonly SchemaField __m_bDisableFirstSeek = new("CitadelMusicCueData_t", "m_bDisableFirstSeek");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bDisableFirstSeek { get => Get<bool>(__m_bDisableFirstSeek); set => Set(__m_bDisableFirstSeek, value); }
+
 		private static readonly SchemaField __m_bInterruptStop = new("CitadelMusicCueData_t", "m_bInterruptStop");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bInterruptStop { get => Get<bool>(__m_bInterruptStop); set => Set(__m_bInterruptStop, value); }
+
+		private static readonly SchemaField __m_bResume = new("CitadelMusicCueData_t", "m_bResume");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bResume { get => Get<bool>(__m_bResume); set => Set(__m_bResume, value); }
+
+		private static readonly SchemaField __m_bSeekToRandomMarker = new("CitadelMusicCueData_t", "m_bSeekToRandomMarker");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bSeekToRandomMarker { get => Get<bool>(__m_bSeekToRandomMarker); set => Set(__m_bSeekToRandomMarker, value); }
 
 		private static readonly SchemaField __m_bSetToNoneStateWhenFinished = new("CitadelMusicCueData_t", "m_bSetToNoneStateWhenFinished");
 		/// <summary><c>bool</c>.</summary>
@@ -48,10 +60,6 @@ public static partial class Schema {
 		private static readonly SchemaField __m_nDeferState = new("CitadelMusicCueData_t", "m_nDeferState");
 		/// <summary><c>EMusicState_t</c>.</summary>
 		public EMusicState_t m_nDeferState { get => Get<EMusicState_t>(__m_nDeferState); set => Set(__m_nDeferState, value); }
-
-		private static readonly SchemaField __m_nSyncMode = new("CitadelMusicCueData_t", "m_nSyncMode");
-		/// <summary><c>CitadelMusicSyncMode_t</c>.</summary>
-		public CitadelMusicSyncMode_t m_nSyncMode { get => Get<CitadelMusicSyncMode_t>(__m_nSyncMode); set => Set(__m_nSyncMode, value); }
 
 		private static readonly SchemaField __m_strSoundEvent = new("CitadelMusicCueData_t", "m_strSoundEvent");
 		/// <summary><c>CSoundEventName</c>.</summary>

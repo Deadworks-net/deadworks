@@ -15,6 +15,8 @@ public static partial class Keys {
 		public float? attack_delay { get => GetValue<float>("attack_delay"); set => SetKey("attack_delay", value); }
 		/// <summary><c>float32</c> key <c>deploy_time</c>, read into <c>CNPC_ShieldedSentry.m_flDeployTime</c>.</summary>
 		public float? deploy_time { get => GetValue<float>("deploy_time"); set => SetKey("deploy_time", value); }
+		/// <summary><c>ehandle</c> key <c>deploying_ability</c>, read into <c>CNPC_ShieldedSentry.m_hDeployingAbility</c>.</summary>
+		public string? deploying_ability { get => GetText("deploying_ability"); set => SetKey("deploying_ability", value); }
 		/// <summary><c>float32</c> key <c>lifetime</c>, read into <c>CNPC_ShieldedSentry.m_flLifeTime</c>.</summary>
 		public float? lifetime { get => GetValue<float>("lifetime"); set => SetKey("lifetime", value); }
 		/// <summary><c>float32</c> key <c>tracking_speed</c>, read into <c>CNPC_ShieldedSentry.m_flTrackingSpeed</c>.</summary>

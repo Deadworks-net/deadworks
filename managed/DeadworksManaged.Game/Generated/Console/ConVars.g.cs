@@ -742,7 +742,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_bot_drill_distance = new("citadel_bot_drill_distance");
 	/// <summary>Height in meters the bot drill target flies at. Default <c>8</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_height = new("citadel_bot_drill_height");
-	/// <summary>Heavy melee charge percent at which the Graves bot drill target parries. Default <c>25</c>. Flags: release, replicated, gamedll.</summary>
+	/// <summary>Heavy melee charge percent at which the Graves bot drill target parries. Default <c>50</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_parry_charge_percent = new("citadel_bot_drill_parry_charge_percent");
 	/// <summary>Seconds after landing or finishing an attack before the bot drill target returns to its start. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_bot_drill_reset_delay = new("citadel_bot_drill_reset_delay");
@@ -884,6 +884,8 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_catapult_on_damage_disable_time = new("citadel_catapult_on_damage_disable_time");
 	/// <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_check_walk_on_skyclip = new("citadel_check_walk_on_skyclip");
+	/// <summary>Is the Christmas broker enabled?. Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<bool> citadel_christmas_broker_enabled = new("citadel_christmas_broker_enabled");
 	/// <summary>How long is the cinematic intro applied to npcs (shrine/patron). Default <c>7.5</c>. Flags: cheat, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_cinematic_intro_duration_npc = new("citadel_cinematic_intro_duration_npc");
 	/// <summary>How long is the cinematic intro applied to the player. Default <c>9.5</c>. Flags: cheat, gamedll.</summary>
@@ -920,16 +922,6 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_corrupted_item_bonus_variance_better = new("citadel_corrupted_item_bonus_variance_better");
 	/// <summary>Max percent a corrupted item's stat bonuses can roll below their authored values each match. Default <c>15</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_corrupted_item_bonus_variance_worse = new("citadel_corrupted_item_bonus_variance_worse");
-	/// <summary>Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<bool> citadel_corrupted_item_shop_enabled = new("citadel_corrupted_item_shop_enabled");
-	/// <summary>Default <c>1</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<int> citadel_corrupted_item_shop_num_items = new("citadel_corrupted_item_shop_num_items");
-	/// <summary>Seconds between each additional corrupted item allowance after the shop opens. 0 disables restocking. Default <c>900</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<int> citadel_corrupted_item_shop_restock_interval = new("citadel_corrupted_item_shop_restock_interval");
-	/// <summary>Default <c>1800</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<int> citadel_corrupted_item_shop_spawn_time_base = new("citadel_corrupted_item_shop_spawn_time_base");
-	/// <summary>Each corrupted shop opening and restock lands a random number of seconds within +/- this of its scheduled time. Default <c>120</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<float> citadel_corrupted_item_shop_spawn_time_variance = new("citadel_corrupted_item_shop_spawn_time_variance");
 	/// <summary>Apply the per-match corrupted item bonus and penalty variance in the sandbox and hideout too, where it is normally disabled. Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_corrupted_items_force_variance = new("citadel_corrupted_items_force_variance");
 	/// <summary>Seed used to roll the corrupted item penalties at match start. 0 rolls a random seed. Default <c>0</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
@@ -1204,14 +1196,12 @@ public static class ConVars {
 	public static readonly GameConVar<bool> citadel_hero_testing_legendary_items = new("citadel_hero_testing_legendary_items");
 	/// <summary>How much money to buffer item purchases in Hero Testing. Default <c>4000</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_hero_testing_money = new("citadel_hero_testing_money");
-	/// <summary>WIP Allow ball to transfer melee attacks. Default <c>0</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	/// <summary>WIP Allow ball to transfer melee attacks. Default <c>0</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_hideout_ball_combat = new("citadel_hideout_ball_combat");
 	/// <summary>Show custom collision, ball kick impulses etc. Default <c>0</c>. Flags: cheat, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_hideout_ball_debug = new("citadel_hideout_ball_debug");
-	/// <summary>WIP Show juggle count on ball. Default <c>0</c>. Flags: defensive, developmentonly, gamedll.</summary>
-	public static readonly GameConVar<int> citadel_hideout_ball_show_juggle_count = new("citadel_hideout_ball_show_juggle_count");
-	/// <summary>WIP Show fx when hitting apex/landing on floor. Default <c>0</c>. Flags: defensive, developmentonly, gamedll.</summary>
-	public static readonly GameConVar<int> citadel_hideout_ball_show_juggle_fx = new("citadel_hideout_ball_show_juggle_fx");
+	/// <summary>Juggle minigame: counts, popups, telegraph spin, shatter and VO. Default <c>1</c>. Flags: developmentonly, gamedll.</summary>
+	public static readonly GameConVar<int> citadel_hideout_ball_juggle_minigame = new("citadel_hideout_ball_juggle_minigame");
 	/// <summary>Default <c>120</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_hideout_button_interact_distance = new("citadel_hideout_button_interact_distance");
 	/// <summary>The dolly step we enter when rolling the mouse wheel. Default <c>5</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -1462,7 +1452,7 @@ public static class ConVars {
 	public static readonly GameConVar<bool> citadel_new_abandon_rules_early_t1 = new("citadel_new_abandon_rules_early_t1");
 	/// <summary>[New Abandon Rules] Time for the 'early' trigger to take effect. Match will not be scored, etc. Default <c>300</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_new_abandon_rules_early_time = new("citadel_new_abandon_rules_early_time");
-	/// <summary>Default <c>1767243600</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+	/// <summary>Default <c>1798779600</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<uint> citadel_new_years_fireworks_epoch_override = new("citadel_new_years_fireworks_epoch_override");
 	/// <summary>Default <c>0</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<int> citadel_new_years_fireworks_force_start = new("citadel_new_years_fireworks_force_start");
@@ -1690,7 +1680,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_extratime = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_extratime");
 	/// <summary>Default <c>1500</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_gametime = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_gametime");
-	/// <summary>Default <c>30</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	/// <summary>Default <c>20</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_max_ramp_pct = new("citadel_player_spawn_time_rich_nw_penalty_max_ramp_pct");
 	/// <summary>Default <c>5</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_behind_nw_pct = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_behind_nw_pct");
@@ -1698,7 +1688,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_extratime = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_extratime");
 	/// <summary>Default <c>600</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_gametime = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_gametime");
-	/// <summary>Default <c>15</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	/// <summary>Default <c>0</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_player_spawn_time_rich_nw_penalty_min_ramp_pct = new("citadel_player_spawn_time_rich_nw_penalty_min_ramp_pct");
 	/// <summary>Initial deaht penalty gold for players. Default <c>0</c>. Flags: defensive, developmentonly, replicated, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_player_starting_death_penalty_gold = new("citadel_player_starting_death_penalty_gold");
@@ -1826,7 +1816,9 @@ public static class ConVars {
 	public static readonly GameConVar<Color32> citadel_sat_volume_outline_color = new("citadel_sat_volume_outline_color");
 	/// <summary>Default <c>[255,255,255,255]</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<Color32> citadel_sat_volume_sat_color = new("citadel_sat_volume_sat_color");
-	/// <summary>If enabled, the Thanksgiving parade floats spawn when the match starts. Default <c>True</c>. Flags: release, replicated, gamedll, clientdll.</summary>
+	/// <summary>If enabled, seasonal snow covers the map and falls. See also r_citadel_snow. Default <c>True</c>. Flags: release, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<bool> citadel_seasonal_snow = new("citadel_seasonal_snow");
+	/// <summary>If enabled, the Thanksgiving parade floats spawn when the match starts. Default <c>False</c>. Flags: release, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_seasonal_thanksgiving = new("citadel_seasonal_thanksgiving");
 	/// <summary>Seconds after a parade float's box is broken before a new one appears on the float. Negative never respawns it. Default <c>180</c>. Flags: developmentonly, replicated, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_seasonal_thanksgiving_float_box_respawn_time = new("citadel_seasonal_thanksgiving_float_box_respawn_time");
@@ -1844,11 +1836,11 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_secure_gold_behind_max_bonus = new("citadel_secure_gold_behind_max_bonus");
 	/// <summary>Net worth deficit vs the enemy team's average (fraction of that average) at which the secure rate bonus is maxed. Default <c>0.2</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_behind_max_delta = new("citadel_secure_gold_behind_max_delta");
-	/// <summary>Default <c>1.2</c>. Flags: developmentonly, gamedll.</summary>
+	/// <summary>Default <c>1.28</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_fixed = new("citadel_secure_gold_fixed");
 	/// <summary>Default <c>0.08</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_fixed_growth = new("citadel_secure_gold_fixed_growth");
-	/// <summary>Default <c>0.00375</c>. Flags: developmentonly, gamedll.</summary>
+	/// <summary>Default <c>0.00401</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_percent = new("citadel_secure_gold_percent");
 	/// <summary>Default <c>1</c>. Flags: developmentonly, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_secure_gold_rate = new("citadel_secure_gold_rate");
@@ -1888,6 +1880,8 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_slide_one_button_falling_max_lookahead_distance = new("citadel_slide_one_button_falling_max_lookahead_distance");
 	/// <summary>Fraction of an active movement slow that is also applied as additional air drag. Default <c>0.5</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_slow_air_drag_penalty_scale = new("citadel_slow_air_drag_penalty_scale");
+	/// <summary>Override material string/surface property when seasonal snow is on for footsteps on open-sky ground. Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<bool> citadel_snow_footstep_material_enable = new("citadel_snow_footstep_material_enable");
 	/// <summary>Change the snowball level. Default <c>-1</c>. Flags: cheat, client_can_execute, release, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_snowball_level_override = new("citadel_snowball_level_override");
 	/// <summary>Default <c>False</c>. Flags: release, replicated, gamedll, clientdll.</summary>
@@ -2328,6 +2322,8 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_zipline_ping_targeting_angle = new("citadel_zipline_ping_targeting_angle");
 	/// <summary>0 = no, 1 = yes, 2 = preview effect. Default <c>1</c>, range 0 to 2. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<int> citadel_zipline_show_enemy_boosting = new("citadel_zipline_show_enemy_boosting");
+	/// <summary>Separation distance between teammates that are warped to the same zipline (ex: round start). Default <c>150</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<float> citadel_zipline_start_spacing = new("citadel_zipline_start_spacing");
 	/// <summary>Default <c>0.95</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_zipline_targeting_dot = new("citadel_zipline_targeting_dot");
 	/// <summary>Default <c>False</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
@@ -2908,6 +2904,10 @@ public static class ConVars {
 	public static readonly GameConVar<bool> func_mover_run_parallel = new("func_mover_run_parallel");
 	/// <summary>Default <c>False</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<bool> func_rotator_debug = new("func_rotator_debug");
+	/// <summary>Default <c>5</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	public static readonly GameConVar<float> func_rotator_imgui_graph_seconds = new("func_rotator_imgui_graph_seconds");
+	/// <summary>Default <c>30</c>. Flags: defensive, developmentonly, gamedll.</summary>
+	public static readonly GameConVar<int> func_rotator_imgui_log_count = new("func_rotator_imgui_log_count");
 	/// <summary>Default <c>True</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<bool> func_rotator_run_parallel = new("func_rotator_run_parallel");
 	/// <summary>Default <c>False</c>. Flags: cheat, gamedll.</summary>
@@ -3300,6 +3300,8 @@ public static class ConVars {
 	public static readonly GameConVar<bool> lb_enable_stationary_lights = new("lb_enable_stationary_lights");
 	/// <summary>SceneSystem/LightBinner/Enable Sunlight. Default <c>True</c>. Flags: cheat, developmentonly, gameinfo_cannot_override, menubar_item.</summary>
 	public static readonly GameConVar<bool> lb_enable_sunlight = new("lb_enable_sunlight");
+	/// <summary>Bind the baked environment map array. Turn off for games whose shaders don't use it. Default <c>True</c>. Flags: developmentonly, gameinfo_cannot_override.</summary>
+	public static readonly GameConVar<bool> lb_envmap_baked_texture_array = new("lb_envmap_baked_texture_array");
 	/// <summary>For envmaps in low quality shader mode, how much of the fade region to scale the envmap box by. Default <c>0</c>, range 0 to 1. Flags: developmentonly.</summary>
 	public static readonly GameConVar<float> lb_low_quality_shader_fade_region_rescale = new("lb_low_quality_shader_fade_region_rescale");
 	/// <summary>Override maximum visible barn lights. Default <c>-1</c>. Flags: cheat, developmentonly, gameinfo_cannot_override.</summary>
@@ -4305,7 +4307,7 @@ public static class ConVars {
 	/// <summary>Default <c>False</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> path_closest_point_debug = new("path_closest_point_debug");
 	/// <summary>Default <c>False</c>. Flags: defensive, developmentonly, gamedll.</summary>
-	public static readonly GameConVar<bool> path_mover_enable_high_resolution_debug_rendering = new("path_mover_enable_high_resolution_debug_rendering");
+	public static readonly GameConVar<bool> path_enable_high_resolution_debug_rendering = new("path_enable_high_resolution_debug_rendering");
 	/// <summary>Default <c>False</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<bool> path_mover_entity_spawner_debug = new("path_mover_entity_spawner_debug");
 	/// <summary>Default <c>0</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -6052,6 +6054,12 @@ public static class ConVars {
 	public static readonly GameConVar<bool> sv_massreport = new("sv_massreport");
 	/// <summary>Register with the GC for matchmaking. Default <c>False</c>. Flags: release, replicated, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_matchmaking_enabled = new("sv_matchmaking_enabled");
+	/// <summary>S2NetMsgSize: a fraction of matches that report every message type, regardless of size (to understand if we need to lower size limits on some types). Default <c>0.001</c>. Flags: release, gamedll.</summary>
+	public static readonly GameConVar<float> sv_matchperfstats_netmsgsize_sample_rate = new("sv_matchperfstats_netmsgsize_sample_rate");
+	/// <summary>S2NetMsgSize: report a client-&gt;server message when its size reaches at least this fraction of its declared limit (to understand which messages are approaching or beyond their configured limit). Default <c>0.5</c>. Flags: release, gamedll.</summary>
+	public static readonly GameConVar<float> sv_matchperfstats_netmsgsize_threshold = new("sv_matchperfstats_netmsgsize_threshold");
+	/// <summary>S2NetMsgSize: report a client-&gt;server message type that has no declared limit when its largest message reaches this many bytes. Default <c>750</c>. Flags: release, gamedll.</summary>
+	public static readonly GameConVar<int> sv_matchperfstats_netmsgsize_unlimited_min_bytes = new("sv_matchperfstats_netmsgsize_unlimited_min_bytes");
 	/// <summary>Set to false to disable sending match perf stats to steam. Default <c>True</c>. Flags: release, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_matchperfstats_send_to_steam = new("sv_matchperfstats_send_to_steam");
 	/// <summary>Maximum queries per second to respond to from a single IP address. Default <c>3</c>. Flags: release.</summary>
@@ -6162,8 +6170,6 @@ public static class ConVars {
 	public static readonly GameConVar<bool> sv_phys_visualize_awake = new("sv_phys_visualize_awake");
 	/// <summary>Enable / Disable Play Stat AbilityActivenessValue. Default <c>True</c>. Flags: release, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_play_stats_AbilityActivenessValue_enabled = new("sv_play_stats_AbilityActivenessValue_enabled");
-	/// <summary>Enable / Disable Play Stat CitadelHitMismatch. Default <c>False</c>. Flags: release, gamedll.</summary>
-	public static readonly GameConVar<bool> sv_play_stats_CitadelHitMismatch_enabled = new("sv_play_stats_CitadelHitMismatch_enabled");
 	/// <summary>Enable / Disable Play Stat CitadelLaneMatchup. Default <c>True</c>. Flags: release, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_play_stats_CitadelLaneMatchup_enabled = new("sv_play_stats_CitadelLaneMatchup_enabled");
 	/// <summary>Enable / Disable Play Stat CitadelLaneSwap. Default <c>True</c>. Flags: release, gamedll.</summary>
@@ -6184,6 +6190,8 @@ public static class ConVars {
 	public static readonly GameConVar<bool> sv_play_stats_ModifierCacheValue_enabled = new("sv_play_stats_ModifierCacheValue_enabled");
 	/// <summary>Enable / Disable Play Stat S2MatchPerf. Default <c>True</c>. Flags: release, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_play_stats_S2MatchPerf_enabled = new("sv_play_stats_S2MatchPerf_enabled");
+	/// <summary>Enable / Disable Play Stat S2NetMsgSize. Default <c>True</c>. Flags: release, gamedll.</summary>
+	public static readonly GameConVar<bool> sv_play_stats_S2NetMsgSize_enabled = new("sv_play_stats_S2NetMsgSize_enabled");
 	/// <summary>Enable / Disable Play Stat StatCacheSummary. Default <c>True</c>. Flags: release, gamedll.</summary>
 	public static readonly GameConVar<bool> sv_play_stats_StatCacheSummary_enabled = new("sv_play_stats_StatCacheSummary_enabled");
 	/// <summary>Enable / Disable Play Stat StatCacheValue. Default <c>True</c>. Flags: release, gamedll.</summary>

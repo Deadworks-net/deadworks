@@ -33,6 +33,10 @@ public static partial class Schema {
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_PreExplodeParticle => GetBufferString(__m_PreExplodeParticle);
 
+		private static readonly SchemaField __m_ReviveCooldownBuffModifier = new("CCitadel_Ability_Frank_ReviveVData", "m_ReviveCooldownBuffModifier");
+		/// <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
+		public CCitadelModifierVData? m_ReviveCooldownBuffModifier => EmbeddedSubclass<CCitadelModifierVData>(__m_ReviveCooldownBuffModifier);
+
 		private static readonly SchemaField __m_RevivingModifier = new("CCitadel_Ability_Frank_ReviveVData", "m_RevivingModifier");
 		/// <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
 		public CCitadelModifierVData? m_RevivingModifier => EmbeddedSubclass<CCitadelModifierVData>(__m_RevivingModifier);

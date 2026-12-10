@@ -29,6 +29,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Can this hero make it into the tunnel areas without it being a bug.</summary>
 		public bool m_bAllowedInTunnels { get => Get<bool>(__m_bAllowedInTunnels); set => Set(__m_bAllowedInTunnels, value); }
 
+		private static readonly SchemaField __m_bAnimateLowFrictionFromVelocity = new("CitadelHeroData_t", "m_bAnimateLowFrictionFromVelocity");
+		/// <summary><c>bool</c>. Use velocity instead of steering input for locomotion anims on low friction ground (heroes with skating anims). Moving backwards still uses steering input.</summary>
+		public bool m_bAnimateLowFrictionFromVelocity { get => Get<bool>(__m_bAnimateLowFrictionFromVelocity); set => Set(__m_bAnimateLowFrictionFromVelocity, value); }
+
 		private static readonly SchemaField __m_bDisabled = new("CitadelHeroData_t", "m_bDisabled");
 		/// <summary><c>bool</c>. Wrapped by <c>CitadelHeroData.Disabled</c> in DeadworksManaged.Api.</summary>
 		public bool m_bDisabled { get => Get<bool>(__m_bDisabled); set => Set(__m_bDisabled, value); }
@@ -112,6 +116,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_flMinMidHealthPercentage = new("CitadelHeroData_t", "m_flMinMidHealthPercentage");
 		/// <summary><c>float32</c>. Percentage of health to be considered mid health. Wrapped by <c>CitadelHeroData.MinMidHealthPercentage</c> in DeadworksManaged.Api.</summary>
 		public float m_flMinMidHealthPercentage { get => Get<float>(__m_flMinMidHealthPercentage); set => Set(__m_flMinMidHealthPercentage, value); }
+
+		private static readonly SchemaField __m_flSlipperyAccelResistance = new("CitadelHeroData_t", "m_flSlipperyAccelResistance");
+		/// <summary><c>float32</c>. Acceleration resistance to low friction ground (ice). 0 = none, 1 = accelerate like normal ground. Doesn't affect sliding.</summary>
+		public float m_flSlipperyAccelResistance { get => Get<float>(__m_flSlipperyAccelResistance); set => Set(__m_flSlipperyAccelResistance, value); }
 
 		private static readonly SchemaField __m_flStealthSpeedMetersPerSecond = new("CitadelHeroData_t", "m_flStealthSpeedMetersPerSecond");
 		/// <summary><c>float32</c>. Wrapped by <c>CitadelHeroData.StealthSpeedMetersPerSecond</c> in DeadworksManaged.Api.</summary>

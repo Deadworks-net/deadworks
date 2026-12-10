@@ -11,5 +11,6 @@ public static partial class Schema {
 		EVENT_ID_NONE = 0,
 		EVENT_ID_NYC_CATALOG = 1,
 		EVENT_ID_HALLOWEEN_2026 = 2,
+		EVENT_ID_XMAS_2026 = 3,
 	}
 }
