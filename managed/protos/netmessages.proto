@@ -1,5 +1,6 @@
 import "networkbasetypes.proto";
 import "source2_steam_stats.proto";
+import "google/protobuf/descriptor.proto";
 
 enum CLC_Messages {
 	clc_ClientInfo = 20;
@@ -416,9 +417,10 @@ message CSVCMsg_CreateStringTable {
 	optional int32 user_data_size_bits = 5;
 	optional int32 flags = 6;
 	optional bytes string_data = 7;
-	optional int32 uncompressed_size = 8;
 	optional bool data_compressed = 9;
 	optional bool using_varint_bitcounts = 10;
+
+	reserved 8;
 }
 
 message CSVCMsg_UpdateStringTable {
