@@ -25,6 +25,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Disabled for bots.</summary>
 		public bool m_bDisabledForBots { get => Get<bool>(__m_bDisabledForBots); set => Set(__m_bDisabledForBots, value); }
 
+		private static readonly SchemaField __m_bNotPurchasable = new("CitadelItemVData", "m_bNotPurchasable");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bNotPurchasable { get => Get<bool>(__m_bNotPurchasable); set => Set(__m_bNotPurchasable, value); }
+
 		private static readonly SchemaField __m_bShowTextDescription = new("CitadelItemVData", "m_bShowTextDescription");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bShowTextDescription { get => Get<bool>(__m_bShowTextDescription); set => Set(__m_bShowTextDescription, value); }
