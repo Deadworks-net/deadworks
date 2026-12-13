@@ -339,7 +339,7 @@ fn refresh_list_from(api_url: &str) -> bool {
 
     let url = format!("{}/api/browse/raw", api_url);
     let got = tauri::async_runtime::block_on(async move {
-        let resp = reqwest::get(&url).await.ok()?;
+        let resp = crate::addons::api_client().get(&url).send().await.ok()?;
         if !resp.status().is_success() {
             return None;
         }

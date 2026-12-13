@@ -352,9 +352,23 @@ pub(crate) fn resolve_api_url(app: &tauri::AppHandle) -> String {
     DEFAULT_API_URL.to_string()
 }
 
+/// The client for the Deadworks API's small JSON and image requests. A stalled API has to fail the call: the
+/// in-game bridge serves one request at a time, and a manifest fetch can't be cancelled.
+pub(crate) fn api_client() -> &'static reqwest::Client {
+    static CLIENT: std::sync::OnceLock<reqwest::Client> = std::sync::OnceLock::new();
+    CLIENT.get_or_init(|| {
+        reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(15))
+            .build()
+            .expect("API client")
+    })
+}
+
 async fn fetch_manifest(api_url: &str, server_id: &str) -> Result<ContentManifest, String> {
     let url = format!("{}/api/servers/{}/content", api_url, server_id);
-    let resp = reqwest::get(&url)
+    let resp = api_client()
+        .get(&url)
+        .send()
         .await
         .map_err(|e| format!("API request failed: {}", e))?;
     if !resp.status().is_success() {
@@ -369,7 +383,9 @@ async fn fetch_manifest(api_url: &str, server_id: &str) -> Result<ContentManifes
 /// knows about a server.
 async fn lookup_manifest(api_url: &str, addr: &str) -> Result<ContentManifest, String> {
     let url = format!("{}/api/servers/lookup?address={}", api_url, addr);
-    let resp = reqwest::get(&url)
+    let resp = api_client()
+        .get(&url)
+        .send()
         .await
         .map_err(|e| format!("API request failed: {}", e))?;
     if resp.status().as_u16() == 404 {
