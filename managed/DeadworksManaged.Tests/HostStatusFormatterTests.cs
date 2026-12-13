@@ -109,13 +109,12 @@ public class HostStatusFormatterTests
     [InlineData("100% %s %n")]
     [InlineData("héros 日本語 😀")]
     [InlineData("<b>&'+</b>")]
-    public void NamesRoundTripOnOneAsciiLineWithoutPercent(string name)
+    public void NamesRoundTripOnOneAsciiLine(string name)
     {
         var line = HostStatusFormatter.Format(Snapshot([Player(0, name, name)]));
 
         Assert.DoesNotContain('\n', line);
         Assert.DoesNotContain('\r', line);
-        Assert.DoesNotContain('%', line);
         Assert.All(line, c => Assert.InRange(c, ' ', '~'));
 
         var root = Parse(line);

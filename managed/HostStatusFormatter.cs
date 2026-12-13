@@ -19,8 +19,7 @@ internal sealed record HostStatusSnapshot(
 
 /// <summary>
 /// Builds the single <c>DWHOST [token] {json}</c> line that <c>dw_host_status</c> prints for the launcher.
-/// The JSON is ASCII-only (the default encoder escapes everything else) and never contains a raw
-/// <c>%</c>, because the native logger hands each line to LoggingSystem_Log as a printf format string.
+/// The JSON is ASCII-only: the default encoder escapes everything else.
 /// </summary>
 internal static class HostStatusFormatter
 {
@@ -98,10 +97,10 @@ internal static class HostStatusFormatter
             w.WriteEndObject();
         });
 
-        return Prefix + (token.Length > 0 ? token + " " : "") + EscapePercent(json);
+        return Prefix + (token.Length > 0 ? token + " " : "") + json;
     }
 
-    private static string SerializePlayer(HostStatusPlayer player) => EscapePercent(Serialize(w =>
+    private static string SerializePlayer(HostStatusPlayer player) => Serialize(w =>
     {
         w.WriteStartObject();
         w.WriteNumber("slot", player.Slot);
@@ -126,7 +125,7 @@ internal static class HostStatusFormatter
             w.WriteStringValue(role);
         w.WriteEndArray();
         w.WriteEndObject();
-    }));
+    });
 
     private static string Serialize(Action<Utf8JsonWriter> write)
     {
@@ -135,7 +134,4 @@ internal static class HostStatusFormatter
             write(writer);
         return Encoding.UTF8.GetString(buffer.WrittenSpan);
     }
-
-    // '%' only ever appears inside JSON strings here, where % means the same thing.
-    private static string EscapePercent(string json) => json.Replace("%", "\\u0025");
 }
