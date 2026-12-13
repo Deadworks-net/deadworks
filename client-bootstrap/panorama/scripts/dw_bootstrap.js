@@ -30,13 +30,22 @@
     }
 
     function SetCaptionLinger(v) {
-        if (!v || v === CC_LINGER) return;
-        var n = parseFloat(v);
-        if (!isFinite(n) || n < 0 || n > 5) return;
-        CC_LINGER = v;
-        $.Msg(DW_TAG, " server set cc_linger_time ", v);
-        try { $.DispatchEvent("CitadelConCommand", "cc_linger_time " + v); }
+        // Send the parsed number, never the server's string: parseFloat read "0.5;quit" as 0.5 and the rest ran.
+        var n = Number(v);
+        if (!v || !isFinite(n) || n < 0 || n > 5) return;
+        var linger = String(n);
+        if (linger === CC_LINGER) return;
+        CC_LINGER = linger;
+        $.Msg(DW_TAG, " server set cc_linger_time ", linger);
+        try { $.DispatchEvent("CitadelConCommand", "cc_linger_time " + linger); }
         catch (e) {}
+    }
+
+    // The console runs each ;- or newline-separated part of a line as its own command, as if the player had typed
+    // it, and these fields carry server text and what the player typed. Without this a server could run any command.
+    function SendUi(fields) {
+        var clean = fields.map(function (f) { return String(f).replace(/[;\r\n]/g, ""); });
+        $.DispatchEvent("CitadelConCommand", "dw_ui " + clean.join("|"));
     }
 
     EnsureCaptionsEnabled();
@@ -142,8 +151,7 @@
             send: function (eventName) {
                 var parts = [entry.id, String(eventName)];
                 for (var i = 1; i < arguments.length; i++) parts.push(String(arguments[i]));
-                var cmd = "dw_ui " + parts.join("|");
-                try { $.DispatchEvent("CitadelConCommand", cmd); }
+                try { SendUi(parts); }
                 catch (e) { $.Msg(DW_TAG, " send failed: ", String(e)); }
             }
         };
@@ -239,7 +247,7 @@
     }
 
     function reportAddon(panelId, status) {
-        try { $.DispatchEvent("CitadelConCommand", "dw_ui ~|addon|" + panelId + "|" + status); }
+        try { SendUi(["~", "addon", panelId, status]); }
         catch (e) { $.Msg(DW_TAG, " addon report failed for '", panelId, "': ", String(e)); }
     }
 
@@ -400,8 +408,7 @@
         send: function (panelId, eventName) {
             var parts = [String(panelId), String(eventName)];
             for (var i = 2; i < arguments.length; i++) parts.push(String(arguments[i]));
-            var cmd = "dw_ui " + parts.join("|");
-            try { $.DispatchEvent("CitadelConCommand", cmd); }
+            try { SendUi(parts); }
             catch (e) { $.Msg(DW_TAG, " DW.send failed: ", String(e)); }
         },
         log: function () {
@@ -1151,6 +1158,9 @@
     function handleHeartbeat(rawAfterOp) {
         var parts = rawAfterOp.split(SEP);
         var token = parts[0];
+        // The server's tokens are base36. Anything else is not a Deadworks server, and the token goes back
+        // out in a console command.
+        if (!/^[0-9a-z]{1,16}$/.test(token)) return;
         _lastDwActivityMs = Date.now();
         var changed = (_sessionToken !== null && _sessionToken !== token);
         _sessionToken = token;
@@ -1167,7 +1177,7 @@
             if (parts[i] === "a") hello = true;
         }
         if (hello) {
-            try { $.DispatchEvent("CitadelConCommand", "dw_ui ~|ack|" + token + "|" + AckPanelList()); }
+            try { SendUi(["~", "ack", token, AckPanelList()]); }
             catch (e) { $.Msg(DW_TAG, " handshake ack failed: ", String(e)); }
         }
     }
@@ -1468,7 +1478,7 @@
 
         $.Msg(DW_TAG, " no heartbeat for ", HEARTBEAT_TIMEOUT_MS, "ms — tearing down UI");
 
-        try { $.DispatchEvent("CitadelConCommand", "dw_ui ~|resync|" + _sessionToken); }
+        try { SendUi(["~", "resync", _sessionToken]); }
         catch (e) { $.Msg(DW_TAG, " resync request failed: ", String(e)); }
 
         _sessionToken = null;

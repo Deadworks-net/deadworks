@@ -28,6 +28,13 @@
     var _protoWarned = false;
     var WIRE_SEP = String.fromCharCode(31);
 
+    // Same rule as SendUi in dw_bootstrap.js (a separate script domain): no field may end the dw_ui command
+    // and start another console command.
+    function sendUi(fields) {
+        var clean = fields.map(function (f) { return String(f).replace(/[;\r\n]/g, ""); });
+        $.DispatchEvent("CitadelConCommand", "dw_ui " + clean.join("|"));
+    }
+
     function attrSys(name, dflt) { return readAttr(ATTR_SYS + name, dflt); }
     function attrVal(name, dflt) { return readAttr(ATTR_VAL + name, dflt); }
 
@@ -131,7 +138,7 @@
                 if (!id) { $.Msg(TAG, " send dropped: panel id still unknown"); return; }
                 var parts = [id, String(eventName)];
                 for (var i = 1; i < arguments.length; i++) parts.push(String(arguments[i]));
-                try { $.DispatchEvent("CitadelConCommand", "dw_ui " + parts.join("|")); }
+                try { sendUi(parts); }
                 catch (e) { $.Msg(TAG, " send failed: ", String(e)); }
             },
             connected: function () { return _live === "1"; },
@@ -264,7 +271,7 @@
 
     function reportReady() {
         if (!_panelId) return;
-        try { $.DispatchEvent("CitadelConCommand", "dw_ui ~|addon|" + _panelId + "|ready"); }
+        try { sendUi(["~", "addon", _panelId, "ready"]); }
         catch (e) { $.Msg(TAG, " ready report failed: ", String(e)); }
     }
 
