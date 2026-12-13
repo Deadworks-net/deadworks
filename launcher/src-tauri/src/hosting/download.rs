@@ -14,7 +14,9 @@ pub fn client() -> reqwest::blocking::Client {
     reqwest::blocking::Client::builder()
         .user_agent(concat!("deadworks-launcher/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(Duration::from_secs(15))
-        .timeout(None)
+        // Blocking reqwest applies this to the response headers and to each read, not to the whole body: a
+        // stalled download fails after a minute (Cancel can't interrupt a read), a slow one still finishes.
+        .timeout(Duration::from_secs(60))
         // What gets downloaded gets run. A redirect to plain http is refused, not followed.
         .https_only(true)
         .build()
