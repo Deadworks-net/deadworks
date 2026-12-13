@@ -1014,6 +1014,9 @@ impl Manager {
                 return;
             }
             match result {
+                // The process died before this thread got the lock, and on_exit has already run for this
+                // run. A process stored now would never be cleared, leaving the server stuck as running.
+                Ok(_) if s.rt.exit_code.is_some() => {}
                 Ok(p) => {
                     s.rt.started_at = Some(now_secs());
                     s.proc = Some(Arc::new(p));
