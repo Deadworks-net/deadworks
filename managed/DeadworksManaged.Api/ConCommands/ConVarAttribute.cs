@@ -9,7 +9,12 @@ public sealed class ConVarAttribute : Attribute
 {
     public string Name { get; }
     public string Description { get; set; } = "";
-    public bool ServerOnly { get; set; }
+
+    /// <summary>
+    /// Only the server console and RCON may set it. Set to false to let every player set it from their own
+    /// game console: there is no permission check.
+    /// </summary>
+    public bool ServerOnly { get; set; } = true;
 
     public ConVarAttribute(string name) => Name = name;
 }
