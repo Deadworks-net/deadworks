@@ -701,11 +701,21 @@ impl Manager {
             std::thread::sleep(Duration::from_millis(250));
         }
         let mut inner = self.lock();
+        // A server still being prepared has no process to kill yet, so it can outlive the wait. Nothing
+        // has been changed at this point: bring back the ones that stopped and leave the files alone.
+        let still: Vec<String> = live
+            .iter()
+            .filter_map(|id| inner.servers.get(id).filter(|s| s.live()).map(|s| s.file.config.name.clone()))
+            .collect();
+        if !still.is_empty() {
+            let stopped = live.into_iter().filter(|id| !inner.servers.get(id).is_some_and(Server::live)).collect();
+            drop(inner);
+            self.restart_after_task(stopped, "cancelled task");
+            return Err(format!("{} didn't stop in time, so nothing was changed. Try again in a moment.", still.join(", ")));
+        }
         for id in &live {
             if let Some(s) = inner.servers.get_mut(id) {
-                if !s.live() {
-                    s.rt.state = Some(ServerState::Updating);
-                }
+                s.rt.state = Some(ServerState::Updating);
             }
         }
         drop(inner);
