@@ -20,28 +20,9 @@ public:
     void Log(LoggingVerbosity verbosity, std::string_view message) override {
         const auto ts = utils::FormattedNow();
         std::string fmtd = std::format("[{}] [{}] [{}] {}\n", ts, m_name, GetVerbosityName(verbosity), message);
-        LoggingSeverity_t severity = LS_MESSAGE;
-        switch (verbosity) {
-        case LoggingVerbosity::Verbose:
-            severity = LS_MORE_DETAILED;
-            break;
-        case LoggingVerbosity::Debug:
-            severity = LS_DETAILED;
-            break;
-        case LoggingVerbosity::Info:
-            severity = LS_MESSAGE;
-            break;
-        case LoggingVerbosity::Warning:
-            severity = LS_WARNING;
-            break;
-        case LoggingVerbosity::Error:
-            severity = LS_ERROR;
-            break;
-        case LoggingVerbosity::Critical:
-            severity = LS_ERROR;
-            break;
-        }
-        LoggingSystem_Log(m_channelId, LS_MESSAGE, Color(255, 0, 255, 255), fmtd.c_str());
+        // The text carries player names, chat and command arguments, so it is never the format. The level is
+        // in the prefix; LS_ERROR would make tier0's default response abort the process.
+        LoggingSystem_Log(m_channelId, LS_MESSAGE, Color(255, 0, 255, 255), "%s", fmtd.c_str());
     }
 
 private:
