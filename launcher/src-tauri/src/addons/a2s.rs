@@ -61,7 +61,7 @@ pub fn query_rules(addr: &str, wait: Duration, require_challenge: bool) -> Resul
             Err(e) if matches!(e.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut) => {
                 sends_left -= 1;
                 if sends_left == 0 {
-                    return Err(format!("No A2S_RULES reply from {}: {}", addr, e));
+                    return Err(format!("No A2S_RULES reply from {}", addr));
                 }
                 continue;
             }

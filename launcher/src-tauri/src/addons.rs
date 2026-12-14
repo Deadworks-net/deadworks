@@ -145,6 +145,9 @@ pub(crate) const ERR_DOWNLOAD_HOST: u8 = 9;
 /// The server's content is more than the launcher will fetch for one join.
 pub(crate) const ERR_TOO_MUCH_CONTENT: u8 = 10;
 
+/// The API's lookup answering that it knows no such server.
+const NOT_LISTED: &str = "The Deadworks API has no online server at that address";
+
 pub(crate) fn error_code(msg: &str) -> u8 {
     if msg.starts_with("FILE_IN_USE:") {
         6
@@ -159,7 +162,7 @@ pub(crate) fn error_code(msg: &str) -> u8 {
         ERR_TOO_MUCH_CONTENT
     } else if msg.contains("gameinfo.gi") || msg.contains("bootstrap addon") || msg.contains("requires bootstrap") {
         7
-    } else if msg.contains("No online server") || msg.starts_with("API returned HTTP 404") {
+    } else if msg.contains(NOT_LISTED) || msg.contains("API returned HTTP 404") {
         // Only the lookup's own "not found". A download host answering 404 is a failed
         // download, not a server that is offline.
         1
@@ -373,7 +376,7 @@ async fn lookup_manifest(api_url: &str, addr: &str) -> Result<ContentManifest, S
         .await
         .map_err(|e| format!("API request failed: {}", e))?;
     if resp.status().as_u16() == 404 {
-        return Err("No online server found at that address (HTTP 404)".into());
+        return Err(NOT_LISTED.into());
     }
     if !resp.status().is_success() {
         return Err(format!("API returned HTTP {}", resp.status()));
@@ -897,20 +900,16 @@ async fn resolve_items(
     strictness: Strictness,
 ) -> Result<Resolved, String> {
     let advertised = query_advertised(addr).await;
-    if preferred_source(advertised.as_ref(), record.is_some()) == Some(Source::Api) {
+    if preferred_source(advertised.as_ref().ok(), record.is_some()) == Some(Source::Api) {
         if let Some(record) = record {
-            match record.items(api_url).await {
-                Ok(items) => return Ok(Resolved { items, source: Source::Api, incomplete: false }),
-                Err(e) if advertised.is_none() => return Err(e),
-                Err(e) => eprintln!("[content] No API record of {addr} ({e}); using what it advertises"),
+            match (record.items(api_url).await, &advertised) {
+                (Ok(items), _) => return Ok(Resolved { items, source: Source::Api, incomplete: false }),
+                (Err(e), Err(unadvertised)) => return Err(unknown_content(unadvertised, &e)),
+                (Err(e), Ok(_)) => eprintln!("[content] No API record of {addr} ({e}); using what it advertises"),
             }
         }
     }
-    let Some(advertised) = advertised else {
-        return Err(format!(
-            "{addr} does not advertise its content, and the Deadworks API has no record of it"
-        ));
-    };
+    let advertised = advertised.map_err(|e| unknown_content(&e, NOT_LISTED))?;
     if !advertised.complete {
         // Entries past the reply's size cap, or ones the server could not hash, are not known.
         eprintln!("[content] {addr} did not advertise all of its content; installing what it listed");
@@ -922,21 +921,24 @@ async fn resolve_items(
     })
 }
 
-/// What the server at `addr` advertises in A2S_RULES. None when it does not answer (an older
-/// server, or one started with -nomaster) or does not use the format.
-async fn query_advertised(addr: &str) -> Option<rules::Advertised> {
+/// The error when neither the server nor the API said what to install. Both reasons are given,
+/// the server's first: the API not listing a server is normal for one that advertises its own
+/// content, so on its own it sends people looking in the wrong place.
+fn unknown_content(server: &str, api: &str) -> String {
+    format!("Could not find out which addons and maps this server needs. {server}. {api}.")
+}
+
+/// What the server at `addr` advertises in A2S_RULES. An error saying why when it does not
+/// answer (an older server, or one started with -nomaster) or does not use the format.
+async fn query_advertised(addr: &str) -> Result<rules::Advertised, String> {
     let query_addr = addr.to_string();
     let stranger = !fetch::server_is_local(addr);
     let reply = tokio::task::spawn_blocking(move || a2s::query_rules(&query_addr, RULES_TIMEOUT, stranger))
         .await
-        .ok()?;
-    let advertised = match reply {
-        Ok(reply) => rules::parse(&reply)?,
-        Err(e) => {
-            eprintln!("[content] {e}");
-            return None;
-        }
-    };
+        .map_err(|e| format!("A2S_RULES query to {addr} failed: {e}"))?
+        .inspect_err(|e| eprintln!("[content] {e}"))?;
+    let advertised =
+        rules::parse(&reply).ok_or_else(|| format!("{addr} answered A2S_RULES but does not list its content"))?;
     if !advertised.rejected.is_empty() {
         eprintln!(
             "[content] Ignoring content with unsafe names from {}: {}",
@@ -944,7 +946,7 @@ async fn query_advertised(addr: &str) -> Option<rules::Advertised> {
             advertised.rejected.join(", ")
         );
     }
-    Some(advertised)
+    Ok(advertised)
 }
 
 /// Install items for what a server advertised: fetched from its dw_fastdl host,
@@ -1443,9 +1445,15 @@ mod tests {
         // A download host that is missing the file or is down is not "server offline" or "API down".
         assert_eq!(error_code("Download failed for turbo: HTTP 404 Not Found"), ERR_DOWNLOAD_HOST);
         assert_eq!(error_code("Download request failed for turbo: error sending request"), ERR_DOWNLOAD_HOST);
-        assert_eq!(error_code("No online server found at that address (HTTP 404)"), 1);
-        assert_eq!(error_code("API returned HTTP 404 Not Found"), 1);
-        assert_eq!(error_code("API returned HTTP 502 Bad Gateway"), 2);
+        for (api, code) in [
+            (NOT_LISTED, 1),
+            ("API returned HTTP 404 Not Found", 1),
+            ("API returned HTTP 502 Bad Gateway", 2),
+            ("API request failed: error sending request", 2),
+        ] {
+            assert_eq!(error_code(api), code);
+            assert_eq!(error_code(&unknown_content("No A2S_RULES reply from 203.0.113.5:27015", api)), code);
+        }
         // A file's name cannot steer the classification.
         assert_eq!(
             error_code("downloaded bootstrap_gameinfo.gi does not match the version the server runs (got a, expected b)"),
@@ -1534,6 +1542,31 @@ mod tests {
                 "/maps/gone.vpk.bz2",
             ]
         );
+    }
+
+    /// What a relay that drops queries looks like. Reporting only the API's 404 here had an
+    /// operator looking for the fault in the API.
+    #[test]
+    fn a_server_that_does_not_answer_is_named_before_the_api_not_listing_it() {
+        let silent = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+        let addr = silent.local_addr().unwrap().to_string();
+        let (api, _) = stub_host(&[]);
+        let err = tauri::async_runtime::block_on(resolve_items(
+            &addr,
+            &api,
+            Some(&ApiRecord::Address(&addr)),
+            Strictness::Exact,
+        ))
+        .err()
+        .unwrap();
+        assert_eq!(
+            err,
+            format!(
+                "Could not find out which addons and maps this server needs. \
+                 No A2S_RULES reply from {addr}. The Deadworks API has no online server at that address."
+            )
+        );
+        assert_eq!(error_code(&err), 1);
     }
 
     fn item(filename: &str, kind: &str) -> ManifestItem {
