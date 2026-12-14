@@ -2,7 +2,16 @@
 
 A server-side modding framework for [Deadlock](https://store.steampowered.com/app/1422450/Deadlock/).
 
-> **Early development** — APIs are not finalized and will change without notice. We are not distributing prebuilt binaries at this time. Early users and contributors should build from source.
+> **Early development** — APIs are not finalized and will change without notice.
+
+| I want to... | Start here |
+| --- | --- |
+| Play on custom servers | Get the launcher from [deadworks.net](https://deadworks.net/), or see [who is online](https://deadworks.net/servers) |
+| Run a server on my PC | The launcher's **Host** tab |
+| Run a server on Linux | [Docker](#hosting-on-linux-docker) |
+| Write a plugin | [Developer docs](https://docs.deadworks.net/getting-started/setup) |
+| Download a prebuilt Deadworks | [Releases](https://github.com/Deadworks-net/deadworks/releases/latest) |
+| Work on Deadworks itself | Build it from source, as below |
 
 ## Prerequisites
 
