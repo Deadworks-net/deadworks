@@ -80,14 +80,9 @@ public sealed unsafe class CCitadelPlayerPawn : CBasePlayerPawn {
 	/// <summary>Which way the player's camera is facing. Save this to restore their view later with <see cref="TeleportWithView"/>.</summary>
 	public Vector3 CameraAngles => _clientCamera.Get(Handle);
 
+	private static readonly SchemaAccessor<Vector3> _viewAngles = new("CBasePlayerPawn"u8, "v_angle"u8);
 	/// <summary>Raw server-side view angles from CUserCmd (v_angle). Full float precision, no quantization.</summary>
-	public unsafe Vector3 ViewAngles {
-		get {
-			// v_angle is at offset 0xC48 in CBasePlayerPawn (not networked, server-only)
-			float* p = (float*)(Handle + 0xC48);
-			return new Vector3(p[0], p[1], p[2]);
-		}
-	}
+	public Vector3 ViewAngles => _viewAngles.Get(Handle);
 
 	private static readonly SchemaAccessor<int> _level = new("CCitadelPlayerPawn"u8, "m_nLevel"u8);
 	public int Level { get => _level.Get(Handle); set => _level.Set(Handle, value); }
