@@ -7,7 +7,7 @@ namespace DeadworksManaged.Api;
 
 /// <summary>
 /// Replaces the value an <see cref="AnimGraph"/> reads for one parameter. Get one from
-/// <see cref="AnimGraph.Override(string, float, int, Duration?)"/> or its overloads.
+/// <see cref="AnimGraph.Override{T}(AnimParam{T}, T, int, Duration?)"/> or its overloads.
 /// </summary>
 /// <remarks>
 /// It lasts until you <see cref="Remove"/> it, its duration runs out, the entity is removed or your plugin unloads.
@@ -58,7 +58,7 @@ public abstract class AnimOverride : IDisposable {
 	/// <summary>Same as <see cref="Remove"/>.</summary>
 	public void Dispose() => Remove();
 
-	/// <summary>Parameter, value and priority, for logs.</summary>
+	/// <summary>Returns the parameter, value and priority, for logs.</summary>
 	public override string ToString()
 		=> $"{Parameter} = {AnimParameter.Format(BoxedValue)} (priority {Priority}{(IsActive ? IsApplied ? "" : ", not applied" : ", ended")})";
 

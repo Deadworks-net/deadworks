@@ -26,7 +26,7 @@ public static class HeroAnimParameters {
 	public static readonly AnimParam<string> BaseAction = new("base_action");
 	/// <summary><c>movement_type</c>: <c>"running"</c>, <c>"run_to_stop"</c>, <c>"in_air"</c>, or <c>""</c> standing.</summary>
 	public static readonly AnimParam<string> MovementType = new("movement_type");
-	/// <summary><c>emote</c>: such as <c>"emote_01"</c> or <c>"spicy_idle_01"</c>. An emote keeps playing after the override ends, so a short one starts it.</summary>
+	/// <summary><c>emote</c>: such as <c>"emote_01"</c> or <c>"spicy_idle_01"</c>. An emote keeps playing after the override ends, so a short override starts one.</summary>
 	public static readonly AnimParam<string> Emote = new("emote");
 	/// <summary><c>flinch</c>: the hit reaction, <c>"back"</c>, <c>"left"</c> or <c>"right"</c>.</summary>
 	public static readonly AnimParam<string> Flinch = new("flinch");
@@ -82,7 +82,7 @@ public static class HeroAnimParameters {
 	public static readonly AnimParam<float> LookPitchSpeed = new("look_pitch_speed");
 	/// <summary><c>has_look_target</c>: turns the hero toward <see cref="LookTarget"/>.</summary>
 	public static readonly AnimParam<bool> HasLookTarget = new("has_look_target");
-	/// <summary><c>look_target</c>: where to look while <see cref="HasLookTarget"/> is true, in the hero's local space (x forward, y left, z up). Only its direction matters much.</summary>
+	/// <summary><c>look_target</c>: where to look while <see cref="HasLookTarget"/> is true, in the hero's local space (x forward, y left, z up).</summary>
 	public static readonly AnimParam<Vector3> LookTarget = new("look_target");
 
 	// --- Weapon (Float) ---

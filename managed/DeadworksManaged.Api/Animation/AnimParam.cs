@@ -19,7 +19,7 @@ public abstract class AnimParam {
 	/// <summary>The kind of value it holds.</summary>
 	public AnimParameterType Type { get; }
 
-	/// <summary>The name.</summary>
+	/// <summary>Returns the name.</summary>
 	public override string ToString() => Name;
 }
 

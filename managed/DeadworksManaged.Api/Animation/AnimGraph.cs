@@ -11,8 +11,8 @@ namespace DeadworksManaged.Api;
 /// <remarks>
 /// <para>
 /// The graph picks animations from named <see cref="Parameters"/> that the game sets every tick from the entity's
-/// movement, abilities and modifiers. Writing them yourself wouldn't stick, so <see cref="Override{T}(AnimParam{T}, T, int, Duration?)"/>
-/// replaces the value the graph reads instead, until you remove it. Players see the result with no client mod.
+/// movement, abilities and modifiers, so a value you write is lost on the next tick. <see cref="Override{T}(AnimParam{T}, T, int, Duration?)"/>
+/// replaces the value the graph reads until you remove it. Players see the result with no client mod.
 /// </para>
 /// <para>
 /// An override can only reach animations the graph already has. An ID state can also need other parameters to agree:
@@ -55,7 +55,7 @@ public sealed unsafe class AnimGraph {
 		}
 	}
 
-	/// <summary>The parameter with this name, or null if the graph has none.</summary>
+	/// <summary>Returns the parameter with this name, or null if the graph has none.</summary>
 	public AnimParameter? Find(string name) {
 		var table = Table;
 		int index = table?.IndexOf(name) ?? -1;
@@ -76,14 +76,14 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Every active override on this entity, from any plugin.</summary>
 	public IReadOnlyList<AnimOverride> Overrides => AnimOverrides.On(Entity);
 
-	/// <summary>The value the graph reads: the winning override's if one applies, else the game's.</summary>
+	/// <summary>Returns the value the graph reads: the winning override's if one applies, else the game's.</summary>
 	/// <param name="parameter">The parameter.</param>
 	/// <param name="ignoreOverrides">Read the game's own value.</param>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
 	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
 	public T Get<T>(AnimParam<T> parameter, bool ignoreOverrides = false) => (T)Read(parameter.Name, parameter.Type, ignoreOverrides)!;
 
-	/// <summary>The value the graph reads: the winning override's if one applies, else the game's.</summary>
+	/// <summary>Returns the value the graph reads: the winning override's if one applies, else the game's.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Float"/> parameter.</param>
 	/// <param name="ignoreOverrides">Read the game's own value.</param>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -108,7 +108,7 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="parameter">The parameter.</param>
 	/// <param name="value">The value. For an ID, <c>""</c> means none.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Keep it to change its value or remove it.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -123,7 +123,7 @@ public sealed unsafe class AnimGraph {
 	/// </summary>
 	/// <param name="parameter">The parameter.</param>
 	/// <param name="value">Computes the value.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Setting its <see cref="AnimOverride{T}.Value"/> stops the computing.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -143,7 +143,7 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Float"/> parameter.</param>
 	/// <param name="value">The value.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Keep it to change its value or remove it.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -155,7 +155,7 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Bool"/> parameter.</param>
 	/// <param name="value">The value.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Keep it to change its value or remove it.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -167,7 +167,7 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">An <see cref="AnimParameterType.Id"/> parameter. <see cref="AnimParameter.KnownValues"/> lists what the graph checks for.</param>
 	/// <param name="value">The ID, or <c>""</c> for none.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Keep it to change its value or remove it.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -179,7 +179,7 @@ public sealed unsafe class AnimGraph {
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Vector"/> parameter.</param>
 	/// <param name="value">The value.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameter, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Keep it to change its value or remove it.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
@@ -193,7 +193,7 @@ public sealed unsafe class AnimGraph {
 	/// <see cref="HeroAnimParameters.LookTarget"/>. It keeps facing the point as the hero moves and turns.
 	/// </summary>
 	/// <param name="point">Where to look, in world space.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameters with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameters, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
 	/// <returns>The override. Remove it to hand the look back to the game.</returns>
 	/// <exception cref="KeyNotFoundException">The graph has no look target, as on a trooper.</exception>
@@ -202,12 +202,12 @@ public sealed unsafe class AnimGraph {
 		=> AddLook(() => ToLocal(Entity, point), priority, duration, Assembly.GetCallingAssembly());
 
 	/// <summary>
-	/// Turns a hero toward another entity and keeps following it: a hero's eyes (a player controller means its hero),
-	/// or any other entity's origin. Ends when the target is removed.
+	/// Turns a hero toward an entity and follows it until the entity is removed. Aims at a hero's eyes and at any other
+	/// entity's origin. A player controller stands for its hero.
 	/// </summary>
 	/// <param name="target">What to look at.</param>
 	/// <param name="offset">Added to the point looked at, in world space.</param>
-	/// <param name="priority">Beats your and other plugins' overrides of the same parameters with a lower priority.</param>
+	/// <param name="priority">Higher beats other overrides of the same parameters, from any plugin. On a tie, the newest wins.</param>
 	/// <param name="duration">Removes it after this long. Null keeps it until you remove it or the target is removed.</param>
 	/// <returns>The override. Remove it to hand the look back to the game.</returns>
 	/// <exception cref="ArgumentException">The target no longer exists.</exception>
@@ -238,7 +238,7 @@ public sealed unsafe class AnimGraph {
 				animOverride.Remove();
 	}
 
-	/// <summary>The entity and variation, for logs.</summary>
+	/// <summary>Returns the entity and variation, for logs.</summary>
 	public override string ToString() => $"AnimGraph({Describe()}, {Variation})";
 
 	internal nint Instance {

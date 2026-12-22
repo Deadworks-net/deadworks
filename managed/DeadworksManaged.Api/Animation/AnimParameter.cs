@@ -66,7 +66,7 @@ public sealed class AnimParameter {
 	public AnimOverride<Vector3> Override(Vector3 value, int priority = 0, Duration? duration = null)
 		=> Graph.Add(Name, AnimParameterType.Vector, value, null, priority, duration, Assembly.GetCallingAssembly());
 
-	/// <summary>Name, type and value, for logs.</summary>
+	/// <summary>Returns the name, type and value, for logs.</summary>
 	public override string ToString() => $"{Name} ({Type}) = {Format(Value)}";
 
 	internal static string Format(object? value) => value switch {
