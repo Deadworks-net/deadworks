@@ -11,7 +11,7 @@ namespace DeadworksManaged.Api;
 /// <remarks>
 /// <para>
 /// The graph picks animations from named <see cref="Parameters"/> that the game sets every tick from the entity's
-/// movement, abilities and modifiers. Writing them yourself wouldn't stick, so <see cref="Override(string, float, int, Duration?)"/>
+/// movement, abilities and modifiers. Writing them yourself wouldn't stick, so <see cref="Override{T}(AnimParam{T}, T, int, Duration?)"/>
 /// replaces the value the graph reads instead, until you remove it. Players see the result with no client mod.
 /// </para>
 /// <para>
@@ -21,13 +21,14 @@ namespace DeadworksManaged.Api;
 /// </para>
 /// </remarks>
 /// <example>
-/// Hold a hero in a crouch for 3 seconds, and give Infernus the flame dash pose until removed:
+/// Crouch for 3 seconds, look at another hero until told otherwise, and animate at half speed:
 /// <code>
 /// var graph = pawn.AnimGraph!;
 /// graph.Override(HeroAnimParameters.CrouchFraction, 1f, duration: 3.Seconds());
-/// var dash = graph.Override(HeroAnimParameters.HeroState, "flame_dash");
+/// var look = graph.LookAt(otherPawn);
+/// graph.Override(HeroAnimParameters.TimeScale, 0.5f);
 /// // ...
-/// dash.Remove();
+/// look.Remove();
 /// </code>
 /// </example>
 public sealed unsafe class AnimGraph {
@@ -61,13 +62,26 @@ public sealed unsafe class AnimGraph {
 		return index >= 0 ? new AnimParameter(this, name, table!.Types[index]) : null;
 	}
 
+	/// <inheritdoc cref="Find(string)"/>
+	public AnimParameter? Find(AnimParam parameter) => Find(parameter.Name);
+
 	/// <summary>The parameter with this name.</summary>
 	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
 	public AnimParameter this[string name]
 		=> Find(name) ?? throw new KeyNotFoundException($"{Describe()} has no animation parameter '{name}'.");
 
+	/// <inheritdoc cref="this[string]"/>
+	public AnimParameter this[AnimParam parameter] => this[parameter.Name];
+
 	/// <summary>Every active override on this entity, from any plugin.</summary>
 	public IReadOnlyList<AnimOverride> Overrides => AnimOverrides.On(Entity);
+
+	/// <summary>The value the graph reads: the winning override's if one applies, else the game's.</summary>
+	/// <param name="parameter">The parameter.</param>
+	/// <param name="ignoreOverrides">Read the game's own value.</param>
+	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
+	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
+	public T Get<T>(AnimParam<T> parameter, bool ignoreOverrides = false) => (T)Read(parameter.Name, parameter.Type, ignoreOverrides)!;
 
 	/// <summary>The value the graph reads: the winning override's if one applies, else the game's.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Float"/> parameter.</param>
@@ -92,6 +106,41 @@ public sealed unsafe class AnimGraph {
 	public Vector3 GetVector(string name, bool ignoreOverrides = false) => (Vector3)Read(name, AnimParameterType.Vector, ignoreOverrides)!;
 
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
+	/// <param name="parameter">The parameter.</param>
+	/// <param name="value">The value. For an ID, <c>""</c> means none.</param>
+	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
+	/// <returns>The override. Keep it to change its value or remove it.</returns>
+	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
+	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public AnimOverride<T> Override<T>(AnimParam<T> parameter, T value, int priority = 0, Duration? duration = null)
+		=> Add(parameter.Name, parameter.Type, value, null, priority, duration, Assembly.GetCallingAssembly());
+
+	/// <summary>
+	/// Makes the graph read a value you compute, instead of the game's. <paramref name="value"/> runs once now and then
+	/// every tick; if it throws, the override ends.
+	/// </summary>
+	/// <param name="parameter">The parameter.</param>
+	/// <param name="value">Computes the value.</param>
+	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
+	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
+	/// <returns>The override. Setting its <see cref="AnimOverride{T}.Value"/> stops the computing.</returns>
+	/// <exception cref="KeyNotFoundException">The graph has no such parameter.</exception>
+	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
+	/// <example>
+	/// Nod up and down for 4 seconds:
+	/// <code>
+	/// graph.Override(HeroAnimParameters.LookPitch, () => 30 * MathF.Sin(GlobalVars.TickCount * 0.2f), duration: 4.Seconds());
+	/// </code>
+	/// </example>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public AnimOverride<T> Override<T>(AnimParam<T> parameter, Func<T> value, int priority = 0, Duration? duration = null) {
+		ArgumentNullException.ThrowIfNull(value);
+		return Add(parameter.Name, parameter.Type, default!, value, priority, duration, Assembly.GetCallingAssembly());
+	}
+
+	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Float"/> parameter.</param>
 	/// <param name="value">The value.</param>
 	/// <param name="priority">Beats your and other plugins' overrides of the same parameter with a lower priority.</param>
@@ -101,7 +150,7 @@ public sealed unsafe class AnimGraph {
 	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<float> Override(string name, float value, int priority = 0, Duration? duration = null)
-		=> Add(name, AnimParameterType.Float, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Add(name, AnimParameterType.Float, value, null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Bool"/> parameter.</param>
@@ -113,7 +162,7 @@ public sealed unsafe class AnimGraph {
 	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<bool> Override(string name, bool value, int priority = 0, Duration? duration = null)
-		=> Add(name, AnimParameterType.Bool, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Add(name, AnimParameterType.Bool, value, null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">An <see cref="AnimParameterType.Id"/> parameter. <see cref="AnimParameter.KnownValues"/> lists what the graph checks for.</param>
@@ -125,7 +174,7 @@ public sealed unsafe class AnimGraph {
 	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<string> Override(string name, string value, int priority = 0, Duration? duration = null)
-		=> Add(name, AnimParameterType.Id, value ?? "", priority, duration, Assembly.GetCallingAssembly());
+		=> Add(name, AnimParameterType.Id, value ?? "", null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <summary>Makes the graph read <paramref name="value"/> for a parameter instead of the game's value.</summary>
 	/// <param name="name">A <see cref="AnimParameterType.Vector"/> parameter.</param>
@@ -137,7 +186,48 @@ public sealed unsafe class AnimGraph {
 	/// <exception cref="ArgumentException">The parameter holds another type.</exception>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<Vector3> Override(string name, Vector3 value, int priority = 0, Duration? duration = null)
-		=> Add(name, AnimParameterType.Vector, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Add(name, AnimParameterType.Vector, value, null, priority, duration, Assembly.GetCallingAssembly());
+
+	/// <summary>
+	/// Turns a hero toward a point in the world, through <see cref="HeroAnimParameters.HasLookTarget"/> and
+	/// <see cref="HeroAnimParameters.LookTarget"/>. It keeps facing the point as the hero moves and turns.
+	/// </summary>
+	/// <param name="point">Where to look, in world space.</param>
+	/// <param name="priority">Beats your and other plugins' overrides of the same parameters with a lower priority.</param>
+	/// <param name="duration">Removes it after this long. Null keeps it until you remove it.</param>
+	/// <returns>The override. Remove it to hand the look back to the game.</returns>
+	/// <exception cref="KeyNotFoundException">The graph has no look target, as on a trooper.</exception>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public AnimOverride LookAt(Vector3 point, int priority = 0, Duration? duration = null)
+		=> AddLook(() => ToLocal(Entity, point), priority, duration, Assembly.GetCallingAssembly());
+
+	/// <summary>
+	/// Turns a hero toward another entity and keeps following it: a hero's eyes (a player controller means its hero),
+	/// or any other entity's origin. Ends when the target is removed.
+	/// </summary>
+	/// <param name="target">What to look at.</param>
+	/// <param name="offset">Added to the point looked at, in world space.</param>
+	/// <param name="priority">Beats your and other plugins' overrides of the same parameters with a lower priority.</param>
+	/// <param name="duration">Removes it after this long. Null keeps it until you remove it or the target is removed.</param>
+	/// <returns>The override. Remove it to hand the look back to the game.</returns>
+	/// <exception cref="ArgumentException">The target no longer exists.</exception>
+	/// <exception cref="KeyNotFoundException">The graph has no look target, as on a trooper.</exception>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public AnimOverride LookAt(CBaseEntity target, Vector3 offset = default, int priority = 0, Duration? duration = null) {
+		ArgumentNullException.ThrowIfNull(target);
+		if (LookPoint(target) is not { } start)
+			throw new ArgumentException("The target no longer exists.", nameof(target));
+		AnimOverride? look = null;
+		var last = start + offset;
+		look = AddLook(() => {
+			if (LookPoint(target) is { } point)
+				last = point + offset;
+			else
+				look?.Remove();
+			return ToLocal(Entity, last);
+		}, priority, duration, Assembly.GetCallingAssembly());
+		return look;
+	}
 
 	/// <summary>Removes the overrides your plugin put on this entity.</summary>
 	[MethodImpl(MethodImplOptions.NoInlining)]
@@ -173,17 +263,52 @@ public sealed unsafe class AnimGraph {
 		return AnimGraphTable.ReadGameValue(instance, index);
 	}
 
-	internal AnimOverride<T> Add<T>(string name, AnimParameterType type, T value, int priority, Duration? duration, Assembly caller) {
+	internal AnimOverride<T> Add<T>(string name, AnimParameterType type, T value, Func<T>? source, int priority, Duration? duration, Assembly caller) {
 		var table = Table ?? throw new InvalidOperationException($"{Describe()} has no animation graph.");
 		int index = table.IndexOf(name);
 		if (index < 0)
 			throw new KeyNotFoundException($"{Describe()} has no animation parameter '{name}'.");
 		if (table.Types[index] != type)
 			throw new ArgumentException($"'{name}' is a {table.Types[index]} parameter, so it can't take a {type} value.", nameof(name));
-		var animOverride = new AnimOverride<T>(Entity, name, type, value, priority, AnimOverrides.ExpireTick(duration),
+		if (source != null)
+			value = source();
+		if (value is null && typeof(T) == typeof(string))
+			value = (T)(object)"";
+		var animOverride = new AnimOverride<T>(Entity, name, type, value, source, priority, AnimOverrides.ExpireTick(duration),
 			AssemblyLoadContext.GetLoadContext(caller));
 		AnimOverrides.Add(animOverride);
 		return animOverride;
+	}
+
+	private AnimOverride AddLook(Func<Vector3> local, int priority, Duration? duration, Assembly caller) {
+		var on = Add(HeroAnimParameters.HasLookTarget.Name, AnimParameterType.Bool, true, null, priority, duration, caller);
+		try {
+			var target = Add(HeroAnimParameters.LookTarget.Name, AnimParameterType.Vector, default, local, priority, duration, caller);
+			target.Linked = on;
+			return target;
+		} catch {
+			on.Remove();
+			throw;
+		}
+	}
+
+	/// <summary>Where a look at this entity aims, or null once it's gone.</summary>
+	private static Vector3? LookPoint(CBaseEntity target) {
+		if (target is CCitadelPlayerController controller)
+			return controller.IsValid && controller.GetHeroPawn() is { } hero ? hero.EyePosition : null;
+		if (!target.IsValid)
+			return null;
+		return target is CCitadelPlayerPawn pawn ? pawn.EyePosition : target.Position;
+	}
+
+	/// <summary>A world point in the entity's local space (x forward, y left, z up), which is what look_target takes.</summary>
+	internal static Vector3 ToLocal(CBaseEntity entity, Vector3 world) => ToLocal(entity.Position, entity.Rotation.Y, world);
+
+	internal static Vector3 ToLocal(Vector3 origin, float yawDegrees, Vector3 world) {
+		var offset = world - origin;
+		float yaw = -yawDegrees * MathF.PI / 180;
+		float cos = MathF.Cos(yaw), sin = MathF.Sin(yaw);
+		return new Vector3(offset.X * cos - offset.Y * sin, offset.X * sin + offset.Y * cos, offset.Z);
 	}
 
 	private string Describe() => $"{Entity.Classname} #{Entity.EntityIndex}";

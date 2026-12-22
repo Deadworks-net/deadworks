@@ -360,10 +360,137 @@ public sealed unsafe class AnimGraphTests : IDisposable
         Assert.Empty(Forced);
     }
 
+    [Fact]
+    public void TypedParameters_ReadAndOverrideWithTheirType()
+    {
+        var graph = Graph(Hero);
+
+        Assert.Equal(GameCrouch, graph.Get(HeroAnimParameters.CrouchFraction));
+        Assert.Equal("idle", graph.Get(HeroAnimParameters.HeroState));
+        Assert.Same(graph.Find("hero_state")!.Graph, graph[HeroAnimParameters.HeroState].Graph);
+        Assert.Equal("hero_state", graph.Find(HeroAnimParameters.HeroState)?.Name);
+
+        var dash = graph.Override(HeroAnimParameters.HeroState, "flame_dash");
+        string? missing = null;
+        var none = graph.Override(HeroAnimParameters.HeroState, missing!);
+        Assert.Equal("", none.Value);
+        none.Remove();
+        Assert.Equal("flame_dash", graph.Get(HeroAnimParameters.HeroState));
+        Assert.Equal("idle", graph.Get(HeroAnimParameters.HeroState, ignoreOverrides: true));
+        dash.Remove();
+    }
+
+    [Fact]
+    public void TypedParameters_CheckTheGraphsType()
+    {
+        var wrong = new AnimParam<float>("hero_state");
+        Assert.Throws<ArgumentException>(() => Graph(Hero).Override(wrong, 1f));
+        Assert.Throws<ArgumentException>(() => Graph(Hero).Get(wrong));
+        Assert.Throws<NotSupportedException>(() => new AnimParam<int>("crouch_fraction"));
+        Assert.Equal(AnimParameterType.Vector, HeroAnimParameters.LookTarget.Type);
+        Assert.Equal("look_target", HeroAnimParameters.LookTarget.ToString());
+    }
+
+    [Fact]
+    public void ComputedOverride_RunsNowAndEveryFrame()
+    {
+        float next = 0.1f;
+        int calls = 0;
+        var crouch = Graph(Hero).Override(HeroAnimParameters.CrouchFraction, () => { calls++; return next; });
+
+        Assert.Equal(1, calls);
+        Assert.Equal(0.1f, Forced[(HeroInstance, 0)]);
+
+        next = 0.7f;
+        AnimOverrides.OnGameFrame();
+        Assert.Equal(2, calls);
+        Assert.Equal(0.7f, crouch.Value);
+        Assert.Equal(0.7f, Forced[(HeroInstance, 0)]);
+
+        crouch.Value = 0.3f;
+        AnimOverrides.OnGameFrame();
+        Assert.Equal(2, calls);
+        Assert.Equal(0.3f, Forced[(HeroInstance, 0)]);
+    }
+
+    [Fact]
+    public void ComputedOverride_EndsWhenItThrows()
+    {
+        bool fail = false;
+        var crouch = Graph(Hero).Override(HeroAnimParameters.CrouchFraction, () => fail ? throw new InvalidOperationException("boom") : 1f);
+        Assert.True(crouch.IsApplied);
+
+        fail = true;
+        AnimOverrides.OnGameFrame();
+
+        Assert.False(crouch.IsActive);
+        Assert.Empty(Forced);
+    }
+
+    [Fact]
+    public void ComputedOverride_CanAddAndRemoveOverridesWhileRunning()
+    {
+        var graph = Graph(Hero);
+        AnimOverride? added = null;
+        var crouch = graph.Override(HeroAnimParameters.CrouchFraction, () => 1f);
+        var look = graph.Override(HeroAnimParameters.LookTarget, () => {
+            added ??= graph.Override("hero_state", "flame_dash");
+            crouch.Remove();
+            return Vector3.One;
+        });
+
+        AnimOverrides.OnGameFrame();
+
+        Assert.False(crouch.IsActive);
+        Assert.True(added!.IsApplied);
+        Assert.True(look.IsApplied);
+        Assert.Equal("flame_dash", Forced[(HeroInstance, 1)]);
+    }
+
+    [Fact]
+    public void LinkedOverrides_EndTogether()
+    {
+        var graph = Graph(Hero);
+        var on = graph.Override(HeroAnimParameters.HasLookTarget, true);
+        var target = graph.Override(HeroAnimParameters.LookTarget, Vector3.One);
+        target.Linked = on;
+
+        target.Remove();
+
+        Assert.False(on.IsActive);
+        Assert.Empty(Forced);
+    }
+
+    [Fact]
+    public void Override_DescribesItself()
+    {
+        var graph = Graph(Hero);
+        var low = graph.Override(HeroAnimParameters.CrouchFraction, 0.5f);
+        var high = graph.Override(HeroAnimParameters.CrouchFraction, 1f, priority: 3);
+
+        Assert.Equal("crouch_fraction = 1 (priority 3)", high.ToString());
+        Assert.Equal("crouch_fraction = 0.5 (priority 0, not applied)", low.ToString());
+        high.Remove();
+        Assert.Equal("crouch_fraction = 1 (priority 3, ended)", high.ToString());
+    }
+
+    [Theory]
+    [InlineData(0f, 100, 0, 0, 100, 0, 0)]      // facing +x: straight ahead
+    [InlineData(90f, 0, 100, 0, 100, 0, 0)]     // facing +y: a point at +y is ahead
+    [InlineData(90f, 100, 0, 0, 0, -100, 0)]    // facing +y: a point at +x is on the right
+    [InlineData(180f, 0, 100, 50, 0, -100, 50)] // facing -x: +y is on the right, height kept
+    public void ToLocal_IsForwardLeftUp(float yaw, float x, float y, float z, float fx, float fy, float fz)
+    {
+        var local = AnimGraph.ToLocal(new Vector3(10, 20, 30), yaw, new Vector3(10 + x, 20 + y, 30 + z));
+        Assert.Equal(fx, local.X, 3);
+        Assert.Equal(fy, local.Y, 3);
+        Assert.Equal(fz, local.Z, 3);
+    }
+
     private static AnimOverride<float> ForeignOverride(float value, int priority)
     {
         var animOverride = new AnimOverride<float>(new CBaseEntity(Hero), "crouch_fraction", AnimParameterType.Float, value,
-            priority, long.MaxValue, OtherPlugin);
+            null, priority, long.MaxValue, OtherPlugin);
         AnimOverrides.Add(animOverride);
         return animOverride;
     }

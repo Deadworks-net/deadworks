@@ -46,13 +46,25 @@ public abstract class AnimOverride : IDisposable {
 	internal long Sequence { get; set; }
 	internal AssemblyLoadContext? Owner { get; }
 
+	/// <summary>Another override that ends with this one, such as the flag that turns a look target on.</summary>
+	internal AnimOverride? Linked { get; set; }
+
 	/// <summary>Hands the parameter back to the game, or to the next override in line. Does nothing if it already ended.</summary>
-	public void Remove() => AnimOverrides.Remove(this);
+	public void Remove() {
+		AnimOverrides.Remove(this);
+		Linked?.Remove();
+	}
 
 	/// <summary>Same as <see cref="Remove"/>.</summary>
 	public void Dispose() => Remove();
 
+	/// <summary>Parameter, value and priority, for logs.</summary>
+	public override string ToString()
+		=> $"{Parameter} = {AnimParameter.Format(BoxedValue)} (priority {Priority}{(IsActive ? IsApplied ? "" : ", not applied" : ", ended")})";
+
 	internal abstract object? BoxedValue { get; }
+	internal abstract bool IsComputed { get; }
+	internal abstract void Compute();
 	internal abstract bool Apply(nint instance, int index);
 }
 
@@ -61,17 +73,23 @@ public abstract class AnimOverride : IDisposable {
 public sealed class AnimOverride<T> : AnimOverride {
 	private T _value;
 	private byte[]? _utf8;
+	private Func<T>? _source;
 
-	internal AnimOverride(CBaseEntity entity, string parameter, AnimParameterType type, T value, int priority, long expireTick, AssemblyLoadContext? owner)
+	internal AnimOverride(CBaseEntity entity, string parameter, AnimParameterType type, T value, Func<T>? source, int priority, long expireTick, AssemblyLoadContext? owner)
 		: base(entity, parameter, type, priority, expireTick, owner) {
+		_source = source;
 		_value = value;
 		Encode();
 	}
 
-	/// <summary>The value the graph reads. Setting it takes effect on the graph's next update.</summary>
+	/// <summary>
+	/// The value the graph reads. Setting it takes effect on the graph's next update, and stops a computed override
+	/// from computing.
+	/// </summary>
 	public T Value {
 		get => _value;
 		set {
+			_source = null;
 			_value = value;
 			Encode();
 			AnimOverrides.Refresh(this);
@@ -79,6 +97,14 @@ public sealed class AnimOverride<T> : AnimOverride {
 	}
 
 	internal override object? BoxedValue => _value;
+	internal override bool IsComputed => _source != null;
+
+	internal override void Compute() {
+		if (_source is not { } source)
+			return;
+		_value = source();
+		Encode();
+	}
 
 	private void Encode() {
 		if (typeof(T) == typeof(string)) {

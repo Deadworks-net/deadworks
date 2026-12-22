@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace DeadworksManaged.Api;
 
-/// <summary>One named input of an <see cref="AnimGraph"/>. Get them from <see cref="AnimGraph.Parameters"/> or <see cref="AnimGraph.Find"/>.</summary>
+/// <summary>One named input of an <see cref="AnimGraph"/>. Get them from <see cref="AnimGraph.Parameters"/> or <see cref="AnimGraph.Find(string)"/>.</summary>
 public sealed class AnimParameter {
 	internal AnimParameter(AnimGraph graph, string name, AnimParameterType type) {
 		Graph = graph;
@@ -49,22 +49,22 @@ public sealed class AnimParameter {
 	/// <inheritdoc cref="AnimGraph.Override(string, float, int, Duration?)"/>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<float> Override(float value, int priority = 0, Duration? duration = null)
-		=> Graph.Add(Name, AnimParameterType.Float, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Graph.Add(Name, AnimParameterType.Float, value, null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <inheritdoc cref="AnimGraph.Override(string, bool, int, Duration?)"/>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<bool> Override(bool value, int priority = 0, Duration? duration = null)
-		=> Graph.Add(Name, AnimParameterType.Bool, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Graph.Add(Name, AnimParameterType.Bool, value, null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <inheritdoc cref="AnimGraph.Override(string, string, int, Duration?)"/>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<string> Override(string value, int priority = 0, Duration? duration = null)
-		=> Graph.Add(Name, AnimParameterType.Id, value ?? "", priority, duration, Assembly.GetCallingAssembly());
+		=> Graph.Add(Name, AnimParameterType.Id, value ?? "", null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <inheritdoc cref="AnimGraph.Override(string, Vector3, int, Duration?)"/>
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	public AnimOverride<Vector3> Override(Vector3 value, int priority = 0, Duration? duration = null)
-		=> Graph.Add(Name, AnimParameterType.Vector, value, priority, duration, Assembly.GetCallingAssembly());
+		=> Graph.Add(Name, AnimParameterType.Vector, value, null, priority, duration, Assembly.GetCallingAssembly());
 
 	/// <summary>Name, type and value, for logs.</summary>
 	public override string ToString() => $"{Name} ({Type}) = {Format(Value)}";

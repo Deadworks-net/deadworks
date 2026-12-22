@@ -20,6 +20,7 @@ internal static unsafe class AnimOverrides {
 	private static readonly Dictionary<int, AnimOverride> _winners = new();
 	private static readonly List<int> _stale = new();
 	private static readonly List<EntityState> _frameStates = new();
+	private static readonly List<AnimOverride> _computed = new();
 	private static long _sequence;
 
 	public static void Add(AnimOverride animOverride) {
@@ -128,8 +129,32 @@ internal static unsafe class AnimOverrides {
 			_states.Remove(state.Handle);
 	}
 
-	/// <summary>Ends overrides that ran out, and reinstalls the rest in case the game rebuilt a graph.</summary>
+	/// <summary>
+	/// Computes the computed overrides, ends those that ran out, and reinstalls the rest in case the game rebuilt a graph.
+	/// </summary>
 	internal static void OnGameFrame() {
+		// Computed values run plugin code, which may add or remove overrides, so they run outside the lock.
+		lock (_lock) {
+			if (_states.Count == 0)
+				return;
+			_computed.Clear();
+			foreach (var state in _states.Values)
+				foreach (var candidate in state.Overrides)
+					if (candidate.IsComputed)
+						_computed.Add(candidate);
+		}
+		foreach (var computed in _computed) {
+			if (!computed.IsActive)
+				continue;
+			try {
+				computed.Compute();
+			} catch (Exception ex) {
+				Console.WriteLine($"[AnimGraph] The computed value of {computed.Parameter} threw, so the override ended: {ex.Message}");
+				computed.Remove();
+			}
+		}
+		_computed.Clear();
+
 		lock (_lock) {
 			if (_states.Count == 0)
 				return;

@@ -10,7 +10,8 @@ public class AnimGraphPlugin : DeadworksPluginBase
 	public override string Name => "AnimGraph Example";
 
 	private readonly Dictionary<int, AnimOverride<float>> _crouches = new();
-	private readonly Dictionary<int, (AnimOverride<bool> On, AnimOverride<Vector3> Target)> _looks = new();
+	private readonly Dictionary<int, AnimOverride> _looks = new();
+	private readonly Dictionary<int, AnimOverride<float>> _speeds = new();
 	private readonly Dictionary<(int, string), AnimOverride> _poses = new();
 
 	// Overrides end by themselves when the plugin unloads, so there's nothing to clean up.
@@ -45,14 +46,32 @@ public class AnimGraphPlugin : DeadworksPluginBase
 	public void CmdLookAt(CCitadelPlayerController caller)
 	{
 		if (Graph(caller) is not { } graph) return;
-		if (_looks.Remove(caller.Slot, out var look))
+		if (_looks.Remove(caller.Slot, out var look) && look.IsActive)
 		{
-			look.On.Remove();
-			look.Target.Remove();
+			look.Remove();
 			return;
 		}
-		// OnGameFrame aims it every tick.
-		_looks[caller.Slot] = (graph.Override(HeroAnimParameters.HasLookTarget, true), graph.Override(HeroAnimParameters.LookTarget, Vector3.Zero));
+		var pawn = caller.GetHeroPawn()!;
+		var nearest = Players.GetAllPawns()
+			.Where(other => other.EntityIndex != pawn.EntityIndex && other.IsAlive)
+			.MinBy(other => Vector3.DistanceSquared(other.Position, pawn.Position));
+		if (nearest == null)
+		{
+			Chat.PrintToChat(caller, "Nobody to look at.");
+			return;
+		}
+		// Follows them as you both move, and ends if they leave.
+		_looks[caller.Slot] = graph.LookAt(nearest);
+	}
+
+	[Command("slowmo", Description = "Animate at another speed: /slowmo [speed], 0 freezes, no speed to reset")]
+	public void CmdSlowMo(CCitadelPlayerController caller, float? speed = null)
+	{
+		if (Graph(caller) is not { } graph) return;
+		if (_speeds.Remove(caller.Slot, out var previous))
+			previous.Remove();
+		if (speed is { } scale)
+			_speeds[caller.Slot] = graph.Override(HeroAnimParameters.TimeScale, scale);
 	}
 
 	[Command("pose", Description = "Override any animation parameter: /pose <name> [value|clear]")]
@@ -103,42 +122,12 @@ public class AnimGraphPlugin : DeadworksPluginBase
 			caller.PrintToConsole($"  {parameter}{(parameter.ActiveOverride != null ? "  (overridden)" : "")}");
 	}
 
-	public override void OnGameFrame(bool simulating, bool firstTick, bool lastTick)
-	{
-		if (!simulating) return;
-		foreach (var (slot, look) in _looks.ToList())
-		{
-			var pawn = Players.FromSlot(slot)?.GetHeroPawn();
-			if (pawn == null || !look.Target.IsActive)
-			{
-				_looks.Remove(slot);
-				continue;
-			}
-			var nearest = Players.GetAllPawns()
-				.Where(other => other.EntityIndex != pawn.EntityIndex && other.IsAlive)
-				.MinBy(other => Vector3.DistanceSquared(other.Position, pawn.Position));
-			if (nearest != null)
-				look.Target.Value = ToLocal(pawn, nearest.Position + new Vector3(0, 0, 64));
-		}
-	}
-
 	private static AnimGraph? Graph(CCitadelPlayerController caller)
 	{
 		var graph = caller.GetHeroPawn()?.AnimGraph;
 		if (graph == null)
 			Chat.PrintToChat(caller, "You need a hero first.");
 		return graph;
-	}
-
-	// look_target is in the hero's local space: x forward, y left, z up.
-	private static Vector3 ToLocal(CBaseEntity entity, Vector3 world)
-	{
-		var offset = world - entity.Position;
-		float yaw = -entity.Rotation.Y * MathF.PI / 180;
-		return new Vector3(
-			offset.X * MathF.Cos(yaw) - offset.Y * MathF.Sin(yaw),
-			offset.X * MathF.Sin(yaw) + offset.Y * MathF.Cos(yaw),
-			offset.Z);
 	}
 
 	private static Vector3 ParseVector(string text)
