@@ -201,4 +201,13 @@ internal static unsafe class NativeInterop
 	public static delegate* unmanaged[Cdecl]<void*, int> BotGetLane => (delegate* unmanaged[Cdecl]<void*, int>)_cb.BotGetLane;
 	public static delegate* unmanaged[Cdecl]<void*, void*> BotGetDifficulty => (delegate* unmanaged[Cdecl]<void*, void*>)_cb.BotGetDifficulty;
 	public static delegate* unmanaged[Cdecl]<float*, float*, int, int, int, byte, void*> NpcCreateTrooper => (delegate* unmanaged[Cdecl]<float*, float*, int, int, int, byte, void*>)_cb.NpcCreateTrooper;
+	public static delegate* unmanaged[Cdecl]<void*, void*> AnimGraphGetInstance => (delegate* unmanaged[Cdecl]<void*, void*>)_cb.AnimGraphGetInstance;
+	public static delegate* unmanaged[Cdecl]<void*, void*> AnimGraphGetDefinition => (delegate* unmanaged[Cdecl]<void*, void*>)_cb.AnimGraphGetDefinition;
+	public static delegate* unmanaged[Cdecl]<void*, byte*> AnimGraphGetVariation => (delegate* unmanaged[Cdecl]<void*, byte*>)_cb.AnimGraphGetVariation;
+	public static delegate* unmanaged[Cdecl]<void*, byte**, byte*, int, int> AnimGraphGetParameters => (delegate* unmanaged[Cdecl]<void*, byte**, byte*, int, int>)_cb.AnimGraphGetParameters;
+	public static delegate* unmanaged[Cdecl]<void*, int, void*, byte> AnimGraphGetValue => (delegate* unmanaged[Cdecl]<void*, int, void*, byte>)_cb.AnimGraphGetValue;
+	public static delegate* unmanaged[Cdecl]<void*, int, void*, byte> AnimGraphSetOverride => (delegate* unmanaged[Cdecl]<void*, int, void*, byte>)_cb.AnimGraphSetOverride;
+	public static delegate* unmanaged[Cdecl]<void*, int, byte> AnimGraphClearOverride => (delegate* unmanaged[Cdecl]<void*, int, byte>)_cb.AnimGraphClearOverride;
+	public static delegate* unmanaged[Cdecl]<void*, void> AnimGraphForget => (delegate* unmanaged[Cdecl]<void*, void>)_cb.AnimGraphForget;
+	public static delegate* unmanaged[Cdecl]<void*, int, byte**, int, int> AnimGraphGetKnownValues => (delegate* unmanaged[Cdecl]<void*, int, byte**, int, int>)_cb.AnimGraphGetKnownValues;
 }

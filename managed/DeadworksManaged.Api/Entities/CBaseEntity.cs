@@ -325,6 +325,14 @@ public unsafe class CBaseEntity : NativeEntity, IEquatable<CBaseEntity> {
 
 	public Vector3 Position => BodyComponent?.SceneNode?.AbsOrigin ?? Vector3.Zero;
 
+	/// <summary>The animation graph posing this entity, such as a hero's, or null if it doesn't run one.</summary>
+	public AnimGraph? AnimGraph {
+		get {
+			nint entity = Handle;
+			return entity != 0 && NativeInterop.AnimGraphGetInstance((void*)entity) != null ? new AnimGraph(this) : null;
+		}
+	}
+
 	private static readonly SchemaAccessor<nint> _pCollision = new("CBaseEntity"u8, "m_pCollision"u8);
 	/// <summary>Collision property (OBB mins/maxs, bounding radius). Null for entities without a collision representation.</summary>
 	public CCollisionProperty? Collision {

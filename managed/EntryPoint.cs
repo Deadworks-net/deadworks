@@ -29,6 +29,7 @@ public static class EntryPoint
     public static unsafe void OnStartupServer(byte* mapNamePtr)
     {
         Players.OnMapStart();
+        AnimOverrides.Clear();
         DeadworksManaged.Api.UI.UIChannel.OnMapStart();
         Server.OnMapStart(Marshal.PtrToStringUTF8((nint)mapNamePtr) ?? "");
         PluginLoader.DispatchStartupServer();
@@ -38,6 +39,7 @@ public static class EntryPoint
     public static void OnGameFrame(byte simulating, byte firstTick, byte lastTick)
     {
         Server.OnGameFrame();
+        AnimOverrides.OnGameFrame();
         PluginLoader.DispatchGameFrame(simulating != 0, firstTick != 0, lastTick != 0);
         AdminSystem.AdminTick.OnGameFrame();
     }

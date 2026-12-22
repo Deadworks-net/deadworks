@@ -467,6 +467,9 @@
 		"CCitadelBaseAbility::AddCharges": 288,
 		"CCitadelBaseAbility::GetMaxCharges": 316,
 		"CAI_Navigator::StopMoving": 13,
-		"CAI_BaseNPC::VetoSchedule": 430
+		"CAI_BaseNPC::VetoSchedule": 430,
+		// AnimGraph2 runtime nodes (CNm*). GetValueInternal(node, context, out) is what a parameter override replaces.
+		"CNmGraphNode::GetValueType": 2,
+		"CNmValueNode::GetValueInternal": 9
 	}
 }
