@@ -204,4 +204,29 @@ public class ZoneTests
         Assert.Equal(new Vector3(90, 80, 70), zone.Mins);
         Assert.Equal(new Vector3(100, 100, 100), zone.Center);
     }
+
+    [Fact]
+    public void Sphere_ContainsByDistanceAndSurvivesMoving()
+    {
+        using var zone = Zone.Sphere(new Vector3(100, 0, 0), 50);
+
+        Assert.True(zone.IsSphere);
+        Assert.True(zone.Contains(new Vector3(150, 0, 0)));
+        Assert.False(zone.Contains(new Vector3(140, 40, 0)));
+
+        zone.MoveTo(new Vector3(500, 0, 0));
+        Assert.True(zone.Contains(new Vector3(500, 49, 0)));
+        Assert.False(zone.Contains(new Vector3(100, 0, 0)));
+    }
+
+    [Fact]
+    public void Sphere_RejectsARadiusThatHoldsNothing()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => Zone.Sphere(Vector3.Zero, 0));
+
+    [Fact]
+    public void Sphere_BelongsToTheCreatingPlugin()
+    {
+        using var zone = Zone.Sphere(Vector3.Zero, 1);
+        Assert.Same(TestContext, zone.Owner);
+    }
 }

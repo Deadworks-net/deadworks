@@ -6,7 +6,7 @@ using System.Runtime.Loader;
 namespace DeadworksManaged.Api.Utils;
 
 /// <summary>
-/// A box in the world that tells you when players walk into it and out of it, through <see cref="Entered"/>
+/// A box or sphere in the world that tells you when players walk into it and out of it, through <see cref="Entered"/>
 /// and <see cref="Left"/>. Use it for checkpoints, start and finish lines, reset areas, safe areas, or anything
 /// else you'd otherwise check by hand every frame.
 /// </summary>
@@ -34,6 +34,9 @@ namespace DeadworksManaged.Api.Utils;
 /// var safeSpot = new Vector3(0, 0, 64);
 /// var pit = new Zone(new Vector3(-500, -500, -300), new Vector3(500, 500, -200));
 /// pit.Entered += (zone, player, pawn) => pawn.Teleport(position: safeSpot);
+///
+/// var aura = Zone.Around(hero, 400);
+/// aura.Entered += (zone, player, pawn) => Chat.PrintToChat(player, "You feel watched.");
 /// </code>
 /// </example>
 public sealed class Zone : IDisposable {
@@ -41,6 +44,9 @@ public sealed class Zone : IDisposable {
 	private Vector3 _maxs;
 	private readonly HashSet<int> _inside = new();
 	private bool _disposed;
+	private CBaseEntity? _following;
+	private Vector3 _followOffset;
+	private bool _lostEntity;
 
 	/// <summary>Optional label, handy in logs and when one handler serves several zones.</summary>
 	public string? Name { get; set; }
@@ -93,6 +99,23 @@ public sealed class Zone : IDisposable {
 	public static Zone FromOrigin(Vector3 origin, Vector3 minsOffset, Vector3 maxsOffset)
 		=> new(origin + minsOffset, origin + maxsOffset, Assembly.GetCallingAssembly());
 
+	/// <summary>Creates a round zone. The radius is measured to a hero's feet.</summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public static Zone Sphere(Vector3 center, float radius) {
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(radius);
+		return new(center - new Vector3(radius), center + new Vector3(radius), Assembly.GetCallingAssembly()) { IsSphere = true };
+	}
+
+	/// <summary>Creates a round zone that follows <paramref name="entity"/>, such as an aura around a hero. See <see cref="Follow"/>.</summary>
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	public static Zone Around(CBaseEntity entity, float radius) {
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(radius);
+		var center = entity.Position;
+		return new Zone(center - new Vector3(radius), center + new Vector3(radius), Assembly.GetCallingAssembly()) { IsSphere = true }.Follow(entity);
+	}
+
+	internal bool IsSphere { get; private init; }
+
 	/// <summary>The corner with the lowest coordinates. Setting it beyond <see cref="Maxs"/> on an axis swaps the two on that axis.</summary>
 	public Vector3 Mins {
 		get => _mins;
@@ -126,8 +149,40 @@ public sealed class Zone : IDisposable {
 		SetBounds(center - half, center + half);
 	}
 
+	/// <summary>
+	/// Keeps the middle of the zone on <paramref name="entity"/>, plus <paramref name="offset"/>. A hero the zone
+	/// follows never counts as inside it. If the entity is removed, which a hero swap or a disconnect does to a
+	/// hero, the zone turns off until you call this again.
+	/// </summary>
+	/// <returns>This zone.</returns>
+	public Zone Follow(CBaseEntity entity, Vector3 offset = default) {
+		_following = entity;
+		_followOffset = offset;
+		if (_lostEntity) Enabled = true;
+		_lostEntity = false;
+		return this;
+	}
+
+	/// <summary>Leaves the zone where it is now.</summary>
+	public void StopFollowing() => _following = null;
+
+	/// <summary>The entity the zone moves with, or null.</summary>
+	public CBaseEntity? Following => _following;
+
+	internal void UpdateFollowing() {
+		if (_following == null) return;
+		if (_following.IsValid) {
+			MoveTo(_following.Position + _followOffset);
+		} else {
+			_following = null;
+			_lostEntity = Enabled;
+			Enabled = false;
+		}
+	}
+
 	/// <summary>True if <paramref name="point"/> is inside the zone. Points exactly on the edge count as inside.</summary>
-	public bool Contains(Vector3 point) => BoundingBox.Contains(_mins, _maxs, point);
+	public bool Contains(Vector3 point)
+		=> IsSphere ? ((point - Center) / (Size * 0.5f)).LengthSquared() <= 1f : BoundingBox.Contains(_mins, _maxs, point);
 
 	/// <summary>True if the player in <paramref name="slot"/> was inside at the last check.</summary>
 	public bool IsInside(int slot) => _inside.Contains(slot);
@@ -241,6 +296,9 @@ internal static class ZoneRegistry {
 		var zones = Snapshot();
 		if (zones.Length == 0) return;
 
+		foreach (var zone in zones)
+			zone.UpdateFollowing();
+
 		for (int slot = 0; slot < Players.MaxSlot; slot++) {
 			if (!Players.IsConnected(slot)) continue;
 
@@ -253,7 +311,8 @@ internal static class ZoneRegistry {
 			Vector3? position = pawn != null && pawn.IsAlive ? pawn.Position : null;
 
 			foreach (var zone in zones) {
-				switch (zone.Step(slot, position)) {
+				bool followed = pawn != null && zone.Following == pawn;
+				switch (zone.Step(slot, followed ? null : position)) {
 					// Entered only happens with a position, which needs a live pawn.
 					case ZoneTransition.Entered: Raise(zone, nameof(Zone.Entered), () => zone.RaiseEntered(player, pawn!)); break;
 					case ZoneTransition.Left: Raise(zone, nameof(Zone.Left), () => zone.RaiseLeft(player, pawn)); break;
