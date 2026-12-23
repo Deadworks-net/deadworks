@@ -75,6 +75,10 @@ public static class ModifierNames {
 	public const string ability_baba_bubbling_brew__modifier_baba_bubbling_brew_debuff = "ability_baba_bubbling_brew/modifier_baba_bubbling_brew_debuff";
 	/// <summary>Class <c>modifier_baba_bubbling_brew_gun_damage</c>.</summary>
 	public const string ability_baba_bubbling_brew__modifier_baba_bubbling_brew_gun_damage = "ability_baba_bubbling_brew/modifier_baba_bubbling_brew_gun_damage";
+	/// <summary>Class <c>modifier_baba_bubbling_brew_buff</c>.</summary>
+	public const string ability_baba_bubbling_brew__modifier_baba_bubbling_brew_weapon_damage_buff = "ability_baba_bubbling_brew/modifier_baba_bubbling_brew_weapon_damage_buff";
+	/// <summary>Class <c>modifier_baba_bubbling_brew_weapon_damage_debuff</c>.</summary>
+	public const string ability_baba_bubbling_brew__modifier_baba_bubbling_brew_weapon_damage_debuff = "ability_baba_bubbling_brew/modifier_baba_bubbling_brew_weapon_damage_debuff";
 	/// <summary>Class <c>modifier_baba_thread_pull</c>.</summary>
 	public const string ability_baba_bubbling_brew__modifier_baba_thread_pull = "ability_baba_bubbling_brew/modifier_baba_thread_pull";
 	/// <summary>Class <c>modifier_combat_barrier</c>.</summary>
@@ -1862,6 +1866,8 @@ public static class ModifierNames {
 	public const string modifier_bodygroup_choice = "modifier_bodygroup_choice";
 	/// <summary>Class <c>modifier_boss_invuln</c>.</summary>
 	public const string modifier_boss_invuln = "modifier_boss_invuln";
+	/// <summary>Class <c>modifier_christmas_broker_shopping</c>.</summary>
+	public const string modifier_christmas_broker_shopping = "modifier_christmas_broker_shopping";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string modifier_cinematic_intro_npc = "modifier_cinematic_intro_npc";
 	/// <summary>Class <c>modifier_cinematic_intro_player</c>.</summary>
@@ -2124,6 +2130,12 @@ public static class ModifierNames {
 	public const string upgrade_active_reload__buff = "upgrade_active_reload/buff";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_active_reload__modifier_intrinsic_base = "upgrade_active_reload/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_advent_calendar__completed_notification = "upgrade_advent_calendar/completed_notification";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_advent_calendar__level_up_notification = "upgrade_advent_calendar/level_up_notification";
+	/// <summary>Class <c>modifier_advent_calendar_levels</c>.</summary>
+	public const string upgrade_advent_calendar__modifier_advent_calendar_levels = "upgrade_advent_calendar/modifier_advent_calendar_levels";
 	/// <summary>Class <c>modifier_aerial_assault</c>.</summary>
 	public const string upgrade_aerial_assault__modifier_aerial_assault = "upgrade_aerial_assault/modifier_aerial_assault";
 	/// <summary>Class <c>modifier_aerial_assault_watcher</c>.</summary>
@@ -2218,6 +2230,10 @@ public static class ModifierNames {
 	public const string upgrade_bonus_ability_charge_3__modifier_intrinsic_base = "upgrade_bonus_ability_charge_3/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_boundless_spirit__modifier_intrinsic_base = "upgrade_boundless_spirit/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_boxing_day_proc</c>.</summary>
+	public const string upgrade_boxing_day__modifier_boxing_day_proc = "upgrade_boxing_day/modifier_boxing_day_proc";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_boxing_day__modifier_intrinsic_base = "upgrade_boxing_day/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_boxing_glove</c>.</summary>
 	public const string upgrade_boxing_glove__modifier_boxing_glove = "upgrade_boxing_glove/modifier_boxing_glove";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>
@@ -2250,6 +2266,12 @@ public static class ModifierNames {
 	public const string upgrade_burst_fire__modifier_intrinsic_base = "upgrade_burst_fire/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_burst_fire_actuator</c>.</summary>
 	public const string upgrade_burst_fire_actuator__modifier_burst_fire_actuator = "upgrade_burst_fire_actuator/modifier_burst_fire_actuator";
+	/// <summary>Class <c>modifier_citadel_root</c>.</summary>
+	public const string upgrade_candy_cane_hook__modifier_candy_cane_hook_immobilize = "upgrade_candy_cane_hook/modifier_candy_cane_hook_immobilize";
+	/// <summary>Class <c>modifier_candy_cane_hook_pull</c>.</summary>
+	public const string upgrade_candy_cane_hook__modifier_candy_cane_hook_pull = "upgrade_candy_cane_hook/modifier_candy_cane_hook_pull";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_candy_cane_hook__modifier_intrinsic_base = "upgrade_candy_cane_hook/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_citadel_chain_lightning</c>.</summary>
 	public const string upgrade_capacitor__modifier_citadel_chain_lightning = "upgrade_capacitor/modifier_citadel_chain_lightning";
 	/// <summary>Class <c>modifier_citadel_chain_lightningeffect</c>.</summary>
@@ -2268,6 +2290,12 @@ public static class ModifierNames {
 	public const string upgrade_chain_lightning__modifier_citadel_chain_lightningeffect = "upgrade_chain_lightning/modifier_citadel_chain_lightningeffect";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_charge_mastery__modifier_intrinsic_base = "upgrade_charge_mastery/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_charity_kettle_donor_bonus</c>.</summary>
+	public const string upgrade_charity_kettle__modifier_charity_kettle_donor_bonus = "upgrade_charity_kettle/modifier_charity_kettle_donor_bonus";
+	/// <summary>Class <c>modifier_charity_kettle_recipient_choice</c>.</summary>
+	public const string upgrade_charity_kettle__modifier_charity_kettle_recipient_choice = "upgrade_charity_kettle/modifier_charity_kettle_recipient_choice";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_charity_kettle__modifier_intrinsic_base = "upgrade_charity_kettle/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_charmed_wraps</c>.</summary>
 	public const string upgrade_charmed_wraps__modifier_charmed_wraps = "upgrade_charmed_wraps/modifier_charmed_wraps";
 	/// <summary>Class <c>modifier_cheat_death_immunity</c>.</summary>
@@ -2278,6 +2306,36 @@ public static class ModifierNames {
 	public const string upgrade_chonky__modifier_apex = "upgrade_chonky/modifier_apex";
 	/// <summary>Class <c>modifier_apex_watcher</c>.</summary>
 	public const string upgrade_chonky__modifier_apex_watcher = "upgrade_chonky/modifier_apex_watcher";
+	/// <summary>Class <c>modifier_christmas_cracker_ally_pull</c>.</summary>
+	public const string upgrade_christmas_cracker__modifier_christmas_cracker_ally_pull = "upgrade_christmas_cracker/modifier_christmas_cracker_ally_pull";
+	/// <summary>Class <c>modifier_christmas_cracker_popped</c>.</summary>
+	public const string upgrade_christmas_cracker__modifier_christmas_cracker_popped = "upgrade_christmas_cracker/modifier_christmas_cracker_popped";
+	/// <summary>Class <c>modifier_christmas_cracker_proc</c>.</summary>
+	public const string upgrade_christmas_cracker__modifier_christmas_cracker_proc = "upgrade_christmas_cracker/modifier_christmas_cracker_proc";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_christmas_miracle__modifier_christmas_miracle_immunity = "upgrade_christmas_miracle/modifier_christmas_miracle_immunity";
+	/// <summary>Class <c>modifier_christmas_morning_intrinsic</c>.</summary>
+	public const string upgrade_christmas_morning__modifier_christmas_morning_intrinsic = "upgrade_christmas_morning/modifier_christmas_morning_intrinsic";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_christmas_morning__modifier_christmas_morning_move_speed = "upgrade_christmas_morning/modifier_christmas_morning_move_speed";
+	/// <summary>Class <c>modifier_christmas_snare_gravity</c>.</summary>
+	public const string upgrade_christmas_snare__modifier_christmas_snare_gravity = "upgrade_christmas_snare/modifier_christmas_snare_gravity";
+	/// <summary>Class <c>modifier_christmas_snare_tangled_together</c>.</summary>
+	public const string upgrade_christmas_snare__modifier_christmas_snare_tangled_together = "upgrade_christmas_snare/modifier_christmas_snare_tangled_together";
+	/// <summary>Class <c>modifier_citadel_containment_victim</c>.</summary>
+	public const string upgrade_christmas_snare__modifier_christmas_snare_tether = "upgrade_christmas_snare/modifier_christmas_snare_tether";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_christmas_snare__modifier_intrinsic_base = "upgrade_christmas_snare/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_christmas_truce</c>.</summary>
+	public const string upgrade_christmas_truce__modifier_christmas_truce = "upgrade_christmas_truce/modifier_christmas_truce";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_christmas_truce__modifier_christmas_truce_intrinsic = "upgrade_christmas_truce/modifier_christmas_truce_intrinsic";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_christmas_truce__modifier_christmas_truce_objective = "upgrade_christmas_truce/modifier_christmas_truce_objective";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_christmas_truce__modifier_christmas_truce_snowball_hit = "upgrade_christmas_truce/modifier_christmas_truce_snowball_hit";
+	/// <summary>Class <c>modifier_unstoppable</c>.</summary>
+	public const string upgrade_christmas_truce__modifier_christmas_truce_unstoppable = "upgrade_christmas_truce/modifier_christmas_truce_unstoppable";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_clip_size__modifier_intrinsic_base = "upgrade_clip_size/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
@@ -2358,8 +2416,22 @@ public static class ModifierNames {
 	public const string upgrade_crushing_fists__reload_visual = "upgrade_crushing_fists/reload_visual";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_damage_recycler__modifier_intrinsic_base = "upgrade_damage_recycler/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_dash_away_all__modifier_dash_away_all_buff = "upgrade_dash_away_all/modifier_dash_away_all_buff";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_dash_away_all__modifier_intrinsic_base = "upgrade_dash_away_all/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_debuff_reducer__modifier_intrinsic_base = "upgrade_debuff_reducer/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_citadel_base_buildup</c>.</summary>
+	public const string upgrade_deep_freeze_rounds__modifier_deep_freeze_rounds_buildup = "upgrade_deep_freeze_rounds/modifier_deep_freeze_rounds_buildup";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_deep_freeze_rounds__modifier_deep_freeze_rounds_frozen = "upgrade_deep_freeze_rounds/modifier_deep_freeze_rounds_frozen";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_deep_freeze_rounds__modifier_deep_freeze_rounds_immunity = "upgrade_deep_freeze_rounds/modifier_deep_freeze_rounds_immunity";
+	/// <summary>Class <c>modifier_deep_freeze_rounds_proc</c>.</summary>
+	public const string upgrade_deep_freeze_rounds__modifier_deep_freeze_rounds_proc = "upgrade_deep_freeze_rounds/modifier_deep_freeze_rounds_proc";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_deep_freeze_rounds__modifier_deep_freeze_rounds_slow = "upgrade_deep_freeze_rounds/modifier_deep_freeze_rounds_slow";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_deflecting_armor__modifier_intrinsic_base = "upgrade_deflecting_armor/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_deflectingarmor</c>.</summary>
@@ -2398,6 +2470,10 @@ public static class ModifierNames {
 	public const string upgrade_drum_magazine__modifier_intrinsic_base = "upgrade_drum_magazine/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_duration_extender__modifier_intrinsic_base = "upgrade_duration_extender/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_eight_maids_a_milking_barrier</c>.</summary>
+	public const string upgrade_eight_maids_a_milking__modifier_eight_maids_a_milking_barrier = "upgrade_eight_maids_a_milking/modifier_eight_maids_a_milking_barrier";
+	/// <summary>Class <c>modifier_eight_maids_a_milking_overheal</c>.</summary>
+	public const string upgrade_eight_maids_a_milking__modifier_eight_maids_a_milking_overheal = "upgrade_eight_maids_a_milking/modifier_eight_maids_a_milking_overheal";
 	/// <summary>Class <c>modifier_eldritch_shot</c>.</summary>
 	public const string upgrade_eldritch_shot__modifier_eldritch_shot = "upgrade_eldritch_shot/modifier_eldritch_shot";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2482,6 +2558,40 @@ public static class ModifierNames {
 	public const string upgrade_galvanic_storm__modifier_galvanic_storm = "upgrade_galvanic_storm/modifier_galvanic_storm";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_galvanic_storm__modifier_galvanic_tech_shield = "upgrade_galvanic_storm/modifier_galvanic_tech_shield";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_ghost_of_christmas_past__modifier_ghost_of_christmas_past_camera_glide = "upgrade_ghost_of_christmas_past/modifier_ghost_of_christmas_past_camera_glide";
+	/// <summary>Class <c>modifier_ghost_of_christmas_past_history</c>.</summary>
+	public const string upgrade_ghost_of_christmas_past__modifier_ghost_of_christmas_past_history = "upgrade_ghost_of_christmas_past/modifier_ghost_of_christmas_past_history";
+	/// <summary>Class <c>modifier_ghost_of_christmas_present_ghost</c>.</summary>
+	public const string upgrade_ghost_of_christmas_present__modifier_ghost_of_christmas_present_ghost = "upgrade_ghost_of_christmas_present/modifier_ghost_of_christmas_present_ghost";
+	/// <summary>Class <c>modifier_ghost_of_christmas_present_watcher</c>.</summary>
+	public const string upgrade_ghost_of_christmas_present__modifier_ghost_of_christmas_present_watcher = "upgrade_ghost_of_christmas_present/modifier_ghost_of_christmas_present_watcher";
+	/// <summary>Class <c>modifier_ghost_of_christmas_yet_to_come_doom</c>.</summary>
+	public const string upgrade_ghost_of_christmas_yet_to_come__modifier_ghost_of_christmas_yet_to_come_doom = "upgrade_ghost_of_christmas_yet_to_come/modifier_ghost_of_christmas_yet_to_come_doom";
+	/// <summary>Class <c>modifier_ghost_of_christmas_yet_to_come_vision</c>.</summary>
+	public const string upgrade_ghost_of_christmas_yet_to_come__modifier_ghost_of_christmas_yet_to_come_vision = "upgrade_ghost_of_christmas_yet_to_come/modifier_ghost_of_christmas_yet_to_come_vision";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_ghost_of_christmas_yet_to_come__modifier_intrinsic_base = "upgrade_ghost_of_christmas_yet_to_come/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_gift_exchange__modifier_gift_exchange_barrier = "upgrade_gift_exchange/modifier_gift_exchange_barrier";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_gift_exchange__modifier_gift_exchange_camera_glide = "upgrade_gift_exchange/modifier_gift_exchange_camera_glide";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_gift_exchange__modifier_gift_exchange_move_speed = "upgrade_gift_exchange/modifier_gift_exchange_move_speed";
+	/// <summary>Class <c>modifier_gift_of_the_magi</c>.</summary>
+	public const string upgrade_gift_of_the_magi__modifier_gift_of_the_magi = "upgrade_gift_of_the_magi/modifier_gift_of_the_magi";
+	/// <summary>Class <c>modifier_gift_of_the_magi_gift</c>.</summary>
+	public const string upgrade_gift_of_the_magi__modifier_gift_of_the_magi_given = "upgrade_gift_of_the_magi/modifier_gift_of_the_magi_given";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_gift_of_the_magi__modifier_gift_of_the_magi_intrinsic = "upgrade_gift_of_the_magi/modifier_gift_of_the_magi_intrinsic";
+	/// <summary>Class <c>modifier_gift_of_the_magi_received</c>.</summary>
+	public const string upgrade_gift_of_the_magi__modifier_gift_of_the_magi_received = "upgrade_gift_of_the_magi/modifier_gift_of_the_magi_received";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_gift_of_the_magi__modifier_gift_of_the_magi_returned_notification = "upgrade_gift_of_the_magi/modifier_gift_of_the_magi_returned_notification";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_gingerbread_man__modifier_gingerbread_man_running = "upgrade_gingerbread_man/modifier_gingerbread_man_running";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_gingerbread_man__modifier_intrinsic_base = "upgrade_gingerbread_man/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_glass_cannon__modifier_glass_cannon_intrinstic = "upgrade_glass_cannon/modifier_glass_cannon_intrinstic";
 	/// <summary>Class <c>modifier_glass_cannon_kill_bonus</c>.</summary>
@@ -2508,6 +2618,8 @@ public static class ModifierNames {
 	public const string upgrade_guardian_ward__modifier_guardian_ward = "upgrade_guardian_ward/modifier_guardian_ward";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_guardian_ward__modifier_intrinsic_base = "upgrade_guardian_ward/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_hand_warmers</c>.</summary>
+	public const string upgrade_hand_warmers__modifier_hand_warmers = "upgrade_hand_warmers/modifier_hand_warmers";
 	/// <summary>Class <c>modifier_cone_wave_projectile</c>.</summary>
 	public const string upgrade_haunting_scream__modifier_cone_wave_projectile = "upgrade_haunting_scream/modifier_cone_wave_projectile";
 	/// <summary>Class <c>modifier_glitch_debuff</c>.</summary>
@@ -2568,8 +2680,30 @@ public static class ModifierNames {
 	public const string upgrade_hollow_point_rounds__modifier_hollow_point_proc = "upgrade_hollow_point_rounds/modifier_hollow_point_proc";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_hollow_point_rounds__modifier_intrinsic_base = "upgrade_hollow_point_rounds/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_home_for_christmas__modifier_home_for_christmas_channel = "upgrade_home_for_christmas/modifier_home_for_christmas_channel";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_home_for_christmas__modifier_intrinsic_base = "upgrade_home_for_christmas/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_icarus_wings</c>.</summary>
 	public const string upgrade_icarus_wings__modifier_icarus_wings = "upgrade_icarus_wings/modifier_icarus_wings";
+	/// <summary>Class <c>modifier_icicle_drop_falling</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_icicle_drop_falling = "upgrade_icicle_drop/modifier_icicle_drop_falling";
+	/// <summary>Class <c>modifier_citadel_root</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_icicle_drop_frozen = "upgrade_icicle_drop/modifier_icicle_drop_frozen";
+	/// <summary>Class <c>modifier_icicle_drop_ice_patch</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_icicle_drop_ice_patch = "upgrade_icicle_drop/modifier_icicle_drop_ice_patch";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_icicle_drop_ice_slip = "upgrade_icicle_drop/modifier_icicle_drop_ice_slip";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_icicle_drop_slow = "upgrade_icicle_drop/modifier_icicle_drop_slow";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_icicle_drop__modifier_intrinsic_base = "upgrade_icicle_drop/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_icicle_rounds_proc</c>.</summary>
+	public const string upgrade_icicle_rounds__modifier_icicle_rounds_proc = "upgrade_icicle_rounds/modifier_icicle_rounds_proc";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_icicle_rounds__modifier_icicle_rounds_slow = "upgrade_icicle_rounds/modifier_icicle_rounds_slow";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_icicle_rounds__modifier_intrinsic_base = "upgrade_icicle_rounds/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>
 	public const string upgrade_imbued_ability__modifier_slow_base = "upgrade_imbued_ability/modifier_slow_base";
 	/// <summary>Class <c>modifier_slowing_tech_proc</c>.</summary>
@@ -2604,6 +2738,14 @@ public static class ModifierNames {
 	public const string upgrade_intensifying_clip__modifier_intensifying_clip = "upgrade_intensifying_clip/modifier_intensifying_clip";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_intensifying_clip__modifier_intrinsic_base = "upgrade_intensifying_clip/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_jack_in_the_box__modifier_intrinsic_base = "upgrade_jack_in_the_box/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_jack_in_the_box__modifier_jack_in_the_box_reveal = "upgrade_jack_in_the_box/modifier_jack_in_the_box_reveal";
+	/// <summary>Class <c>modifier_jack_in_the_box_trap</c>.</summary>
+	public const string upgrade_jack_in_the_box__modifier_jack_in_the_box_trap = "upgrade_jack_in_the_box/modifier_jack_in_the_box_trap";
+	/// <summary>Class <c>modifier_jolly_old_elf_intrinsic</c>.</summary>
+	public const string upgrade_jolly_old_elf__modifier_jolly_old_elf_intrinsic = "upgrade_jolly_old_elf/modifier_jolly_old_elf_intrinsic";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_juggernaut__juggeranut_firerate_slow = "upgrade_juggernaut/juggeranut_firerate_slow";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2614,6 +2756,14 @@ public static class ModifierNames {
 	public const string upgrade_kinetic_sash__modifier_kinetic_sash = "upgrade_kinetic_sash/modifier_kinetic_sash";
 	/// <summary>Class <c>modifier_kinetic_sash_triggered</c>.</summary>
 	public const string upgrade_kinetic_sash__modifier_kinetic_sash_triggered = "upgrade_kinetic_sash/modifier_kinetic_sash_triggered";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_krampusnacht__modifier_intrinsic_base = "upgrade_krampusnacht/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_krampusnacht_rattled</c>.</summary>
+	public const string upgrade_krampusnacht__modifier_krampusnacht_rattled = "upgrade_krampusnacht/modifier_krampusnacht_rattled";
+	/// <summary>Class <c>modifier_letter_to_santa_delivery</c>.</summary>
+	public const string upgrade_letter_to_santa__modifier_letter_to_santa_delivery = "upgrade_letter_to_santa/modifier_letter_to_santa_delivery";
+	/// <summary>Class <c>modifier_letter_to_santa_wish</c>.</summary>
+	public const string upgrade_letter_to_santa__modifier_letter_to_santa_wish = "upgrade_letter_to_santa/modifier_letter_to_santa_wish";
 	/// <summary>Class <c>modifier_lifestrike_gauntlets</c>.</summary>
 	public const string upgrade_lifestrike_gauntlets__modifier_lifestrike_gauntlets = "upgrade_lifestrike_gauntlets/modifier_lifestrike_gauntlets";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
@@ -2622,6 +2772,14 @@ public static class ModifierNames {
 	public const string upgrade_long_range_slowing_tech__modifier_long_range_slowing_tech_proc = "upgrade_long_range_slowing_tech/modifier_long_range_slowing_tech_proc";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>
 	public const string upgrade_long_range_slowing_tech__modifier_slow_base = "upgrade_long_range_slowing_tech/modifier_slow_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_long_winters_nap__modifier_intrinsic_base = "upgrade_long_winters_nap/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_long_winters_nap_asleep</c>.</summary>
+	public const string upgrade_long_winters_nap__modifier_long_winters_nap_asleep = "upgrade_long_winters_nap/modifier_long_winters_nap_asleep";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_lump_of_coal__modifier_intrinsic_base = "upgrade_lump_of_coal/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_lump_of_coal__modifier_lump_of_coal_sooted = "upgrade_lump_of_coal/modifier_lump_of_coal_sooted";
 	/// <summary>Class <c>modifier_tech_burst_proc</c>.</summary>
 	public const string upgrade_magic_burst__modifier_tech_burst_proc = "upgrade_magic_burst/modifier_tech_burst_proc";
 	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
@@ -2688,6 +2846,14 @@ public static class ModifierNames {
 	public const string upgrade_metal_skin__modifier_citadel_metal_skin = "upgrade_metal_skin/modifier_citadel_metal_skin";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_metal_skin__modifier_intrinsic_base = "upgrade_metal_skin/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_mistletoe__modifier_intrinsic_base = "upgrade_mistletoe/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_mistletoe_link</c>.</summary>
+	public const string upgrade_mistletoe__modifier_mistletoe_link = "upgrade_mistletoe/modifier_mistletoe_link";
+	/// <summary>Class <c>modifier_mistletoe_meet_in_the_middle</c>.</summary>
+	public const string upgrade_mistletoe__modifier_mistletoe_meet_in_the_middle = "upgrade_mistletoe/modifier_mistletoe_meet_in_the_middle";
+	/// <summary>Class <c>modifier_mistletoe_rescue</c>.</summary>
+	public const string upgrade_mistletoe__modifier_mistletoe_rescue = "upgrade_mistletoe/modifier_mistletoe_rescue";
 	/// <summary>Class <c>modifier_mod_disruptor</c>.</summary>
 	public const string upgrade_mod_disruptor__modifier_mod_disruptor = "upgrade_mod_disruptor/modifier_mod_disruptor";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2708,10 +2874,30 @@ public static class ModifierNames {
 	public const string upgrade_mystical_piano__modifier_mystical_piano_aura = "upgrade_mystical_piano/modifier_mystical_piano_aura";
 	/// <summary>Class <c>modifier_citadel_knockdown</c>.</summary>
 	public const string upgrade_mystical_piano__modifier_stun = "upgrade_mystical_piano/modifier_stun";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_naughty_list__modifier_intrinsic_base = "upgrade_naughty_list/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_naughty_list_mark</c>.</summary>
+	public const string upgrade_naughty_list__modifier_naughty_list_mark = "upgrade_naughty_list/modifier_naughty_list_mark";
+	/// <summary>Class <c>modifier_naughty_list_watcher</c>.</summary>
+	public const string upgrade_naughty_list__modifier_naughty_list_watcher = "upgrade_naughty_list/modifier_naughty_list_watcher";
 	/// <summary>Class <c>modifier_team_relative_particle</c>.</summary>
 	public const string upgrade_nearby_enemy_boost__modifier_buff = "upgrade_nearby_enemy_boost/modifier_buff";
 	/// <summary>Class <c>modifier_nearby_enemy_boost</c>.</summary>
 	public const string upgrade_nearby_enemy_boost__modifier_nearby_enemy_boost = "upgrade_nearby_enemy_boost/modifier_nearby_enemy_boost";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_new_years_countdown__modifier_intrinsic_base = "upgrade_new_years_countdown/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_new_years_countdown_countdown</c>.</summary>
+	public const string upgrade_new_years_countdown__modifier_new_years_countdown_countdown = "upgrade_new_years_countdown/modifier_new_years_countdown_countdown";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_new_years_countdown__modifier_new_years_countdown_fireworks = "upgrade_new_years_countdown/modifier_new_years_countdown_fireworks";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_new_years_countdown__modifier_new_years_countdown_slow = "upgrade_new_years_countdown/modifier_new_years_countdown_slow";
+	/// <summary>Class <c>modifier_no_peeking_hider</c>.</summary>
+	public const string upgrade_no_peeking__modifier_no_peeking_hider = "upgrade_no_peeking/modifier_no_peeking_hider";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_no_peeking__modifier_no_peeking_hiding = "upgrade_no_peeking/modifier_no_peeking_hiding";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_no_peeking__modifier_no_peeking_present_hidden = "upgrade_no_peeking/modifier_no_peeking_present_hidden";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_non_player_bonus__modifier_intrinsic_base = "upgrade_non_player_bonus/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2719,11 +2905,27 @@ public static class ModifierNames {
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_non_player_bonus_sacrifice__modifier_intrinsic_base = "upgrade_non_player_bonus_sacrifice/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_north_wind__modifier_intrinsic_base = "upgrade_north_wind/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_north_wind_stream</c>.</summary>
+	public const string upgrade_north_wind__modifier_north_wind_stream = "upgrade_north_wind/modifier_north_wind_stream";
+	/// <summary>Class <c>modifier_north_wind_windswept</c>.</summary>
+	public const string upgrade_north_wind__modifier_north_wind_windswept = "upgrade_north_wind/modifier_north_wind_windswept";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_not_a_snowman__modifier_intrinsic_base = "upgrade_not_a_snowman/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_not_a_snowman_hidden</c>.</summary>
+	public const string upgrade_not_a_snowman__modifier_not_a_snowman_hidden = "upgrade_not_a_snowman/modifier_not_a_snowman_hidden";
+	/// <summary>Class <c>modifier_not_a_snowman_occupied</c>.</summary>
+	public const string upgrade_not_a_snowman__modifier_not_a_snowman_occupied = "upgrade_not_a_snowman/modifier_not_a_snowman_occupied";
+	/// <summary>Class <c>modifier_not_a_snowman_spirit</c>.</summary>
+	public const string upgrade_not_a_snowman__modifier_not_a_snowman_spirit = "upgrade_not_a_snowman/modifier_not_a_snowman_spirit";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_nullification_aura__modifier_intrinsic_base = "upgrade_nullification_aura/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_item_nullification_aura_aoe</c>.</summary>
 	public const string upgrade_nullification_aura__modifier_item_nullification_aura_aoe = "upgrade_nullification_aura/modifier_item_nullification_aura_aoe";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_nullification_aura__modifier_nullification_aura_target = "upgrade_nullification_aura/modifier_nullification_aura_target";
+	/// <summary>Class <c>modifier_nutcracker_proc</c>.</summary>
+	public const string upgrade_nutcracker__modifier_nutcracker_proc = "upgrade_nutcracker/modifier_nutcracker_proc";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_omnicharge_pendant__modifier_intrinsic_base = "upgrade_omnicharge_pendant/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_patrons_blessing_aura</c>.</summary>
@@ -2736,12 +2938,24 @@ public static class ModifierNames {
 	public const string upgrade_patrons_blessing__modifier_patrons_blessing_target_buffs = "upgrade_patrons_blessing/modifier_patrons_blessing_target_buffs";
 	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
 	public const string upgrade_patrons_blessing__notification = "upgrade_patrons_blessing/notification";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_peppermint__modifier_intrinsic_base = "upgrade_peppermint/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_peppermint_proc</c>.</summary>
+	public const string upgrade_peppermint__modifier_peppermint_proc = "upgrade_peppermint/modifier_peppermint_proc";
+	/// <summary>Class <c>modifier_peppermint_stamina_stolen</c>.</summary>
+	public const string upgrade_peppermint__modifier_peppermint_stamina_stolen = "upgrade_peppermint/modifier_peppermint_stamina_stolen";
 	/// <summary>Class <c>modifier_citadel_pulldown_to_ground</c>.</summary>
 	public const string upgrade_phantom_strike__modifier_citadel_pulldown_to_ground = "upgrade_phantom_strike/modifier_citadel_pulldown_to_ground";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_phantom_strike__modifier_intrinsic_base = "upgrade_phantom_strike/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_slow_base</c>.</summary>
 	public const string upgrade_phantom_strike__modifier_slow_base = "upgrade_phantom_strike/modifier_slow_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_popgun__modifier_intrinsic_base = "upgrade_popgun/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_popgun__modifier_popgun_air_control = "upgrade_popgun/modifier_popgun_air_control";
+	/// <summary>Class <c>modifier_popgun_low_gravity</c>.</summary>
+	public const string upgrade_popgun__modifier_popgun_low_gravity = "upgrade_popgun/modifier_popgun_low_gravity";
 	/// <summary>Class <c>modifier_predator_precision</c>.</summary>
 	public const string upgrade_predator_precision__modifier_predator_precision = "upgrade_predator_precision/modifier_predator_precision";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2826,6 +3040,10 @@ public static class ModifierNames {
 	public const string upgrade_return_fire__modifier_armor_return_fire = "upgrade_return_fire/modifier_armor_return_fire";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_return_fire__modifier_intrinsic_base = "upgrade_return_fire/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_return_to_sender__modifier_return_to_sender_intrinsic = "upgrade_return_to_sender/modifier_return_to_sender_intrinsic";
+	/// <summary>Class <c>modifier_return_to_sender_reflect</c>.</summary>
+	public const string upgrade_return_to_sender__modifier_return_to_sender_reflect = "upgrade_return_to_sender/modifier_return_to_sender_reflect";
 	/// <summary>Class <c>modifier_ricochet_proc</c>.</summary>
 	public const string upgrade_ricochet__modifier_ricochet_proc = "upgrade_ricochet/modifier_ricochet_proc";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2838,12 +3056,56 @@ public static class ModifierNames {
 	public const string upgrade_rocket_boots__modifier_intrinsic_base = "upgrade_rocket_boots/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_rocket_boots__modifier_springy_boots_in_air = "upgrade_rocket_boots/modifier_springy_boots_in_air";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_rolling_snowball__modifier_intrinsic_base = "upgrade_rolling_snowball/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_rolling_snowball__modifier_rolling_snowball_slow = "upgrade_rolling_snowball/modifier_rolling_snowball_slow";
 	/// <summary>Class <c>modifier_runed_gauntlets</c>.</summary>
 	public const string upgrade_runed_gauntlets__modifier_runed_gauntlets = "upgrade_runed_gauntlets/modifier_runed_gauntlets";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_rupture__modifier_intrinsic_base = "upgrade_rupture/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_vitality_suppressor_debuff</c>.</summary>
 	public const string upgrade_rupture__modifier_rupture = "upgrade_rupture/modifier_rupture";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_santas_sleigh__modifier_intrinsic_base = "upgrade_santas_sleigh/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_santas_sleigh__modifier_santas_sleigh_barrier = "upgrade_santas_sleigh/modifier_santas_sleigh_barrier";
+	/// <summary>Class <c>modifier_luggage_drag</c>.</summary>
+	public const string upgrade_santas_sleigh__modifier_santas_sleigh_ride = "upgrade_santas_sleigh/modifier_santas_sleigh_ride";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_santas_sleigh__modifier_santas_sleigh_ride_linger = "upgrade_santas_sleigh/modifier_santas_sleigh_ride_linger";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_santas_suit__modifier_intrinsic_base = "upgrade_santas_suit/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_santas_suit_chimney_proof</c>.</summary>
+	public const string upgrade_santas_suit__modifier_santas_suit_chimney_proof = "upgrade_santas_suit/modifier_santas_suit_chimney_proof";
+	/// <summary>Class <c>modifier_santas_workshop_buff</c>.</summary>
+	public const string upgrade_santas_workshop__modifier_santas_workshop_buff = "upgrade_santas_workshop/modifier_santas_workshop_buff";
+	/// <summary>Class <c>modifier_santas_workshop_watcher</c>.</summary>
+	public const string upgrade_santas_workshop__modifier_santas_workshop_watcher = "upgrade_santas_workshop/modifier_santas_workshop_watcher";
+	/// <summary>Class <c>modifier_citadel_base_buildup</c>.</summary>
+	public const string upgrade_scrooges_ledger__modifier_scrooges_ledger_buildup = "upgrade_scrooges_ledger/modifier_scrooges_ledger_buildup";
+	/// <summary>Class <c>modifier_scrooges_ledger_entry</c>.</summary>
+	public const string upgrade_scrooges_ledger__modifier_scrooges_ledger_entry = "upgrade_scrooges_ledger/modifier_scrooges_ledger_entry";
+	/// <summary>Class <c>modifier_scrooges_ledger_proc</c>.</summary>
+	public const string upgrade_scrooges_ledger__modifier_scrooges_ledger_proc = "upgrade_scrooges_ledger/modifier_scrooges_ledger_proc";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_second_helpings__modifier_second_helpings_at_the_table = "upgrade_second_helpings/modifier_second_helpings_at_the_table";
+	/// <summary>Class <c>modifier_second_helpings_kill_bonus</c>.</summary>
+	public const string upgrade_second_helpings__modifier_second_helpings_kill_bonus = "upgrade_second_helpings/modifier_second_helpings_kill_bonus";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_second_helpings__notification = "upgrade_second_helpings/notification";
+	/// <summary>Class <c>modifier_secret_santa</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa = "upgrade_secret_santa/modifier_secret_santa";
+	/// <summary>Class <c>modifier_secret_santa_debt</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa_debt = "upgrade_secret_santa/modifier_secret_santa_debt";
+	/// <summary>Class <c>modifier_secret_santa_gift_choice</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa_gift_choice = "upgrade_secret_santa/modifier_secret_santa_gift_choice";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa_gift_given = "upgrade_secret_santa/modifier_secret_santa_gift_given";
+	/// <summary>Class <c>modifier_secret_santa_gift_waiting</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa_gift_waiting = "upgrade_secret_santa/modifier_secret_santa_gift_waiting";
+	/// <summary>Class <c>modifier_secret_santa_return_gift_waiting</c>.</summary>
+	public const string upgrade_secret_santa__modifier_secret_santa_return_gift_waiting = "upgrade_secret_santa/modifier_secret_santa_return_gift_waiting";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_self_bubble__intrinsic_stats = "upgrade_self_bubble/intrinsic_stats";
 	/// <summary>Class <c>modifier_citadel_bubble</c>.</summary>
@@ -2862,6 +3124,14 @@ public static class ModifierNames {
 	public const string upgrade_shadow_strike__modifier_siphon_bullets_watcher = "upgrade_shadow_strike/modifier_siphon_bullets_watcher";
 	/// <summary>Class <c>modifier_shadow_strike_debuff</c>.</summary>
 	public const string upgrade_shadow_strike__resist_shredder = "upgrade_shadow_strike/resist_shredder";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_shake_the_globe__modifier_intrinsic_base = "upgrade_shake_the_globe/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_shake_the_globe_airborne</c>.</summary>
+	public const string upgrade_shake_the_globe__modifier_shake_the_globe_airborne = "upgrade_shake_the_globe/modifier_shake_the_globe_airborne";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_shake_the_globe__modifier_shake_the_globe_haste = "upgrade_shake_the_globe/modifier_shake_the_globe_haste";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_shake_the_globe__modifier_shake_the_globe_slow = "upgrade_shake_the_globe/modifier_shake_the_globe_slow";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_sharpshooter__modifier_intrinsic_base = "upgrade_sharpshooter/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2890,6 +3160,18 @@ public static class ModifierNames {
 	public const string upgrade_siphon_bullets__modifier_siphon_bullets_restore_health = "upgrade_siphon_bullets/modifier_siphon_bullets_restore_health";
 	/// <summary>Class <c>modifier_siphon_bullets_watcher</c>.</summary>
 	public const string upgrade_siphon_bullets__modifier_siphon_bullets_watcher = "upgrade_siphon_bullets/modifier_siphon_bullets_watcher";
+	/// <summary>Class <c>modifier_six_geese_a_laying_intrinsic</c>.</summary>
+	public const string upgrade_six_geese_a_laying__modifier_six_geese_a_laying_intrinsic = "upgrade_six_geese_a_laying/modifier_six_geese_a_laying_intrinsic";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_six_geese_a_laying__notification = "upgrade_six_geese_a_laying/notification";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_six_geese_a_laying_hatched__modifier_six_geese_a_laying_hatched_intrinsic = "upgrade_six_geese_a_laying_hatched/modifier_six_geese_a_laying_hatched_intrinsic";
+	/// <summary>Class <c>modifier_sleigh_bell_mark</c>.</summary>
+	public const string upgrade_sleigh_bell__modifier_sleigh_bell_mark = "upgrade_sleigh_bell/modifier_sleigh_bell_mark";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_sleigh_bell__modifier_sleigh_bell_ringing = "upgrade_sleigh_bell/modifier_sleigh_bell_ringing";
+	/// <summary>Class <c>modifier_sleigh_bell_watcher</c>.</summary>
+	public const string upgrade_sleigh_bell__modifier_sleigh_bell_watcher = "upgrade_sleigh_bell/modifier_sleigh_bell_watcher";
 	/// <summary>Class <c>modifier_slow_immunity</c>.</summary>
 	public const string upgrade_slow_immunity__modifier_slow_immunity = "upgrade_slow_immunity/modifier_slow_immunity";
 	/// <summary>Class <c>modifier_citadel_base_buildup</c>.</summary>
@@ -2904,6 +3186,32 @@ public static class ModifierNames {
 	public const string upgrade_slowing_tech__modifier_slowing_tech_proc = "upgrade_slowing_tech/modifier_slowing_tech_proc";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_small_attack_speed__modifier_intrinsic_base = "upgrade_small_attack_speed/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_snow_angel_aura</c>.</summary>
+	public const string upgrade_snow_angel__modifier_snow_angel_aura = "upgrade_snow_angel/modifier_snow_angel_aura";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_snow_angel__modifier_snow_angel_regen = "upgrade_snow_angel/modifier_snow_angel_regen";
+	/// <summary>Class <c>modifier_snow_angel_watcher</c>.</summary>
+	public const string upgrade_snow_angel__modifier_snow_angel_watcher = "upgrade_snow_angel/modifier_snow_angel_watcher";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_snow_boots__modifier_intrinsic_base = "upgrade_snow_boots/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_snow_day__modifier_intrinsic_base = "upgrade_snow_day/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_snow_day_frozen</c>.</summary>
+	public const string upgrade_snow_day__modifier_snow_day_frozen = "upgrade_snow_day/modifier_snow_day_frozen";
+	/// <summary>Class <c>modifier_snow_day_frozen</c>.</summary>
+	public const string upgrade_snow_day__modifier_snow_day_frozen_allied = "upgrade_snow_day/modifier_snow_day_frozen_allied";
+	/// <summary>Class <c>modifier_snow_shovel</c>.</summary>
+	public const string upgrade_snow_shovel__modifier_snow_shovel = "upgrade_snow_shovel/modifier_snow_shovel";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_snow_shovel__modifier_snow_shovel_intrinsic = "upgrade_snow_shovel/modifier_snow_shovel_intrinsic";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_snow_shovel__modifier_snow_shovel_slow = "upgrade_snow_shovel/modifier_snow_shovel_slow";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_snowblind__modifier_intrinsic_base = "upgrade_snowblind/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_snowblind__modifier_snowblind_immunity = "upgrade_snowblind/modifier_snowblind_immunity";
+	/// <summary>Class <c>modifier_snowblind_whiteout</c>.</summary>
+	public const string upgrade_snowblind__modifier_snowblind_whiteout = "upgrade_snowblind/modifier_snowblind_whiteout";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_soaring_spirit__modifier_intrinsic_base = "upgrade_soaring_spirit/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_spellbreaker</c>.</summary>
@@ -2920,6 +3228,10 @@ public static class ModifierNames {
 	public const string upgrade_spellslinger_headshots__modifier_tech_defense_shredders_debuff = "upgrade_spellslinger_headshots/modifier_tech_defense_shredders_debuff";
 	/// <summary>Class <c>modifier_tech_defense_shredders_proc</c>.</summary>
 	public const string upgrade_spellslinger_headshots__modifier_tech_defense_shredders_proc = "upgrade_spellslinger_headshots/modifier_tech_defense_shredders_proc";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_spiked_eggnog__modifier_intrinsic_base = "upgrade_spiked_eggnog/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_spiked_eggnog_buff</c>.</summary>
+	public const string upgrade_spiked_eggnog__modifier_spiked_eggnog_buff = "upgrade_spiked_eggnog/modifier_spiked_eggnog_buff";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_spirit_bubble__modifier_base = "upgrade_spirit_bubble/modifier_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
@@ -2952,6 +3264,12 @@ public static class ModifierNames {
 	public const string upgrade_sprint_booster__modifier_intrinsic_base = "upgrade_sprint_booster/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_stabilizer__modifier_intrinsic_base = "upgrade_stabilizer/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_star_of_wonder__modifier_intrinsic_base = "upgrade_star_of_wonder/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_star_of_wonder_pillar</c>.</summary>
+	public const string upgrade_star_of_wonder__modifier_star_of_wonder_pillar = "upgrade_star_of_wonder/modifier_star_of_wonder_pillar";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_star_of_wonder__modifier_star_of_wonder_reveal = "upgrade_star_of_wonder/modifier_star_of_wonder_reveal";
 	/// <summary>Class <c>modifier_citadel_base_buildup</c>.</summary>
 	public const string upgrade_stasis_bomb__modifier_citadel_base_buildup = "upgrade_stasis_bomb/modifier_citadel_base_buildup";
 	/// <summary>Class <c>modifier_citadel_bubble</c>.</summary>
@@ -2964,6 +3282,22 @@ public static class ModifierNames {
 	public const string upgrade_stasis_bomb__modifier_emp_immunity = "upgrade_stasis_bomb/modifier_emp_immunity";
 	/// <summary>Class <c>modifier_stasis_bomb_aura</c>.</summary>
 	public const string upgrade_stasis_bomb__modifier_stasis_bomb_aura = "upgrade_stasis_bomb/modifier_stasis_bomb_aura";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_static_sweater__modifier_intrinsic_base = "upgrade_static_sweater/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_citadel_disarmed</c>.</summary>
+	public const string upgrade_static_sweater__modifier_static_sweater_disarm = "upgrade_static_sweater/modifier_static_sweater_disarm";
+	/// <summary>Class <c>modifier_stocking_stuffer</c>.</summary>
+	public const string upgrade_stocking_stuffer__modifier_stocking_stuffer = "upgrade_stocking_stuffer/modifier_stocking_stuffer";
+	/// <summary>Class <c>modifier_stroke_of_midnight_clock</c>.</summary>
+	public const string upgrade_stroke_of_midnight__modifier_stroke_of_midnight_clock = "upgrade_stroke_of_midnight/modifier_stroke_of_midnight_clock";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_stroke_of_midnight__modifier_stroke_of_midnight_ticking = "upgrade_stroke_of_midnight/modifier_stroke_of_midnight_ticking";
+	/// <summary>Class <c>modifier_citadel_ui_ability_hud_notification</c>.</summary>
+	public const string upgrade_stroke_of_midnight__notification = "upgrade_stroke_of_midnight/notification";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_sugar_cookie__modifier_sugar_cookie_crash = "upgrade_sugar_cookie/modifier_sugar_cookie_crash";
+	/// <summary>Class <c>modifier_sugar_cookie_rush</c>.</summary>
+	public const string upgrade_sugar_cookie__modifier_sugar_cookie_rush = "upgrade_sugar_cookie/modifier_sugar_cookie_rush";
 	/// <summary>Class <c>modifier_superacolytes_glove</c>.</summary>
 	public const string upgrade_superacolytes_glove__modifier_superacoloytes_glove = "upgrade_superacolytes_glove/modifier_superacoloytes_glove";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
@@ -3027,6 +3361,12 @@ public static class ModifierNames {
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_titan_round__modifier_intrinsic_base = "upgrade_titan_round/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_to_all_a_good_night__modifier_intrinsic_base = "upgrade_to_all_a_good_night/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_citadel_sleep</c>.</summary>
+	public const string upgrade_to_all_a_good_night__modifier_to_all_a_good_night_asleep = "upgrade_to_all_a_good_night/modifier_to_all_a_good_night_asleep";
+	/// <summary>Class <c>modifier_to_all_a_good_night_cheer</c>.</summary>
+	public const string upgrade_to_all_a_good_night__modifier_to_all_a_good_night_cheer = "upgrade_to_all_a_good_night/modifier_to_all_a_good_night_cheer";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_toughness_3__modifier_intrinsic_base = "upgrade_toughness_3/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_citadel_base_buildup</c>.</summary>
 	public const string upgrade_toxic_bullets__modifier_citadel_base_buildup = "upgrade_toxic_bullets/modifier_citadel_base_buildup";
@@ -3042,6 +3382,16 @@ public static class ModifierNames {
 	public const string upgrade_trophy_collector__modifier_intrinsic_base = "upgrade_trophy_collector/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_trophy_collector</c>.</summary>
 	public const string upgrade_trophy_collector__modifier_trophy_collector_passive_stacking_bonuses = "upgrade_trophy_collector/modifier_trophy_collector_passive_stacking_bonuses";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_two_turtle_doves__modifier_intrinsic_base = "upgrade_two_turtle_doves/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_two_turtle_doves__modifier_two_turtle_doves_slow = "upgrade_two_turtle_doves/modifier_two_turtle_doves_slow";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_ugly_sweater__modifier_ugly_sweater_intrinsic = "upgrade_ugly_sweater/modifier_ugly_sweater_intrinsic";
+	/// <summary>Class <c>modifier_ugly_sweater_taunted</c>.</summary>
+	public const string upgrade_ugly_sweater__modifier_ugly_sweater_taunted = "upgrade_ugly_sweater/modifier_ugly_sweater_taunted";
+	/// <summary>Class <c>modifier_ugly_sweater_wearer</c>.</summary>
+	public const string upgrade_ugly_sweater__modifier_ugly_sweater_wearer = "upgrade_ugly_sweater/modifier_ugly_sweater_wearer";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_ultimate_burst__modifier_intrinsic_base = "upgrade_ultimate_burst/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_citadel_knockdown</c>.</summary>
@@ -3080,6 +3430,14 @@ public static class ModifierNames {
 	public const string upgrade_vex_barrier__modifier_intrinsic_base = "upgrade_vex_barrier/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_vex_barrier__vex_barrier_modifier = "upgrade_vex_barrier/vex_barrier_modifier";
+	/// <summary>Class <c>modifier_warm_mittens</c>.</summary>
+	public const string upgrade_warm_mittens__modifier_warm_mittens = "upgrade_warm_mittens/modifier_warm_mittens";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_warm_mittens__modifier_warm_mittens_ally_cooldown = "upgrade_warm_mittens/modifier_warm_mittens_ally_cooldown";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_warm_mittens__modifier_warm_mittens_intrinsic = "upgrade_warm_mittens/modifier_warm_mittens_intrinsic";
+	/// <summary>Class <c>modifier_warm_mittens_warmed</c>.</summary>
+	public const string upgrade_warm_mittens__modifier_warm_mittens_warmed = "upgrade_warm_mittens/modifier_warm_mittens_warmed";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_warp_stone__modifier_warp_stone = "upgrade_warp_stone/modifier_warp_stone";
 	/// <summary>Class <c>modifier_warp_stone_caster</c>.</summary>
@@ -3122,10 +3480,32 @@ public static class ModifierNames {
 	public const string upgrade_weighted_shots__slowing_bullets_debuff = "upgrade_weighted_shots/slowing_bullets_debuff";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_weighted_shots__weighted_shots_intrinsic = "upgrade_weighted_shots/weighted_shots_intrinsic";
+	/// <summary>Class <c>modifier_white_elephant_holding</c>.</summary>
+	public const string upgrade_white_elephant__modifier_white_elephant_holding = "upgrade_white_elephant/modifier_white_elephant_holding";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_white_elephant__modifier_white_elephant_taken = "upgrade_white_elephant/modifier_white_elephant_taken";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_white_elephant_gift__modifier_white_elephant_gift_buff = "upgrade_white_elephant_gift/modifier_white_elephant_gift_buff";
+	/// <summary>Class <c>modifier_arcane_surge_ability_watcher</c>.</summary>
+	public const string upgrade_wind_up_toy__modifier_wind_up_toy_cast_bonus = "upgrade_wind_up_toy/modifier_wind_up_toy_cast_bonus";
+	/// <summary>Class <c>modifier_wind_up_toy_watcher</c>.</summary>
+	public const string upgrade_wind_up_toy__modifier_wind_up_toy_watcher = "upgrade_wind_up_toy/modifier_wind_up_toy_watcher";
+	/// <summary>Class <c>modifier_wind_up_toy_wound_up</c>.</summary>
+	public const string upgrade_wind_up_toy__modifier_wind_up_toy_wound_up = "upgrade_wind_up_toy/modifier_wind_up_toy_wound_up";
+	/// <summary>Class <c>modifier_slow_base</c>.</summary>
+	public const string upgrade_wish_you_were_here__modifier_wish_you_were_here_frost = "upgrade_wish_you_were_here/modifier_wish_you_were_here_frost";
+	/// <summary>Class <c>modifier_wish_you_were_here_frost_proc</c>.</summary>
+	public const string upgrade_wish_you_were_here__modifier_wish_you_were_here_frost_proc = "upgrade_wish_you_were_here/modifier_wish_you_were_here_frost_proc";
 	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
 	public const string upgrade_withering_whip__modifier_intrinsic_base = "upgrade_withering_whip/modifier_intrinsic_base";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string upgrade_withering_whip__modifier_withering_whip_debuff = "upgrade_withering_whip/modifier_withering_whip_debuff";
+	/// <summary>Class <c>modifier_intrinsic_base</c>.</summary>
+	public const string upgrade_yule_log__modifier_intrinsic_base = "upgrade_yule_log/modifier_intrinsic_base";
+	/// <summary>Class <c>modifier_yule_log_aura</c>.</summary>
+	public const string upgrade_yule_log__modifier_yule_log_aura = "upgrade_yule_log/modifier_yule_log_aura";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string upgrade_yule_log__modifier_yule_log_warmth = "upgrade_yule_log/modifier_yule_log_warmth";
 	/// <summary>Class <c>modifier_health_nova</c>.</summary>
 	public const string vanguard_aoe_buff__modifier_healing_Nova_active = "vanguard_aoe_buff/modifier_healing_Nova_active";
 	/// <summary>Class <c>modifier_base</c>.</summary>

@@ -21,9 +21,29 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Allow Item Stacking.</summary>
 		public bool m_bAllowItemStacking { get => Get<bool>(__m_bAllowItemStacking); set => Set(__m_bAllowItemStacking, value); }
 
+		private static readonly SchemaField __m_bChristmasBrokerDisabledInStreetBrawl = new("CitadelItemVData", "m_bChristmasBrokerDisabledInStreetBrawl");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bChristmasBrokerDisabledInStreetBrawl { get => Get<bool>(__m_bChristmasBrokerDisabledInStreetBrawl); set => Set(__m_bChristmasBrokerDisabledInStreetBrawl, value); }
+
+		private static readonly SchemaField __m_bChristmasBrokerOfferedToOnePlayerPerTeam = new("CitadelItemVData", "m_bChristmasBrokerOfferedToOnePlayerPerTeam");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bChristmasBrokerOfferedToOnePlayerPerTeam { get => Get<bool>(__m_bChristmasBrokerOfferedToOnePlayerPerTeam); set => Set(__m_bChristmasBrokerOfferedToOnePlayerPerTeam, value); }
+
+		private static readonly SchemaField __m_bChristmasBrokerOfferedToTrailingTeamOnly = new("CitadelItemVData", "m_bChristmasBrokerOfferedToTrailingTeamOnly");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bChristmasBrokerOfferedToTrailingTeamOnly { get => Get<bool>(__m_bChristmasBrokerOfferedToTrailingTeamOnly); set => Set(__m_bChristmasBrokerOfferedToTrailingTeamOnly, value); }
+
+		private static readonly SchemaField __m_bChristmasBrokerUnfinished = new("CitadelItemVData", "m_bChristmasBrokerUnfinished");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bChristmasBrokerUnfinished { get => Get<bool>(__m_bChristmasBrokerUnfinished); set => Set(__m_bChristmasBrokerUnfinished, value); }
+
 		private static readonly SchemaField __m_bDisabledForBots = new("CitadelItemVData", "m_bDisabledForBots");
 		/// <summary><c>bool</c>. Disabled for bots.</summary>
 		public bool m_bDisabledForBots { get => Get<bool>(__m_bDisabledForBots); set => Set(__m_bDisabledForBots, value); }
+
+		private static readonly SchemaField __m_bNotPurchasable = new("CitadelItemVData", "m_bNotPurchasable");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bNotPurchasable { get => Get<bool>(__m_bNotPurchasable); set => Set(__m_bNotPurchasable, value); }
 
 		private static readonly SchemaField __m_bShowTextDescription = new("CitadelItemVData", "m_bShowTextDescription");
 		/// <summary><c>bool</c>.</summary>
@@ -41,6 +61,10 @@ public static partial class Schema {
 		/// <summary><c>EShopFilters_t</c>.</summary>
 		public EShopFilters_t m_eAdditionalShopFilters { get => Get<EShopFilters_t>(__m_eAdditionalShopFilters); set => Set(__m_eAdditionalShopFilters, value); }
 
+		private static readonly SchemaField __m_eChristmasBrokerTier = new("CitadelItemVData", "m_eChristmasBrokerTier");
+		/// <summary><c>EModTier_t</c>.</summary>
+		public EModTier_t m_eChristmasBrokerTier { get => Get<EModTier_t>(__m_eChristmasBrokerTier); set => Set(__m_eChristmasBrokerTier, value); }
+
 		private static readonly SchemaField __m_eDisableShopFilters = new("CitadelItemVData", "m_eDisableShopFilters");
 		/// <summary><c>EShopFilters_t</c>.</summary>
 		public EShopFilters_t m_eDisableShopFilters { get => Get<EShopFilters_t>(__m_eDisableShopFilters); set => Set(__m_eDisableShopFilters, value); }
@@ -48,6 +72,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_eGeneratedShopFilters = new("CitadelItemVData", "m_eGeneratedShopFilters");
 		/// <summary><c>EShopFilters_t</c>.</summary>
 		public EShopFilters_t m_eGeneratedShopFilters { get => Get<EShopFilters_t>(__m_eGeneratedShopFilters); set => Set(__m_eGeneratedShopFilters, value); }
+
+		private static readonly SchemaField __m_flChristmasBrokerOfferWeight = new("CitadelItemVData", "m_flChristmasBrokerOfferWeight");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerOfferWeight { get => Get<float>(__m_flChristmasBrokerOfferWeight); set => Set(__m_flChristmasBrokerOfferWeight, value); }
 
 		private static readonly SchemaField __m_iItemTier = new("CitadelItemVData", "m_iItemTier");
 		/// <summary><c>EModTier_t</c>.</summary>

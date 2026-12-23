@@ -437,6 +437,10 @@ public static partial class Schema {
 		/// <summary><c>CSoundEventName</c>.</summary>
 		public string m_strUnselectedSound => GetBufferString(__m_strUnselectedSound);
 
+		private static readonly SchemaField __m_vecAbilitiesExcludedFromImbue = new("CitadelAbilityVData", "m_vecAbilitiesExcludedFromImbue");
+		/// <summary><c>CUtlVector&lt;CSubclassName&gt;</c>. No typed mapping yet: read it through its address.</summary>
+		public RawField m_vecAbilitiesExcludedFromImbue => Raw(__m_vecAbilitiesExcludedFromImbue, "CUtlVector<CSubclassName>");
+
 		private static readonly SchemaField __m_vecAbilityUpgrades = new("CitadelAbilityVData", "m_vecAbilityUpgrades");
 		/// <summary><c>CUtlVector&lt;AbilityUpgrade_t&gt;</c>.</summary>
 		public SchemaObjectList<AbilityUpgrade_t> m_vecAbilityUpgrades => new(this, __m_vecAbilityUpgrades, ListStorage.Vector);

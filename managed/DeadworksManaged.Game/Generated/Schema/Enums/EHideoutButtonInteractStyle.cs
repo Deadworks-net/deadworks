@@ -10,6 +10,5 @@ public static partial class Schema {
 	public enum EHideoutButtonInteractStyle : uint {
 		k_eHideoutUse = 0,
 		k_eAbilityMelee = 1,
-		k_eHideoutLookAndUse = 2,
 	}
 }

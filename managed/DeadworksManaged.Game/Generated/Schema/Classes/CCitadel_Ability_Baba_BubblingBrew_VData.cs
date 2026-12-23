@@ -45,6 +45,14 @@ public static partial class Schema {
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_StringParticle => GetBufferString(__m_StringParticle);
 
+		private static readonly SchemaField __m_WeaponDamageBuffModifier = new("CCitadel_Ability_Baba_BubblingBrew_VData", "m_WeaponDamageBuffModifier");
+		/// <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
+		public CCitadelModifierVData? m_WeaponDamageBuffModifier => EmbeddedSubclass<CCitadelModifierVData>(__m_WeaponDamageBuffModifier);
+
+		private static readonly SchemaField __m_WeaponDamageDebuffModifier = new("CCitadel_Ability_Baba_BubblingBrew_VData", "m_WeaponDamageDebuffModifier");
+		/// <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
+		public CCitadelModifierVData? m_WeaponDamageDebuffModifier => EmbeddedSubclass<CCitadelModifierVData>(__m_WeaponDamageDebuffModifier);
+
 		private static readonly SchemaField __m_flAllowedSlideAngleCos = new("CCitadel_Ability_Baba_BubblingBrew_VData", "m_flAllowedSlideAngleCos");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flAllowedSlideAngleCos { get => Get<float>(__m_flAllowedSlideAngleCos); set => Set(__m_flAllowedSlideAngleCos, value); }

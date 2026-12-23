@@ -7,47 +7,47 @@ namespace DeadworksManaged.Game;
 
 /// <summary>The name of every property an ability or item gives a value for, as <c>m_mapAbilityProperties</c> and <c>VData.Property</c> take it.</summary>
 public static class AbilityProperties {
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityCastDelay = "AbilityCastDelay";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityCastRange = "AbilityCastRange";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityChannelTime = "AbilityChannelTime";
 	/// <summary>On <c>yakuza_shakedown_target</c>.</summary>
 	public const string AbilityChannelTimeDisplay = "AbilityChannelTimeDisplay";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string AbilityChargeUpTime = "AbilityChargeUpTime";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityCharges = "AbilityCharges";
 	/// <summary>On 6 abilities and items.</summary>
 	public const string AbilityChargesConditionally = "AbilityChargesConditionally";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
 	public const string AbilityChargesInitial = "AbilityChargesInitial";
-	/// <summary>On 839 abilities and items.</summary>
+	/// <summary>On 908 abilities and items.</summary>
 	public const string AbilityCooldown = "AbilityCooldown";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityCooldownBetweenCharge = "AbilityCooldownBetweenCharge";
 	/// <summary>On <c>ability_crackshot</c>, <c>ability_empowerbullet</c>.</summary>
 	public const string AbilityCooldownPerHeadshot = "AbilityCooldownPerHeadshot";
 	/// <summary>On <c>ability_crackshot</c>.</summary>
 	public const string AbilityCooldownPerHeadshotNPC = "AbilityCooldownPerHeadshotNPC";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityDuration = "AbilityDuration";
 	/// <summary>On <c>ability_werewolf_onthehunt</c>, <c>citadel_ability_wraith_rapidfire</c>.</summary>
 	public const string AbilityLifestealPercent = "AbilityLifestealPercent";
-	/// <summary>On 11 abilities and items.</summary>
+	/// <summary>On 12 abilities and items.</summary>
 	public const string AbilityLifestealPercentHero = "AbilityLifestealPercentHero";
 	/// <summary>On <c>upgrade_infuser</c>.</summary>
 	public const string AbilityLifestealPercentHeroPassive = "AbilityLifestealPercentHeroPassive";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityPostCastDuration = "AbilityPostCastDuration";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityResourceCost = "AbilityResourceCost";
 	/// <summary>On <c>citadel_ability_infinity_slash</c>.</summary>
 	public const string AbilitySpeedPct = "AbilitySpeedPct";
 	/// <summary>On <c>ability_power_jump</c>.</summary>
 	public const string AbilitySplitShot = "AbilitySplitShot";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string AbilityUnitTargetLimit = "AbilityUnitTargetLimit";
 	/// <summary>On <c>ability_wrecker_ultimate</c>.</summary>
 	public const string AccelSpeed = "AccelSpeed";
@@ -55,6 +55,8 @@ public static class AbilityProperties {
 	public const string AccelerationPercentage = "AccelerationPercentage";
 	/// <summary>On <c>ability_doorman_bomb</c>.</summary>
 	public const string AccuracyDebuffFalloffBias = "AccuracyDebuffFalloffBias";
+	/// <summary>On <c>upgrade_spiked_eggnog</c>.</summary>
+	public const string AccuracyPenalty = "AccuracyPenalty";
 	/// <summary>On <c>ability_werewolf_unloadgun</c>.</summary>
 	public const string AccuracyPercentage = "AccuracyPercentage";
 	/// <summary>On <c>operative_umbrella_maneuver</c>, <c>upgrade_aerial_assault</c>.</summary>
@@ -91,13 +93,15 @@ public static class AbilityProperties {
 	public const string AirBonusDamageGiven = "AirBonusDamageGiven";
 	/// <summary>On <c>upgrade_icarus_wings</c>.</summary>
 	public const string AirBonusDamageTaken = "AirBonusDamageTaken";
-	/// <summary>On 7 abilities and items.</summary>
+	/// <summary>On 8 abilities and items.</summary>
 	public const string AirControlAccelPercent = "AirControlAccelPercent";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string AirControlDashReductionPct = "AirControlDashReductionPct";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string AirControlDebuffDuration = "AirControlDebuffDuration";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string AirControlDuration = "AirControlDuration";
+	/// <summary>On 10 abilities and items.</summary>
 	public const string AirControlPercent = "AirControlPercent";
 	/// <summary>On <c>upgrade_rocket_booster</c>.</summary>
 	public const string AirControlPercentBarrier = "AirControlPercentBarrier";
@@ -117,6 +121,8 @@ public static class AbilityProperties {
 	public const string AirJumpVerticalSpeedPercent = "AirJumpVerticalSpeedPercent";
 	/// <summary>On <c>upgrade_double_jump</c>.</summary>
 	public const string AirJumps = "AirJumps";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string AirKickbackSpeed = "AirKickbackSpeed";
 	/// <summary>On 5 abilities and items.</summary>
 	public const string AirMoveIncreasePercent = "AirMoveIncreasePercent";
 	/// <summary>On <c>ability_boho_ridebroom</c>, <c>citadel_ability_hornet_leap</c>.</summary>
@@ -125,6 +131,8 @@ public static class AbilityProperties {
 	public const string AirSpeedBonus = "AirSpeedBonus";
 	/// <summary>On 16 abilities and items.</summary>
 	public const string AirSpeedMax = "AirSpeedMax";
+	/// <summary>On <c>upgrade_shake_the_globe</c>.</summary>
+	public const string AirTime = "AirTime";
 	/// <summary>On <c>ability_priest_weaponswap</c>.</summary>
 	public const string AllStakesBlessed = "AllStakesBlessed";
 	/// <summary>On <c>ability_werewolf_onthehunt</c>, <c>citadel_ability_wraith_rapidfire</c>.</summary>
@@ -137,12 +145,20 @@ public static class AbilityProperties {
 	public const string AllowRamMultiple = "AllowRamMultiple";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string AllowResetCooldownOnKill = "AllowResetCooldownOnKill";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string AllyBarrier = "AllyBarrier";
 	/// <summary>On <c>citadel_ability_tengu_airlift</c>.</summary>
 	public const string AllyCastDelay = "AllyCastDelay";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string AllyCooldown = "AllyCooldown";
 	/// <summary>On <c>ability_ratking_standard_bearer</c>.</summary>
 	public const string AllyDamageReduction = "AllyDamageReduction";
 	/// <summary>On <c>citadel_ability_void_sphere</c>.</summary>
 	public const string AllyDistance = "AllyDistance";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string AllyFireRate = "AllyFireRate";
+	/// <summary>On <c>upgrade_shake_the_globe</c>.</summary>
+	public const string AllyHealPercent = "AllyHealPercent";
 	/// <summary>On <c>ability_bookworm_knightcharge</c>.</summary>
 	public const string AllyHeight = "AllyHeight";
 	/// <summary>On <c>ability_chessmaster_movechesspiece</c>.</summary>
@@ -155,6 +171,12 @@ public static class AbilityProperties {
 	public const string AllyRadius = "AllyRadius";
 	/// <summary>On <c>ability_chessmaster_forkpiece_trigger</c>, <c>ability_chessmaster_movechesspiece</c>.</summary>
 	public const string AltCastRange = "AltCastRange";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string AltFireAmmoMultiplier = "AltFireAmmoMultiplier";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string AltFireRatePercent = "AltFireRatePercent";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string AltFireShotDamagePercent = "AltFireShotDamagePercent";
 	/// <summary>On <c>ability_power_jump</c>.</summary>
 	public const string AltJumpSpeed = "AltJumpSpeed";
 	/// <summary>On <c>upgrade_cloaking_device_active</c>.</summary>
@@ -167,6 +189,8 @@ public static class AbilityProperties {
 	public const string AmbushDuration = "AmbushDuration";
 	/// <summary>On <c>ability_familiar_alt_weapon</c>.</summary>
 	public const string AmmoConsumedPct = "AmmoConsumedPct";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string AmmoPerGiftedKill = "AmmoPerGiftedKill";
 	/// <summary>On <c>ability_deadpack_flamethrower</c>.</summary>
 	public const string AmmoPerSecond = "AmmoPerSecond";
 	/// <summary>On <c>upgrade_ammo_scavenger</c>.</summary>
@@ -181,7 +205,7 @@ public static class AbilityProperties {
 	public const string AmpPercentPerStack = "AmpPercentPerStack";
 	/// <summary>On <c>ability_warden_high_alert</c>.</summary>
 	public const string ApplyToTeammatesInRadius = "ApplyToTeammatesInRadius";
-	/// <summary>On 4 abilities and items.</summary>
+	/// <summary>On 5 abilities and items.</summary>
 	public const string ArmTime = "ArmTime";
 	/// <summary>On <c>ability_blood_bomb</c>, <c>trooper_boss_grenade</c>, <c>trooper_grenade</c>.</summary>
 	public const string ArmingDuration = "ArmingDuration";
@@ -197,6 +221,8 @@ public static class AbilityProperties {
 	public const string AssaultFireRate = "AssaultFireRate";
 	/// <summary>On <c>upgrade_aerial_assault</c>.</summary>
 	public const string AssaultLifestealPercent = "AssaultLifestealPercent";
+	/// <summary>On <c>upgrade_second_helpings</c>.</summary>
+	public const string AtTheTableDuration = "AtTheTableDuration";
 	/// <summary>On <c>citadel_ability_shieldedsentry</c>.</summary>
 	public const string AttackConeAngle = "AttackConeAngle";
 	/// <summary>On <c>ability_fencer_lunge</c>.</summary>
@@ -289,11 +315,11 @@ public static class AbilityProperties {
 	public const string BarrelUpFactor = "BarrelUpFactor";
 	/// <summary>On <c>ability_unicorn_prismaticguard</c>.</summary>
 	public const string BarrierDamagePercentage = "BarrierDamagePercentage";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On 12 abilities and items.</summary>
 	public const string BarrierDuration = "BarrierDuration";
 	/// <summary>On <c>ability_baba_hexing_brew</c>.</summary>
 	public const string BarrierWindow = "BarrierWindow";
-	/// <summary>On 48 abilities and items.</summary>
+	/// <summary>On 55 abilities and items.</summary>
 	public const string BaseAttackDamagePercent = "BaseAttackDamagePercent";
 	/// <summary>On <c>upgrade_intensifying_clip</c>.</summary>
 	public const string BaseAttackDamagePercentAtMaxDuration = "BaseAttackDamagePercentAtMaxDuration";
@@ -357,6 +383,8 @@ public static class AbilityProperties {
 	public const string BeepSoundIntervalBias = "BeepSoundIntervalBias";
 	/// <summary>On <c>ability_blood_bomb</c>.</summary>
 	public const string BeepSoundMaxFrequency = "BeepSoundMaxFrequency";
+	/// <summary>On <c>upgrade_sleigh_bell</c>.</summary>
+	public const string BellRingTime = "BellRingTime";
 	/// <summary>On <c>ability_ratking_scrap_grenade</c>.</summary>
 	public const string BigExplosionDamage = "BigExplosionDamage";
 	/// <summary>On <c>ability_ratking_scrap_grenade</c>.</summary>
@@ -371,6 +399,8 @@ public static class AbilityProperties {
 	public const string BishopTimemBetweenShots = "BishopTimemBetweenShots";
 	/// <summary>On <c>ability_ratking_ratnibble</c>.</summary>
 	public const string BiteInterval = "BiteInterval";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string BlastDamagePercent = "BlastDamagePercent";
 	/// <summary>On <c>ability_charged_bomb</c>.</summary>
 	public const string BlastJumpVelocity = "BlastJumpVelocity";
 	/// <summary>On <c>ability_charged_bomb</c>.</summary>
@@ -379,6 +409,10 @@ public static class AbilityProperties {
 	public const string BlastJumpVelocityGround = "BlastJumpVelocityGround";
 	/// <summary>On <c>ability_scrap_blast</c>, <c>trooper_boss_grenade</c>, <c>trooper_grenade</c>.</summary>
 	public const string BlastRadius = "BlastRadius";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string BlastRange = "BlastRange";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string BlastSpreadAngle = "BlastSpreadAngle";
 	/// <summary>On <c>ability_punkgoat_blasted</c>.</summary>
 	public const string BlastedExtendByBulletDuration = "BlastedExtendByBulletDuration";
 	/// <summary>On <c>ability_punkgoat_blasted</c>.</summary>
@@ -423,7 +457,7 @@ public static class AbilityProperties {
 	public const string BonusAbilityCharges = "BonusAbilityCharges";
 	/// <summary>On <c>upgrade_omnicharge_pendant</c>.</summary>
 	public const string BonusAbilityChargesNonCharge = "BonusAbilityChargesNonCharge";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On 13 abilities and items.</summary>
 	public const string BonusAbilityDurationPercent = "BonusAbilityDurationPercent";
 	/// <summary>On <c>citadel_ability_card_toss</c>, <c>citadel_ability_shiv_killing_blow</c>.</summary>
 	public const string BonusAbilityResource = "BonusAbilityResource";
@@ -431,7 +465,7 @@ public static class AbilityProperties {
 	public const string BonusAmpToVampire = "BonusAmpToVampire";
 	/// <summary>On <c>ability_golden_idol</c>.</summary>
 	public const string BonusArmorDamageResist = "BonusArmorDamageResist";
-	/// <summary>On <c>upgrade_long_range</c>, <c>upgrade_sharpshooter</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string BonusAttackRangePercent = "BonusAttackRangePercent";
 	/// <summary>On <c>ability_familiar_attach</c>.</summary>
 	public const string BonusBarrierAmpPercent = "BonusBarrierAmpPercent";
@@ -445,7 +479,7 @@ public static class AbilityProperties {
 	public const string BonusBuffsPerGold = "BonusBuffsPerGold";
 	/// <summary>On <c>ability_gunslinger_demon_carbine</c>, <c>citadel_ability_chrono_kinetic_carbine</c>.</summary>
 	public const string BonusBulletSpeed = "BonusBulletSpeed";
-	/// <summary>On 11 abilities and items.</summary>
+	/// <summary>On 14 abilities and items.</summary>
 	public const string BonusBulletSpeedPercent = "BonusBulletSpeedPercent";
 	/// <summary>On <c>ability_vampirebat_batblink</c>.</summary>
 	public const string BonusBullets = "BonusBullets";
@@ -459,7 +493,7 @@ public static class AbilityProperties {
 	public const string BonusClipPerKill = "BonusClipPerKill";
 	/// <summary>On 7 abilities and items.</summary>
 	public const string BonusClipSize = "BonusClipSize";
-	/// <summary>On 19 abilities and items.</summary>
+	/// <summary>On 24 abilities and items.</summary>
 	public const string BonusClipSizePercent = "BonusClipSizePercent";
 	/// <summary>On <c>yakuza_protection_racket</c>.</summary>
 	public const string BonusCritDamagePercent = "BonusCritDamagePercent";
@@ -493,7 +527,7 @@ public static class AbilityProperties {
 	public const string BonusDurationOnLightMelee = "BonusDurationOnLightMelee";
 	/// <summary>On <c>ability_werewolf_transformation</c>.</summary>
 	public const string BonusDurationPerHealthPercentLost = "BonusDurationPerHealthPercentLost";
-	/// <summary>On 70 abilities and items.</summary>
+	/// <summary>On 74 abilities and items.</summary>
 	public const string BonusFireRate = "BonusFireRate";
 	/// <summary>On <c>upgrade_fire_rate_aura</c>.</summary>
 	public const string BonusFireRateNPC = "BonusFireRateNPC";
@@ -511,11 +545,11 @@ public static class AbilityProperties {
 	public const string BonusHeadshotDamage = "BonusHeadshotDamage";
 	/// <summary>On <c>ability_familiar_attach</c>.</summary>
 	public const string BonusHealingAmpPercent = "BonusHealingAmpPercent";
-	/// <summary>On 64 abilities and items.</summary>
+	/// <summary>On 84 abilities and items.</summary>
 	public const string BonusHealth = "BonusHealth";
 	/// <summary>On <c>ability_ult_combo</c>.</summary>
 	public const string BonusHealthOnKill = "BonusHealthOnKill";
-	/// <summary>On 21 abilities and items.</summary>
+	/// <summary>On 31 abilities and items.</summary>
 	public const string BonusHealthRegen = "BonusHealthRegen";
 	/// <summary>On <c>upgrade_crushing_fists</c>, <c>upgrade_melee_charge</c>.</summary>
 	public const string BonusHeavyMeleeDamage = "BonusHeavyMeleeDamage";
@@ -529,15 +563,15 @@ public static class AbilityProperties {
 	public const string BonusMaxHealth = "BonusMaxHealth";
 	/// <summary>On <c>citadel_ability_bull_leap</c>.</summary>
 	public const string BonusMaxHealthPerHero = "BonusMaxHealthPerHero";
-	/// <summary>On 8 abilities and items.</summary>
+	/// <summary>On 10 abilities and items.</summary>
 	public const string BonusMeleeDamagePercent = "BonusMeleeDamagePercent";
 	/// <summary>On <c>ability_baba_bench_run</c>.</summary>
 	public const string BonusMeleeRange = "BonusMeleeRange";
-	/// <summary>On 61 abilities and items.</summary>
+	/// <summary>On 68 abilities and items.</summary>
 	public const string BonusMoveSpeed = "BonusMoveSpeed";
 	/// <summary>On <c>seasonal_ability_eat_halloween_candy</c>.</summary>
 	public const string BonusMoveSpeedPerMinute = "BonusMoveSpeedPerMinute";
-	/// <summary>On 6 abilities and items.</summary>
+	/// <summary>On 7 abilities and items.</summary>
 	public const string BonusMoveSpeedPercent = "BonusMoveSpeedPercent";
 	/// <summary>On <c>upgrade_magic_clarity</c>.</summary>
 	public const string BonusMovespeed = "BonusMovespeed";
@@ -557,9 +591,11 @@ public static class AbilityProperties {
 	public const string BonusShocksDelay = "BonusShocksDelay";
 	/// <summary>On <c>upgrade_split_shot</c>.</summary>
 	public const string BonusShotsDuration = "BonusShotsDuration";
+	/// <summary>On <c>upgrade_naughty_list</c>.</summary>
+	public const string BonusSouls = "BonusSouls";
 	/// <summary>On <c>upgrade_non_player_bonus_sacrifice</c>.</summary>
 	public const string BonusSoulsPct = "BonusSoulsPct";
-	/// <summary>On 7 abilities and items.</summary>
+	/// <summary>On 9 abilities and items.</summary>
 	public const string BonusSpirit = "BonusSpirit";
 	/// <summary>On <c>ability_bookworm_knightbarrier</c>.</summary>
 	public const string BonusSpiritDamagePercent = "BonusSpiritDamagePercent";
@@ -587,7 +623,7 @@ public static class AbilityProperties {
 	public const string BonusSpiritWindow = "BonusSpiritWindow";
 	/// <summary>On <c>ability_golden_idol</c>, <c>drifter_darkness</c>.</summary>
 	public const string BonusSprintAcceleration = "BonusSprintAcceleration";
-	/// <summary>On 28 abilities and items.</summary>
+	/// <summary>On 34 abilities and items.</summary>
 	public const string BonusSprintSpeed = "BonusSprintSpeed";
 	/// <summary>On <c>ability_power_jump</c>, <c>cadence_ability_silencecontraptions</c>.</summary>
 	public const string BonusStamina = "BonusStamina";
@@ -645,6 +681,8 @@ public static class AbilityProperties {
 	public const string BreakableConeAngle = "BreakableConeAngle";
 	/// <summary>On <c>citadel_weapon_necro_set</c>.</summary>
 	public const string BreakableConeRange = "BreakableConeRange";
+	/// <summary>On <c>upgrade_christmas_morning</c>.</summary>
+	public const string BreakableDropChance = "BreakableDropChance";
 	/// <summary>On <c>viscous_goo_bowling_ball</c>.</summary>
 	public const string BreakablePropDamageRadius = "BreakablePropDamageRadius";
 	/// <summary>On <c>viscous_restorative_goo</c>.</summary>
@@ -655,7 +693,7 @@ public static class AbilityProperties {
 	public const string BrewTime = "BrewTime";
 	/// <summary>On <c>citadel_ability_uppercut</c>.</summary>
 	public const string BuffBaseWeaponPct = "BuffBaseWeaponPct";
-	/// <summary>On <c>upgrade_colossus</c>.</summary>
+	/// <summary>On <c>upgrade_colossus</c>, <c>upgrade_ugly_sweater</c>.</summary>
 	public const string BuffBulletResist = "BuffBulletResist";
 	/// <summary>On <c>citadel_ability_shiv_killing_blow</c>.</summary>
 	public const string BuffDamage = "BuffDamage";
@@ -663,7 +701,7 @@ public static class AbilityProperties {
 	public const string BuffDamageMult = "BuffDamageMult";
 	/// <summary>On <c>ability_unicorn_luminousstrike</c>.</summary>
 	public const string BuffDelay = "BuffDelay";
-	/// <summary>On 48 abilities and items.</summary>
+	/// <summary>On 52 abilities and items.</summary>
 	public const string BuffDuration = "BuffDuration";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
 	public const string BuffExtendMaxDurationPercent = "BuffExtendMaxDurationPercent";
@@ -681,11 +719,11 @@ public static class AbilityProperties {
 	public const string BuffMoveSpeedBonus = "BuffMoveSpeedBonus";
 	/// <summary>On <c>mirage_teleport</c>.</summary>
 	public const string BuffTarget = "BuffTarget";
-	/// <summary>On <c>upgrade_colossus</c>.</summary>
+	/// <summary>On <c>upgrade_colossus</c>, <c>upgrade_ugly_sweater</c>.</summary>
 	public const string BuffTechResist = "BuffTechResist";
 	/// <summary>On <c>ability_afterburn</c>, <c>ability_haunt</c>.</summary>
 	public const string BuildUpBulletPercentPerHit = "BuildUpBulletPercentPerHit";
-	/// <summary>On 18 abilities and items.</summary>
+	/// <summary>On 20 abilities and items.</summary>
 	public const string BuildUpDuration = "BuildUpDuration";
 	/// <summary>On <c>ability_vampirebat_lovebites</c>.</summary>
 	public const string BuildUpHeadshotBonus = "BuildUpHeadshotBonus";
@@ -701,7 +739,7 @@ public static class AbilityProperties {
 	public const string BuildUpPerDagger = "BuildUpPerDagger";
 	/// <summary>On <c>ability_artist_tether</c>.</summary>
 	public const string BuildUpPerSecond = "BuildUpPerSecond";
-	/// <summary>On 14 abilities and items.</summary>
+	/// <summary>On 16 abilities and items.</summary>
 	public const string BuildUpPerShot = "BuildUpPerShot";
 	/// <summary>On <c>ability_nurse_fear</c>.</summary>
 	public const string BuildupDecayTime = "BuildupDecayTime";
@@ -729,7 +767,7 @@ public static class AbilityProperties {
 	public const string BulletAmpDuration = "BulletAmpDuration";
 	/// <summary>On <c>ability_necro_hauntingskull</c>.</summary>
 	public const string BulletArmorDamageReductionPerStack = "BulletArmorDamageReductionPerStack";
-	/// <summary>On 16 abilities and items.</summary>
+	/// <summary>On 21 abilities and items.</summary>
 	public const string BulletArmorReduction = "BulletArmorReduction";
 	/// <summary>On <c>ability_nano_shadow_step</c>, <c>ability_warden_lock_down</c>, <c>citadel_ability_tengu_airlift</c>.</summary>
 	public const string BulletArmorReductionDuration = "BulletArmorReductionDuration";
@@ -737,6 +775,8 @@ public static class AbilityProperties {
 	public const string BulletArmorReductionHeavy = "BulletArmorReductionHeavy";
 	/// <summary>On <c>ability_nano_shadow_step</c>.</summary>
 	public const string BulletArmorReductionLight = "BulletArmorReductionLight";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string BulletBlowAwayChance = "BulletBlowAwayChance";
 	/// <summary>On <c>ability_punkgoat_blasted</c>.</summary>
 	public const string BulletDamageAmp = "BulletDamageAmp";
 	/// <summary>On <c>ability_punkgoat_blasted</c>.</summary>
@@ -751,7 +791,7 @@ public static class AbilityProperties {
 	public const string BulletForce = "BulletForce";
 	/// <summary>On <c>ability_smoke_bomb</c>.</summary>
 	public const string BulletLifesteal = "BulletLifesteal";
-	/// <summary>On 15 abilities and items.</summary>
+	/// <summary>On 17 abilities and items.</summary>
 	public const string BulletLifestealPercent = "BulletLifestealPercent";
 	/// <summary>On <c>drifter_blood_blast</c>.</summary>
 	public const string BulletLifestealPercentHero = "BulletLifestealPercentHero";
@@ -761,7 +801,7 @@ public static class AbilityProperties {
 	public const string BulletRadius = "BulletRadius";
 	/// <summary>On <c>ability_gunslinger_demon_carbine</c>, <c>ability_werewolf_unloadgun</c>, <c>citadel_ability_chrono_kinetic_carbine</c>.</summary>
 	public const string BulletRadiusOverride = "BulletRadiusOverride";
-	/// <summary>On 39 abilities and items.</summary>
+	/// <summary>On 50 abilities and items.</summary>
 	public const string BulletResist = "BulletResist";
 	/// <summary>On <c>upgrade_improved_bullet_armor</c>.</summary>
 	public const string BulletResistBelowThreshold = "BulletResistBelowThreshold";
@@ -891,7 +931,7 @@ public static class AbilityProperties {
 	public const string CatchRadius = "CatchRadius";
 	/// <summary>On <c>yakuza_setting_sun</c>.</summary>
 	public const string CenterDamage = "CenterDamage";
-	/// <summary>On <c>yakuza_setting_sun</c>.</summary>
+	/// <summary>On <c>upgrade_icicle_drop</c>, <c>yakuza_setting_sun</c>.</summary>
 	public const string CenterRadius = "CenterRadius";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string ChainCount = "ChainCount";
@@ -905,7 +945,7 @@ public static class AbilityProperties {
 	public const string ChainTickRate = "ChainTickRate";
 	/// <summary>On <c>citadel_ability_static_charge</c>.</summary>
 	public const string ChainToEnemies = "ChainToEnemies";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string ChannelMoveSpeed = "ChannelMoveSpeed";
 	/// <summary>On <c>ability_icebeam</c>.</summary>
 	public const string ChannelSlowPercent = "ChannelSlowPercent";
@@ -959,6 +999,10 @@ public static class AbilityProperties {
 	public const string ChargedShotHitRadiusScale = "ChargedShotHitRadiusScale";
 	/// <summary>On <c>ability_chessmaster_queen</c>.</summary>
 	public const string CheckmateThreshold = "CheckmateThreshold";
+	/// <summary>On <c>upgrade_to_all_a_good_night</c>.</summary>
+	public const string CheerCooldownReduction = "CheerCooldownReduction";
+	/// <summary>On <c>upgrade_stroke_of_midnight</c>.</summary>
+	public const string ChimeHealPercent = "ChimeHealPercent";
 	/// <summary>On 5 abilities and items.</summary>
 	public const string ClimbHeight = "ClimbHeight";
 	/// <summary>On <c>ability_nano_clustergrenade</c>.</summary>
@@ -999,16 +1043,22 @@ public static class AbilityProperties {
 	public const string CoatedSlowDuration = "CoatedSlowDuration";
 	/// <summary>On <c>ability_deadpack_chargeblast</c>.</summary>
 	public const string CoatedSlowPercent = "CoatedSlowPercent";
+	/// <summary>On <c>upgrade_deep_freeze_rounds</c>.</summary>
+	public const string ColdBuildUpBonusPercent = "ColdBuildUpBonusPercent";
 	/// <summary>On <c>citadel_ability_bull_charge</c>.</summary>
 	public const string CollidePlayersStopTime = "CollidePlayersStopTime";
-	/// <summary>On 31 abilities and items.</summary>
+	/// <summary>On 33 abilities and items.</summary>
 	public const string CombatBarrier = "CombatBarrier";
 	/// <summary>On <c>ability_boho_doublehit</c>.</summary>
 	public const string CombatBarrierPerStack = "CombatBarrierPerStack";
-	/// <summary>On 4 abilities and items.</summary>
+	/// <summary>On <c>upgrade_advent_calendar</c>.</summary>
+	public const string CompletedCooldownReduction = "CompletedCooldownReduction";
+	/// <summary>On 5 abilities and items.</summary>
 	public const string ConeAngle = "ConeAngle";
 	/// <summary>On <c>citadel_ability_chain_lightning</c>.</summary>
 	public const string ConeRadius = "ConeRadius";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string ConeRange = "ConeRange";
 	/// <summary>On <c>ability_wrecker_salvage</c>.</summary>
 	public const string ConsumeHealPercentage = "ConsumeHealPercentage";
 	/// <summary>On <c>ability_familiar_ability01</c>.</summary>
@@ -1017,13 +1067,15 @@ public static class AbilityProperties {
 	public const string CooldownBetweenCards = "CooldownBetweenCards";
 	/// <summary>On <c>upgrade_charge_mastery</c>, <c>upgrade_omnicharge_pendant</c>, <c>upgrade_rapid_recharge</c>.</summary>
 	public const string CooldownBetweenChargeReduction = "CooldownBetweenChargeReduction";
+	/// <summary>On <c>upgrade_lump_of_coal</c>.</summary>
+	public const string CooldownIncrease = "CooldownIncrease";
 	/// <summary>On <c>upgrade_targeted_silence</c>.</summary>
 	public const string CooldownOnMiss = "CooldownOnMiss";
 	/// <summary>On <c>ability_deadpack_ultimate</c>.</summary>
 	public const string CooldownOnMissReduction = "CooldownOnMissReduction";
 	/// <summary>On <c>ability_priest_stackingdefense</c>.</summary>
 	public const string CooldownPerStack = "CooldownPerStack";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On 10 abilities and items.</summary>
 	public const string CooldownReduction = "CooldownReduction";
 	/// <summary>On <c>upgrade_charmed_wraps</c>.</summary>
 	public const string CooldownReductionFlat = "CooldownReductionFlat";
@@ -1063,6 +1115,12 @@ public static class AbilityProperties {
 	public const string CopyCooldownPercentage = "CopyCooldownPercentage";
 	/// <summary>On <c>ability_magician_copyult</c>.</summary>
 	public const string CopyInternalCooldown = "CopyInternalCooldown";
+	/// <summary>On <c>upgrade_new_years_countdown</c>.</summary>
+	public const string CountMaxHealthDamage = "CountMaxHealthDamage";
+	/// <summary>On <c>upgrade_new_years_countdown</c>.</summary>
+	public const string CountdownDuration = "CountdownDuration";
+	/// <summary>On <c>upgrade_new_years_countdown</c>.</summary>
+	public const string CountdownStart = "CountdownStart";
 	/// <summary>On <c>ability_fencer_riposte</c>.</summary>
 	public const string CounterattackAntiMashDelay = "CounterattackAntiMashDelay";
 	/// <summary>On <c>ability_punkgoat_ult</c>.</summary>
@@ -1071,7 +1129,7 @@ public static class AbilityProperties {
 	public const string CountsAsLightMelee = "CountsAsLightMelee";
 	/// <summary>On <c>ability_crackshot</c>.</summary>
 	public const string CrackshotNPCCDReduction = "CrackshotNPCCDReduction";
-	/// <summary>On <c>ability_nurse_adrenaline_rush</c>.</summary>
+	/// <summary>On <c>ability_nurse_adrenaline_rush</c>, <c>upgrade_sugar_cookie</c>.</summary>
 	public const string CrashDuration = "CrashDuration";
 	/// <summary>On <c>ability_nurse_adrenaline_rush</c>.</summary>
 	public const string CrashTimeScalePenaltyPercent = "CrashTimeScalePenaltyPercent";
@@ -1107,7 +1165,7 @@ public static class AbilityProperties {
 	public const string CycleTimePct = "CycleTimePct";
 	/// <summary>On <c>mirage_sand_phantom</c>.</summary>
 	public const string DMarkMultiplierPerStack = "DMarkMultiplierPerStack";
-	/// <summary>On 50 abilities and items.</summary>
+	/// <summary>On 51 abilities and items.</summary>
 	public const string DPS = "DPS";
 	/// <summary>On <c>upgrade_mod_disruptor</c>, <c>upgrade_thermal_detonator</c>.</summary>
 	public const string DPSIncrease = "DPSIncrease";
@@ -1119,7 +1177,7 @@ public static class AbilityProperties {
 	public const string DPSPercentHealth = "DPSPercentHealth";
 	/// <summary>On <c>ability_chessmaster_queen</c>, <c>ability_chessmaster_throwbishop</c>.</summary>
 	public const string DPSTickInterval = "DPSTickInterval";
-	/// <summary>On 157 abilities and items.</summary>
+	/// <summary>On 162 abilities and items.</summary>
 	public const string Damage = "Damage";
 	/// <summary>On <c>ability_artist_rollingprojectile</c>, <c>ability_nano_catform</c>.</summary>
 	public const string DamageAmpBuildDuration = "DamageAmpBuildDuration";
@@ -1147,7 +1205,7 @@ public static class AbilityProperties {
 	public const string DamageHealMultNonHero = "DamageHealMultNonHero";
 	/// <summary>On <c>citadel_ability_tier2boss_aoe_wave</c>, <c>citadel_ability_tier3boss_aoe_wave</c>.</summary>
 	public const string DamageHealthPercent = "DamageHealthPercent";
-	/// <summary>On <c>drifter_blood_blast</c>, <c>viscous_telepunch</c>.</summary>
+	/// <summary>On <c>drifter_blood_blast</c>, <c>upgrade_candy_cane_hook</c>, <c>viscous_telepunch</c>.</summary>
 	public const string DamageHeavyMelee = "DamageHeavyMelee";
 	/// <summary>On <c>upgrade_arctic_blast</c>, <c>upgrade_cold_front</c>, <c>upgrade_nullification_aura</c>.</summary>
 	public const string DamageHeight = "DamageHeight";
@@ -1175,6 +1233,8 @@ public static class AbilityProperties {
 	public const string DamagePerBite = "DamagePerBite";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string DamagePerChain = "DamagePerChain";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string DamagePerEnemy = "DamagePerEnemy";
 	/// <summary>On <c>ability_deadpack_ultimate</c>.</summary>
 	public const string DamagePerMeter = "DamagePerMeter";
 	/// <summary>On <c>synth_barrage</c>.</summary>
@@ -1201,7 +1261,7 @@ public static class AbilityProperties {
 	public const string DamagePulseRadius = "DamagePulseRadius";
 	/// <summary>On <c>ability_druid_leech_seed</c>.</summary>
 	public const string DamagePulses = "DamagePulses";
-	/// <summary>On <c>upgrade_high_impact_armor</c>.</summary>
+	/// <summary>On <c>upgrade_high_impact_armor</c>, <c>upgrade_long_winters_nap</c>.</summary>
 	public const string DamageReduction = "DamageReduction";
 	/// <summary>On <c>ability_familiar_ability01</c>, <c>ability_nurse_fear</c>.</summary>
 	public const string DamageResistPctWhileChanneling = "DamageResistPctWhileChanneling";
@@ -1217,7 +1277,7 @@ public static class AbilityProperties {
 	public const string DamageSlowPercent = "DamageSlowPercent";
 	/// <summary>On <c>ability_nurse_adrenaline_rush</c>.</summary>
 	public const string DamageSpiritThresholdPercent = "DamageSpiritThresholdPercent";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On 10 abilities and items.</summary>
 	public const string DamageThreshold = "DamageThreshold";
 	/// <summary>On <c>upgrade_patrons_blessing</c>, <c>upgrade_spirit_burn</c>.</summary>
 	public const string DamageThresholdDuration = "DamageThresholdDuration";
@@ -1229,7 +1289,7 @@ public static class AbilityProperties {
 	public const string DamageToStack = "DamageToStack";
 	/// <summary>On <c>ability_gravity_lasso</c>.</summary>
 	public const string DamageVulnerbility = "DamageVulnerbility";
-	/// <summary>On <c>upgrade_rechargingbullets</c>, <c>upgrade_spirit_bubble</c>, <c>upgrade_weapon_shielding</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string DamageWindow = "DamageWindow";
 	/// <summary>On 9 abilities and items.</summary>
 	public const string DampingFactor = "DampingFactor";
@@ -1257,6 +1317,8 @@ public static class AbilityProperties {
 	public const string DashSlowPercent = "DashSlowPercent";
 	/// <summary>On 7 abilities and items.</summary>
 	public const string DashSpeed = "DashSpeed";
+	/// <summary>On <c>upgrade_dash_away_all</c>, <c>upgrade_shake_the_globe</c>.</summary>
+	public const string DashSpeedPercent = "DashSpeedPercent";
 	/// <summary>On <c>upgrade_mystical_piano</c>.</summary>
 	public const string DazeDuration = "DazeDuration";
 	/// <summary>On <c>upgrade_mystical_piano</c>.</summary>
@@ -1265,7 +1327,7 @@ public static class AbilityProperties {
 	public const string DealMaxHealthDamagePct = "DealMaxHealthDamagePct";
 	/// <summary>On <c>upgrade_cheat_death</c>.</summary>
 	public const string DeathImmunityDamageReduction = "DeathImmunityDamageReduction";
-	/// <summary>On <c>upgrade_cheat_death</c>.</summary>
+	/// <summary>On <c>upgrade_cheat_death</c>, <c>upgrade_christmas_miracle</c>.</summary>
 	public const string DeathImmunityDuration = "DeathImmunityDuration";
 	/// <summary>On <c>ability_death_tax</c>.</summary>
 	public const string DeathTaxHeal = "DeathTaxHeal";
@@ -1273,7 +1335,7 @@ public static class AbilityProperties {
 	public const string DebuffAccuracy = "DebuffAccuracy";
 	/// <summary>On <c>ability_kali_trappers_bolo</c>.</summary>
 	public const string DebuffDelay = "DebuffDelay";
-	/// <summary>On 81 abilities and items.</summary>
+	/// <summary>On 82 abilities and items.</summary>
 	public const string DebuffDuration = "DebuffDuration";
 	/// <summary>On <c>fathom_lurkers_ambush</c>.</summary>
 	public const string DebuffMaxDuration = "DebuffMaxDuration";
@@ -1313,6 +1375,8 @@ public static class AbilityProperties {
 	public const string DelayDuration = "DelayDuration";
 	/// <summary>On <c>ability_fencer_ultimate</c>.</summary>
 	public const string DelayedDamage = "DelayedDamage";
+	/// <summary>On <c>upgrade_letter_to_santa</c>.</summary>
+	public const string DeliveryDelay = "DeliveryDelay";
 	/// <summary>On <c>ability_gunslinger_demon_carbine</c>.</summary>
 	public const string DemonShotCount = "DemonShotCount";
 	/// <summary>On <c>ability_artist_bamboogrove</c>.</summary>
@@ -1339,7 +1403,7 @@ public static class AbilityProperties {
 	public const string DirectionVariance = "DirectionVariance";
 	/// <summary>On <c>synth_affliction</c>.</summary>
 	public const string DisableHealing = "DisableHealing";
-	/// <summary>On <c>ability_fencer_throwblade</c>, <c>ability_werewolf_cripplingslash</c>, <c>ability_werewolf_kickflip</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string DisarmDuration = "DisarmDuration";
 	/// <summary>On <c>ability_immobilize_trap</c>, <c>ability_priest_beartrap</c>.</summary>
 	public const string DisarmTargets = "DisarmTargets";
@@ -1353,14 +1417,24 @@ public static class AbilityProperties {
 	public const string DispelDebuffs = "DispelDebuffs";
 	/// <summary>On <c>ability_smoke_bomb</c>.</summary>
 	public const string DispelOnUse = "DispelOnUse";
+	/// <summary>On <c>upgrade_santas_suit</c>, <c>upgrade_snow_boots</c>.</summary>
+	public const string DisplacementResistance = "DisplacementResistance";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string DistanceAboveGround = "DistanceAboveGround";
 	/// <summary>On <c>drifter_darkness</c>.</summary>
 	public const string DistanceForMaxProjSpeed = "DistanceForMaxProjSpeed";
 	/// <summary>On <c>citadel_ability_chrono_swap</c>.</summary>
 	public const string DistanceToMaxTime = "DistanceToMaxTime";
+	/// <summary>On <c>upgrade_wish_you_were_here</c>.</summary>
+	public const string DistantDamagePercent = "DistantDamagePercent";
 	/// <summary>On <c>ability_sleep_dagger</c>.</summary>
 	public const string DoesNotBreakInvis = "DoesNotBreakInvis";
+	/// <summary>On <c>upgrade_charity_kettle</c>.</summary>
+	public const string DonationMatchPercent = "DonationMatchPercent";
+	/// <summary>On <c>upgrade_charity_kettle</c>.</summary>
+	public const string DonationPercent = "DonationPercent";
+	/// <summary>On <c>upgrade_ghost_of_christmas_yet_to_come</c>.</summary>
+	public const string DoomDelay = "DoomDelay";
 	/// <summary>On <c>ability_doorman_doorway</c>.</summary>
 	public const string DoorwayCloseCooldown = "DoorwayCloseCooldown";
 	/// <summary>On <c>ability_doorman_doorway</c>.</summary>
@@ -1373,6 +1447,14 @@ public static class AbilityProperties {
 	public const string DotMultiplerTroopers = "DotMultiplerTroopers";
 	/// <summary>On <c>ability_nano_pounce</c>, <c>ability_nano_pounce_instant</c>.</summary>
 	public const string DoublePounceTime = "DoublePounceTime";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string DoveDamagePercent = "DoveDamagePercent";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string DoveSeekAngle = "DoveSeekAngle";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string DoveSeekHalfWidth = "DoveSeekHalfWidth";
+	/// <summary>On <c>upgrade_two_turtle_doves</c>.</summary>
+	public const string DoveSpreadAngle = "DoveSpreadAngle";
 	/// <summary>On <c>citadel_ability_charged_tackle</c>.</summary>
 	public const string DragReleaseSpeed = "DragReleaseSpeed";
 	/// <summary>On <c>ability_bookworm_dragonfire</c>.</summary>
@@ -1419,6 +1501,8 @@ public static class AbilityProperties {
 	public const string EffectivenessVolumeScaleMax = "EffectivenessVolumeScaleMax";
 	/// <summary>On <c>ability_vampirebat_lovebites</c>.</summary>
 	public const string EffectivenessVolumeScaleMin = "EffectivenessVolumeScaleMin";
+	/// <summary>On <c>upgrade_six_geese_a_laying</c>.</summary>
+	public const string EggSoulsPerMinute = "EggSoulsPerMinute";
 	/// <summary>On <c>citadel_ability_magewalk</c>.</summary>
 	public const string EmpoweredAttackCount = "EmpoweredAttackCount";
 	/// <summary>On <c>upgrade_omnicharge_pendant</c>.</summary>
@@ -1437,6 +1521,8 @@ public static class AbilityProperties {
 	public const string EndingSoonTime = "EndingSoonTime";
 	/// <summary>On <c>ability_werewolf_transformation</c>.</summary>
 	public const string EndingWarningSoundDuration = "EndingWarningSoundDuration";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string EnemyCheckRadius = "EnemyCheckRadius";
 	/// <summary>On <c>ability_burrow</c>, <c>ability_nano_catform</c>.</summary>
 	public const string EnemyDamageSpeedPenalty = "EnemyDamageSpeedPenalty";
 	/// <summary>On <c>ability_frank_painaura</c>, <c>ability_frank_revive</c>, <c>citadel_ability_rocket_barrage</c>.</summary>
@@ -1517,7 +1603,7 @@ public static class AbilityProperties {
 	public const string ExplosionInterval = "ExplosionInterval";
 	/// <summary>On <c>ability_nano_clustergrenade</c>, <c>citadel_ability_wrecker_bouldergrenade</c>.</summary>
 	public const string ExplosionPushForce = "ExplosionPushForce";
-	/// <summary>On 15 abilities and items.</summary>
+	/// <summary>On 16 abilities and items.</summary>
 	public const string ExplosionRadius = "ExplosionRadius";
 	/// <summary>On <c>cadence_ability_grandfinale</c>.</summary>
 	public const string ExplosiveDamage = "ExplosiveDamage";
@@ -1551,6 +1637,8 @@ public static class AbilityProperties {
 	public const string FallSpeedMax = "FallSpeedMax";
 	/// <summary>On <c>ability_vampirebat_steallife</c>.</summary>
 	public const string FallingDrag = "FallingDrag";
+	/// <summary>On <c>upgrade_krampusnacht</c>.</summary>
+	public const string FearDuration = "FearDuration";
 	/// <summary>On <c>ability_nurse_fear</c>.</summary>
 	public const string FearDurationPerLeechStack = "FearDurationPerLeechStack";
 	/// <summary>On <c>ability_nurse_fear</c>.</summary>
@@ -1565,6 +1653,8 @@ public static class AbilityProperties {
 	public const string FinalBounceDetonateTimer = "FinalBounceDetonateTimer";
 	/// <summary>On <c>ability_baba_ultimate_2</c>.</summary>
 	public const string FinalTickDelay = "FinalTickDelay";
+	/// <summary>On <c>upgrade_ghost_of_christmas_yet_to_come</c>.</summary>
+	public const string FinalWarningTime = "FinalWarningTime";
 	/// <summary>On <c>citadel_ability_tier2boss_rocket_barrage</c>, <c>citadel_ability_tier3boss_rocket_barrage</c>.</summary>
 	public const string FireDPS = "FireDPS";
 	/// <summary>On <c>citadel_ability_tier2boss_rocket_barrage</c>.</summary>
@@ -1581,8 +1671,12 @@ public static class AbilityProperties {
 	public const string FireRateBonusDurationMax = "FireRateBonusDurationMax";
 	/// <summary>On <c>ability_warden_crowd_control</c>, <c>ability_wrecker_salvage</c>.</summary>
 	public const string FireRateBuffDuration = "FireRateBuffDuration";
+	/// <summary>On <c>upgrade_hand_warmers</c>.</summary>
+	public const string FireRateCoolDownTime = "FireRateCoolDownTime";
 	/// <summary>On <c>gunslinger_rapid_fire</c>.</summary>
 	public const string FireRateMultiplier = "FireRateMultiplier";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string FireRatePerGiftedKill = "FireRatePerGiftedKill";
 	/// <summary>On <c>ability_fire_bomb</c>.</summary>
 	public const string FireRatePerHero = "FireRatePerHero";
 	/// <summary>On <c>ability_warden_crowd_control</c>.</summary>
@@ -1593,18 +1687,32 @@ public static class AbilityProperties {
 	public const string FireRatePerLeechPickup = "FireRatePerLeechPickup";
 	/// <summary>On <c>ability_swan_acrobat</c>, <c>ability_unicorn_luminousstrike</c>.</summary>
 	public const string FireRatePerStack = "FireRatePerStack";
-	/// <summary>On 37 abilities and items.</summary>
+	/// <summary>On 38 abilities and items.</summary>
 	public const string FireRateSlow = "FireRateSlow";
 	/// <summary>On <c>ability_punkgoat_tether</c>, <c>ability_punkgoat_ult</c>, <c>upgrade_juggernaut</c>.</summary>
 	public const string FireRateSlowDuration = "FireRateSlowDuration";
+	/// <summary>On <c>upgrade_hand_warmers</c>.</summary>
+	public const string FireRateSlowResistance = "FireRateSlowResistance";
+	/// <summary>On <c>upgrade_hand_warmers</c>.</summary>
+	public const string FireRateWarmUpTime = "FireRateWarmUpTime";
 	/// <summary>On <c>upgrade_electric_slippers</c>.</summary>
 	public const string FireRateWhileSliding = "FireRateWhileSliding";
 	/// <summary>On <c>citadel_ability_tier2boss_rocket_barrage</c>, <c>citadel_ability_tier3boss_rocket_barrage</c>.</summary>
 	public const string FireTickInterval = "FireTickInterval";
 	/// <summary>On <c>ability_baba_hexing_brew</c>.</summary>
 	public const string FireWindow = "FireWindow";
+	/// <summary>On <c>upgrade_new_years_countdown</c>.</summary>
+	public const string FireworksMaxHealthDamage = "FireworksMaxHealthDamage";
+	/// <summary>On <c>upgrade_new_years_countdown</c>.</summary>
+	public const string FireworksShowDuration = "FireworksShowDuration";
 	/// <summary>On <c>ability_ratking_scrap_grenade</c>.</summary>
 	public const string FirstBounceDetonateTimer = "FirstBounceDetonateTimer";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string FirstGustDuration = "FirstGustDuration";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string FirstGustHeadwindSlowPercent = "FirstGustHeadwindSlowPercent";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string FirstGustTailwindSpeedPercent = "FirstGustTailwindSpeedPercent";
 	/// <summary>On <c>ability_sleep_dagger</c>.</summary>
 	public const string FixationStacks = "FixationStacks";
 	/// <summary>On <c>ability_golden_idol</c>.</summary>
@@ -1631,6 +1739,8 @@ public static class AbilityProperties {
 	public const string FlyingItemCastRange = "FlyingItemCastRange";
 	/// <summary>On <c>ability_gravity_lasso</c>.</summary>
 	public const string FollowDistance = "FollowDistance";
+	/// <summary>On <c>upgrade_star_of_wonder</c>.</summary>
+	public const string FollowSpeed = "FollowSpeed";
 	/// <summary>On <c>rutger_force_field</c>.</summary>
 	public const string ForceFieldThinkRate = "ForceFieldThinkRate";
 	/// <summary>On <c>citadel_ability_uppercut</c>.</summary>
@@ -1639,7 +1749,7 @@ public static class AbilityProperties {
 	public const string ForwardVelocity = "ForwardVelocity";
 	/// <summary>On <c>viscous_goo_grenade</c>.</summary>
 	public const string FourthHitDamagePercentage = "FourthHitDamagePercentage";
-	/// <summary>On <c>upgrade_arctic_blast</c>, <c>upgrade_shivas_bracelet</c>.</summary>
+	/// <summary>On <c>upgrade_arctic_blast</c>, <c>upgrade_deep_freeze_rounds</c>, <c>upgrade_shivas_bracelet</c>.</summary>
 	public const string FreezeDuration = "FreezeDuration";
 	/// <summary>On <c>ability_ice_dome</c>.</summary>
 	public const string FreezeEnemies = "FreezeEnemies";
@@ -1659,6 +1769,8 @@ public static class AbilityProperties {
 	public const string FullInvisDistance = "FullInvisDistance";
 	/// <summary>On <c>citadel_ability_shiv_dagger</c>.</summary>
 	public const string FullRageCurrentHealthDamagePct = "FullRageCurrentHealthDamagePct";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string FullStrengthDistance = "FullStrengthDistance";
 	/// <summary>On <c>trooper_boss_grenade</c>.</summary>
 	public const string FuseDuration = "FuseDuration";
 	/// <summary>On <c>citadel_ability_sticky_bomb</c>.</summary>
@@ -1679,6 +1791,46 @@ public static class AbilityProperties {
 	public const string GarbageRadius = "GarbageRadius";
 	/// <summary>On <c>ability_nurse_fear</c>.</summary>
 	public const string GazeLingerDuration = "GazeLingerDuration";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostAimMaxDistance = "GhostAimMaxDistance";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostAimNavSearchDistance = "GhostAimNavSearchDistance";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostAimOffset = "GhostAimOffset";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostAimRetrySteps = "GhostAimRetrySteps";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostAimUnitRadius = "GhostAimUnitRadius";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostCastDelay = "GhostCastDelay";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostCastWindow = "GhostCastWindow";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostCleanupTime = "GhostCleanupTime";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostLingerTime = "GhostLingerTime";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostMaxLifetime = "GhostMaxLifetime";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostMeleeWindow = "GhostMeleeWindow";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostMoveArriveDistance = "GhostMoveArriveDistance";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostRangePercent = "GhostRangePercent";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostRecastGraceCooldown = "GhostRecastGraceCooldown";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostSpawnDistance = "GhostSpawnDistance";
+	/// <summary>On <c>upgrade_ghost_of_christmas_present</c>.</summary>
+	public const string GhostToggleDuration = "GhostToggleDuration";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string GiftAmmo = "GiftAmmo";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string GiftDuration = "GiftDuration";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string GiftFireRate = "GiftFireRate";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string GiftWeaponDamage = "GiftWeaponDamage";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string GoingBackAwaySpeed = "GoingBackAwaySpeed";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
@@ -1707,7 +1859,7 @@ public static class AbilityProperties {
 	public const string GravestoneTakesDamage = "GravestoneTakesDamage";
 	/// <summary>On <c>ability_bookworm_knightcharge</c>.</summary>
 	public const string GravityAcceleration = "GravityAcceleration";
-	/// <summary>On 8 abilities and items.</summary>
+	/// <summary>On 11 abilities and items.</summary>
 	public const string GravityScale = "GravityScale";
 	/// <summary>On <c>ability_baba_bench_run</c>.</summary>
 	public const string GravityScalePercent = "GravityScalePercent";
@@ -1739,7 +1891,7 @@ public static class AbilityProperties {
 	public const string GroundAuraRadius = "GroundAuraRadius";
 	/// <summary>On 6 abilities and items.</summary>
 	public const string GroundAuraSpacing = "GroundAuraSpacing";
-	/// <summary>On 17 abilities and items.</summary>
+	/// <summary>On 21 abilities and items.</summary>
 	public const string GroundDashReductionPercent = "GroundDashReductionPercent";
 	/// <summary>On <c>ability_bookworm_dragonfire</c>, <c>ability_flame_dash</c>.</summary>
 	public const string GroundFlameDuration = "GroundFlameDuration";
@@ -1763,6 +1915,8 @@ public static class AbilityProperties {
 	public const string GrowthPerMeter = "GrowthPerMeter";
 	/// <summary>On <c>upgrade_guardian_ward</c>.</summary>
 	public const string GuardianWardCombatBarrier = "GuardianWardCombatBarrier";
+	/// <summary>On <c>upgrade_lump_of_coal</c>.</summary>
+	public const string GunDPSSeconds = "GunDPSSeconds";
 	/// <summary>On <c>ability_health_swap</c>.</summary>
 	public const string HPOnHealthSteal = "HPOnHealthSteal";
 	/// <summary>On <c>ability_frank_revive</c>, <c>ability_vandal_pillar</c>, <c>ability_viper_ult</c>.</summary>
@@ -1785,15 +1939,21 @@ public static class AbilityProperties {
 	public const string HeadshotResist = "HeadshotResist";
 	/// <summary>On <c>ability_stacking_damage</c>.</summary>
 	public const string HeadshotStacks = "HeadshotStacks";
-	/// <summary>On 11 abilities and items.</summary>
+	/// <summary>On <c>upgrade_sleigh_bell</c>.</summary>
+	public const string HeadshotWindow = "HeadshotWindow";
+	/// <summary>On <c>upgrade_sleigh_bell</c>.</summary>
+	public const string HeadshotsToRing = "HeadshotsToRing";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string HeadwindSlowPercent = "HeadwindSlowPercent";
+	/// <summary>On 12 abilities and items.</summary>
 	public const string HealAmount = "HealAmount";
-	/// <summary>On <c>upgrade_healbuff</c>, <c>upgrade_healing_booster</c>.</summary>
+	/// <summary>On <c>upgrade_healbuff</c>, <c>upgrade_healing_booster</c>, <c>upgrade_second_helpings</c>.</summary>
 	public const string HealAmpCastPercent = "HealAmpCastPercent";
 	/// <summary>On 17 abilities and items.</summary>
 	public const string HealAmpReceivePenaltyPercent = "HealAmpReceivePenaltyPercent";
 	/// <summary>On 17 abilities and items.</summary>
 	public const string HealAmpRegenPenaltyPercent = "HealAmpRegenPenaltyPercent";
-	/// <summary>On <c>ability_nurse_adrenaline_rush</c>, <c>upgrade_healbuff</c>, <c>upgrade_healing_booster</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string HealAmpRegenPercent = "HealAmpRegenPercent";
 	/// <summary>On <c>ability_fencer_lunge</c>, <c>citadel_ability_healing_slash</c>.</summary>
 	public const string HealFixedHealth = "HealFixedHealth";
@@ -1837,6 +1997,8 @@ public static class AbilityProperties {
 	public const string HealPerSecond = "HealPerSecond";
 	/// <summary>On <c>upgrade_restorative_locket</c>.</summary>
 	public const string HealPerStack = "HealPerStack";
+	/// <summary>On <c>upgrade_jolly_old_elf</c>.</summary>
+	public const string HealPercent = "HealPercent";
 	/// <summary>On <c>upgrade_celestial_guidance</c>, <c>upgrade_rescue_beam</c>.</summary>
 	public const string HealPercentAmount = "HealPercentAmount";
 	/// <summary>On <c>ability_nurse_leech_therapy</c>.</summary>
@@ -1845,8 +2007,14 @@ public static class AbilityProperties {
 	public const string HealPercentPerHeadshot = "HealPercentPerHeadshot";
 	/// <summary>On <c>citadel_ability_mobile_resupply</c>, <c>upgrade_health_regen_aura</c>, <c>upgrade_patrons_blessing</c>.</summary>
 	public const string HealRadius = "HealRadius";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string HealReductionResistPercent = "HealReductionResistPercent";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
 	public const string HealRegen = "HealRegen";
+	/// <summary>On <c>upgrade_mistletoe</c>.</summary>
+	public const string HealSharePercent = "HealSharePercent";
+	/// <summary>On <c>upgrade_krampusnacht</c>.</summary>
+	public const string HealStealPercent = "HealStealPercent";
 	/// <summary>On <c>ability_medic_trooper_heal</c>.</summary>
 	public const string Heal_Players = "Heal_Players";
 	/// <summary>On <c>ability_medic_trooper_heal</c>.</summary>
@@ -1875,6 +2043,8 @@ public static class AbilityProperties {
 	public const string HealthDrainedPerSecond = "HealthDrainedPerSecond";
 	/// <summary>On <c>upgrade_eldritch_shot</c>.</summary>
 	public const string HealthPctDamage = "HealthPctDamage";
+	/// <summary>On <c>upgrade_charity_kettle</c>.</summary>
+	public const string HealthPerDonation = "HealthPerDonation";
 	/// <summary>On <c>ability_artist_tether</c>, <c>ability_nano_catform</c>.</summary>
 	public const string HealthRegen = "HealthRegen";
 	/// <summary>On <c>ability_familiar_attach</c>.</summary>
@@ -1911,6 +2081,8 @@ public static class AbilityProperties {
 	public const string HeatGainedTotal = "HeatGainedTotal";
 	/// <summary>On <c>ability_deadpack_rocketeer</c>.</summary>
 	public const string HeatPct = "HeatPct";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string HeavyMeleeBonusPercent = "HeavyMeleeBonusPercent";
 	/// <summary>On <c>ability_punkgoat_ult</c>.</summary>
 	public const string HeavyMeleeDamage = "HeavyMeleeDamage";
 	/// <summary>On <c>ability_baba_bench_run</c>.</summary>
@@ -1925,6 +2097,10 @@ public static class AbilityProperties {
 	public const string HeavyMeleeSlowPercent = "HeavyMeleeSlowPercent";
 	/// <summary>On <c>ability_baba_bench_run</c>.</summary>
 	public const string HeavyMeleeSpiritDamage = "HeavyMeleeSpiritDamage";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string HeavyPushLift = "HeavyPushLift";
+	/// <summary>On <c>upgrade_warm_mittens</c>.</summary>
+	public const string HeavyPushSpeed = "HeavyPushSpeed";
 	/// <summary>On 8 abilities and items.</summary>
 	public const string Height = "Height";
 	/// <summary>On 11 abilities and items.</summary>
@@ -1937,6 +2113,8 @@ public static class AbilityProperties {
 	public const string HelperDowntimeDuration = "HelperDowntimeDuration";
 	/// <summary>On <c>ability_familiar_helpinghands</c>.</summary>
 	public const string HelpersPerPatrol = "HelpersPerPatrol";
+	/// <summary>On <c>upgrade_second_helpings</c>.</summary>
+	public const string HelpingHealPercent = "HelpingHealPercent";
 	/// <summary>On <c>vanguard_aoe_buff</c>.</summary>
 	public const string HeroAndSelfHPS = "HeroAndSelfHPS";
 	/// <summary>On <c>vanguard_aoe_buff</c>.</summary>
@@ -1951,6 +2129,10 @@ public static class AbilityProperties {
 	public const string HexDuration = "HexDuration";
 	/// <summary>On <c>ability_magician_animalcurse</c>, <c>ability_magician_animalhexarea</c>.</summary>
 	public const string HexMoveSpeedLimit = "HexMoveSpeedLimit";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string HideTime = "HideTime";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string HidingAllowance = "HidingAllowance";
 	/// <summary>On <c>ability_chessmaster_forkpiece_trigger</c>.</summary>
 	public const string HitboxActiveDuration = "HitboxActiveDuration";
 	/// <summary>On <c>citadel_weapon_necro_set</c>.</summary>
@@ -1989,6 +2171,8 @@ public static class AbilityProperties {
 	public const string HowlRadius = "HowlRadius";
 	/// <summary>On <c>ability_icebeam</c>.</summary>
 	public const string IceBeamBuildupProcDuration = "IceBeamBuildupProcDuration";
+	/// <summary>On <c>upgrade_icicle_drop</c>.</summary>
+	public const string IcePatchDuration = "IcePatchDuration";
 	/// <summary>On <c>ability_icepath</c>.</summary>
 	public const string IcePathAuraDuration = "IcePathAuraDuration";
 	/// <summary>On <c>ability_icepath</c>.</summary>
@@ -1999,6 +2183,10 @@ public static class AbilityProperties {
 	public const string IcePathPullInStrength = "IcePathPullInStrength";
 	/// <summary>On <c>ability_icepath</c>.</summary>
 	public const string IcePathShardRadius = "IcePathShardRadius";
+	/// <summary>On <c>upgrade_icicle_drop</c>.</summary>
+	public const string IceSlipperyPercent = "IceSlipperyPercent";
+	/// <summary>On <c>upgrade_snow_boots</c>.</summary>
+	public const string IceTractionPercent = "IceTractionPercent";
 	/// <summary>On <c>yakuza_shakedown_target</c>.</summary>
 	public const string IgnoreChannelSlow = "IgnoreChannelSlow";
 	/// <summary>On <c>upgrade_mystic_reverb</c>.</summary>
@@ -2013,12 +2201,14 @@ public static class AbilityProperties {
 	public const string ImbuedCooldownReduction = "ImbuedCooldownReduction";
 	/// <summary>On <c>upgrade_magic_storm</c>, <c>upgrade_shivas_bracelet</c>.</summary>
 	public const string ImbuedTechPower = "ImbuedTechPower";
-	/// <summary>On 8 abilities and items.</summary>
+	/// <summary>On 9 abilities and items.</summary>
 	public const string ImmobilizeDuration = "ImmobilizeDuration";
-	/// <summary>On 8 abilities and items.</summary>
+	/// <summary>On 10 abilities and items.</summary>
 	public const string ImmunityDuration = "ImmunityDuration";
 	/// <summary>On 12 abilities and items.</summary>
 	public const string ImpactDamage = "ImpactDamage";
+	/// <summary>On <c>upgrade_icicle_drop</c>.</summary>
+	public const string ImpactDelay = "ImpactDelay";
 	/// <summary>On <c>viscous_telepunch</c>.</summary>
 	public const string ImpactDuration = "ImpactDuration";
 	/// <summary>On <c>citadel_ability_bull_leap</c>, <c>upgrade_rocket_booster</c>.</summary>
@@ -2033,6 +2223,8 @@ public static class AbilityProperties {
 	public const string ImpulseStrength = "ImpulseStrength";
 	/// <summary>On <c>trooper_boss_grenade</c>, <c>trooper_grenade</c>.</summary>
 	public const string ImpulseVelocity = "ImpulseVelocity";
+	/// <summary>On <c>upgrade_scrooges_ledger</c>.</summary>
+	public const string IncomeStealPercent = "IncomeStealPercent";
 	/// <summary>On <c>citadel_ability_stomp</c>.</summary>
 	public const string IncomingBulletDamagePercentFromCaster = "IncomingBulletDamagePercentFromCaster";
 	/// <summary>On <c>ability_frank_painaura</c>, <c>ability_priest_selfheal</c>.</summary>
@@ -2075,6 +2267,8 @@ public static class AbilityProperties {
 	public const string InitialVolleyInaccuracy = "InitialVolleyInaccuracy";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string InitialWidth = "InitialWidth";
+	/// <summary>On <c>upgrade_to_all_a_good_night</c>.</summary>
+	public const string InnateBulletResist = "InnateBulletResist";
 	/// <summary>On <c>upgrade_blood_tribute</c>.</summary>
 	public const string InnateStatusResistancePercent = "InnateStatusResistancePercent";
 	/// <summary>On 6 abilities and items.</summary>
@@ -2109,7 +2303,7 @@ public static class AbilityProperties {
 	public const string IsolationRange = "IsolationRange";
 	/// <summary>On <c>ability_familiar_attach</c>.</summary>
 	public const string ItemCooldownReducePct = "ItemCooldownReducePct";
-	/// <summary>On <c>upgrade_timeless_emblem</c>, <c>upgrade_transcendent_cooldown</c>.</summary>
+	/// <summary>On <c>upgrade_santas_workshop</c>, <c>upgrade_timeless_emblem</c>, <c>upgrade_transcendent_cooldown</c>.</summary>
 	public const string ItemCooldownReduction = "ItemCooldownReduction";
 	/// <summary>On <c>citadel_ability_card_toss</c>.</summary>
 	public const string JokerExtraCardSearchRadius = "JokerExtraCardSearchRadius";
@@ -2147,7 +2341,7 @@ public static class AbilityProperties {
 	public const string KillBonusMoveSpeedPerStack = "KillBonusMoveSpeedPerStack";
 	/// <summary>On <c>citadel_ability_sticky_bomb</c>.</summary>
 	public const string KillCheckWindow = "KillCheckWindow";
-	/// <summary>On <c>ability_werewolf_transformation</c>.</summary>
+	/// <summary>On <c>ability_werewolf_transformation</c>, <c>upgrade_gift_of_the_magi</c>, <c>upgrade_second_helpings</c>.</summary>
 	public const string KillCreditWindow = "KillCreditWindow";
 	/// <summary>On <c>ability_drifter_hunger</c>.</summary>
 	public const string KillDuration = "KillDuration";
@@ -2195,7 +2389,11 @@ public static class AbilityProperties {
 	public const string KnockAwaySpeed = "KnockAwaySpeed";
 	/// <summary>On <c>viscous_goo_bowling_ball</c>.</summary>
 	public const string KnockForce = "KnockForce";
-	/// <summary>On <c>ability_priest_knockback</c>.</summary>
+	/// <summary>On <c>upgrade_jack_in_the_box</c>, <c>upgrade_rolling_snowball</c>.</summary>
+	public const string KnockUpDuration = "KnockUpDuration";
+	/// <summary>On <c>upgrade_boxing_day</c>, <c>upgrade_popgun</c>.</summary>
+	public const string KnockbackLift = "KnockbackLift";
+	/// <summary>On <c>ability_priest_knockback</c>, <c>upgrade_boxing_day</c>, <c>upgrade_popgun</c>.</summary>
 	public const string KnockbackSpeed = "KnockbackSpeed";
 	/// <summary>On <c>ability_deadpack_zip_line</c>, <c>citadel_ability_trooper_zip_line</c>, <c>citadel_ability_zip_line</c>.</summary>
 	public const string KnockedOffDamagePct = "KnockedOffDamagePct";
@@ -2259,6 +2457,8 @@ public static class AbilityProperties {
 	public const string LeapUpSpeed = "LeapUpSpeed";
 	/// <summary>On <c>ability_magician_cloneturret</c>.</summary>
 	public const string LeashRadius = "LeashRadius";
+	/// <summary>On <c>upgrade_scrooges_ledger</c>.</summary>
+	public const string LedgerDuration = "LedgerDuration";
 	/// <summary>On <c>ability_nurse_leech_therapy</c>.</summary>
 	public const string LeechCount = "LeechCount";
 	/// <summary>On <c>ability_nurse_leech_therapy</c>.</summary>
@@ -2385,6 +2585,8 @@ public static class AbilityProperties {
 	public const string LingerDuration = "LingerDuration";
 	/// <summary>On <c>ability_boho_damageshare</c>.</summary>
 	public const string LinkDuration = "LinkDuration";
+	/// <summary>On <c>upgrade_mistletoe</c>.</summary>
+	public const string LinkRadius = "LinkRadius";
 	/// <summary>On <c>upgrade_blitz_bullets</c>.</summary>
 	public const string LocalBulletArmorReduction = "LocalBulletArmorReduction";
 	/// <summary>On 5 abilities and items.</summary>
@@ -2423,8 +2625,10 @@ public static class AbilityProperties {
 	public const string MagicResistReduction = "MagicResistReduction";
 	/// <summary>On <c>ability_nano_proximity_ritual</c>.</summary>
 	public const string MakeInvisible = "MakeInvisible";
-	/// <summary>On <c>ability_werewolf_kickflip</c>, <c>gunslinger_demonMark</c>.</summary>
+	/// <summary>On <c>ability_werewolf_kickflip</c>, <c>gunslinger_demonMark</c>, <c>upgrade_sleigh_bell</c>.</summary>
 	public const string MarkDuration = "MarkDuration";
+	/// <summary>On <c>upgrade_ghost_of_christmas_yet_to_come</c>.</summary>
+	public const string MarkedQuadrantCount = "MarkedQuadrantCount";
 	/// <summary>On <c>ability_deadpack_chargeblast</c>.</summary>
 	public const string MarksTotal = "MarksTotal";
 	/// <summary>On <c>ability_bookworm_knightcharge</c>.</summary>
@@ -2443,6 +2647,8 @@ public static class AbilityProperties {
 	public const string MaxBonusDuration = "MaxBonusDuration";
 	/// <summary>On <c>ability_nano_catform</c>.</summary>
 	public const string MaxBonusMoveSpeedPercent = "MaxBonusMoveSpeedPercent";
+	/// <summary>On <c>upgrade_santas_workshop</c>.</summary>
+	public const string MaxBonusSpirit = "MaxBonusSpirit";
 	/// <summary>On <c>ability_boho_skipgrenade</c>.</summary>
 	public const string MaxBounceCount = "MaxBounceCount";
 	/// <summary>On <c>ability_unicorn_dazzlingorb</c>, <c>viscous_goo_grenade</c>.</summary>
@@ -2459,7 +2665,7 @@ public static class AbilityProperties {
 	public const string MaxCooldownReductionsFromHits = "MaxCooldownReductionsFromHits";
 	/// <summary>On <c>ability_frank_painaura</c>.</summary>
 	public const string MaxDPS = "MaxDPS";
-	/// <summary>On <c>ability_artist_rollingprojectile</c>, <c>ability_charged_bomb</c>, <c>ability_magician_magicbolt</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string MaxDamage = "MaxDamage";
 	/// <summary>On <c>ability_fencer_lunge</c>.</summary>
 	public const string MaxDamageBeforePerfect = "MaxDamageBeforePerfect";
@@ -2469,6 +2675,8 @@ public static class AbilityProperties {
 	public const string MaxDamageTime = "MaxDamageTime";
 	/// <summary>On <c>mirage_tornado</c>.</summary>
 	public const string MaxDeltaMovementControl = "MaxDeltaMovementControl";
+	/// <summary>On <c>upgrade_advent_calendar</c>.</summary>
+	public const string MaxDoorsPerCast = "MaxDoorsPerCast";
 	/// <summary>On <c>ability_artist_homingbrush</c>.</summary>
 	public const string MaxDrawDistance = "MaxDrawDistance";
 	/// <summary>On <c>ability_punkgoat_blasted</c>.</summary>
@@ -2513,6 +2721,8 @@ public static class AbilityProperties {
 	public const string MaxHealthRegen = "MaxHealthRegen";
 	/// <summary>On <c>citadel_ability_mobile_resupply</c>.</summary>
 	public const string MaxHealthRegenPct = "MaxHealthRegenPct";
+	/// <summary>On <c>upgrade_christmas_miracle</c>.</summary>
+	public const string MaxHealthRestorePercent = "MaxHealthRestorePercent";
 	/// <summary>On <c>ability_deadpack_rocketeer</c>.</summary>
 	public const string MaxHealthSelfDamagePercent = "MaxHealthSelfDamagePercent";
 	/// <summary>On <c>ability_deadpack_ultimate</c>.</summary>
@@ -2541,6 +2751,8 @@ public static class AbilityProperties {
 	public const string MaxMoveDuration = "MaxMoveDuration";
 	/// <summary>On <c>ability_skyrunner_swingline</c>, <c>ability_vampirebat_batcloud</c>.</summary>
 	public const string MaxMoveSpeed = "MaxMoveSpeed";
+	/// <summary>On <c>upgrade_eight_maids_a_milking</c>.</summary>
+	public const string MaxOverhealBarrierPercent = "MaxOverhealBarrierPercent";
 	/// <summary>On <c>ability_chessmaster_knightbuff</c>, <c>ability_chessmaster_queen</c>, <c>ability_chessmaster_throwbishop</c>.</summary>
 	public const string MaxPieces = "MaxPieces";
 	/// <summary>On <c>citadel_ability_rocket_barrage</c>.</summary>
@@ -2585,7 +2797,7 @@ public static class AbilityProperties {
 	public const string MaxSpread = "MaxSpread";
 	/// <summary>On <c>ability_fencer_lunge</c>.</summary>
 	public const string MaxStabs = "MaxStabs";
-	/// <summary>On 33 abilities and items.</summary>
+	/// <summary>On 34 abilities and items.</summary>
 	public const string MaxStacks = "MaxStacks";
 	/// <summary>On <c>upgrade_restorative_locket</c>.</summary>
 	public const string MaxStaminaRestore = "MaxStaminaRestore";
@@ -2597,6 +2809,8 @@ public static class AbilityProperties {
 	public const string MaxStolenSpiritResist = "MaxStolenSpiritResist";
 	/// <summary>On <c>ability_necro_fear</c>.</summary>
 	public const string MaxStolenTargets = "MaxStolenTargets";
+	/// <summary>On <c>upgrade_stocking_stuffer</c>.</summary>
+	public const string MaxStuffedAmmoPercent = "MaxStuffedAmmoPercent";
 	/// <summary>On <c>drifter_darkness</c>.</summary>
 	public const string MaxTargets = "MaxTargets";
 	/// <summary>On <c>ability_drifter_hunger</c>.</summary>
@@ -2607,8 +2821,12 @@ public static class AbilityProperties {
 	public const string MaxWallToWallDistance = "MaxWallToWallDistance";
 	/// <summary>On <c>upgrade_weapon_eater</c>.</summary>
 	public const string MaxWeaponPower = "MaxWeaponPower";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string MaxWidth = "MaxWidth";
 	/// <summary>On <c>citadel_ability_power_slash</c>.</summary>
 	public const string MediumChargeDamagePct = "MediumChargeDamagePct";
+	/// <summary>On <c>upgrade_mistletoe</c>.</summary>
+	public const string MeetMoveSpeed = "MeetMoveSpeed";
 	/// <summary>On 69 abilities and items.</summary>
 	public const string MeleeAttackLength = "MeleeAttackLength";
 	/// <summary>On <c>ability_nano_shadow_step</c>.</summary>
@@ -2617,7 +2835,7 @@ public static class AbilityProperties {
 	public const string MeleeBuildUp = "MeleeBuildUp";
 	/// <summary>On <c>ability_punkgoat_ult</c>.</summary>
 	public const string MeleeDamage = "MeleeDamage";
-	/// <summary>On <c>upgrade_crushing_fists</c>, <c>upgrade_melee_charge</c>, <c>upgrade_runed_gauntlets</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string MeleeDistanceScale = "MeleeDistanceScale";
 	/// <summary>On <c>cadence_ability_silencecontraptions</c>.</summary>
 	public const string MeleeEMP = "MeleeEMP";
@@ -2637,7 +2855,7 @@ public static class AbilityProperties {
 	public const string MeleeRadius = "MeleeRadius";
 	/// <summary>On <c>ability_baba_bench_run</c>, <c>citadel_ability_shieldedsentry</c>.</summary>
 	public const string MeleeResist = "MeleeResist";
-	/// <summary>On 8 abilities and items.</summary>
+	/// <summary>On 10 abilities and items.</summary>
 	public const string MeleeResistPercent = "MeleeResistPercent";
 	/// <summary>On <c>ability_nano_clustergrenade</c>.</summary>
 	public const string MeleeResistReduction = "MeleeResistReduction";
@@ -2657,15 +2875,17 @@ public static class AbilityProperties {
 	public const string MinBonusBulletDamage = "MinBonusBulletDamage";
 	/// <summary>On <c>ability_nano_catform</c>.</summary>
 	public const string MinBonusMoveSpeedPercent = "MinBonusMoveSpeedPercent";
+	/// <summary>On <c>upgrade_santas_workshop</c>.</summary>
+	public const string MinBonusSpirit = "MinBonusSpirit";
 	/// <summary>On <c>citadel_ability_hornet_snipe</c>.</summary>
 	public const string MinChargeDamagePercent = "MinChargeDamagePercent";
 	/// <summary>On <c>ability_frank_painaura</c>.</summary>
 	public const string MinDPS = "MinDPS";
-	/// <summary>On <c>ability_artist_rollingprojectile</c>, <c>ability_magician_magicbolt</c>.</summary>
+	/// <summary>On <c>ability_artist_rollingprojectile</c>, <c>ability_magician_magicbolt</c>, <c>upgrade_rolling_snowball</c>.</summary>
 	public const string MinDamage = "MinDamage";
 	/// <summary>On <c>ability_health_swap</c>.</summary>
 	public const string MinDiffToCast = "MinDiffToCast";
-	/// <summary>On <c>citadel_ability_lash</c>, <c>citadel_ability_rocket_barrage</c>.</summary>
+	/// <summary>On <c>citadel_ability_lash</c>, <c>citadel_ability_rocket_barrage</c>, <c>upgrade_wish_you_were_here</c>.</summary>
 	public const string MinDistance = "MinDistance";
 	/// <summary>On <c>ability_skyrunner_flakshot</c>, <c>citadel_weapon_skyrunner_alt</c>, <c>citadel_weapon_skyrunner_set</c>.</summary>
 	public const string MinEffectiveness = "MinEffectiveness";
@@ -2683,8 +2903,12 @@ public static class AbilityProperties {
 	public const string MinJumpHeight = "MinJumpHeight";
 	/// <summary>On <c>ability_chessmaster_knightbuff_trigger</c>, <c>ability_chessmaster_movechesspiece</c>.</summary>
 	public const string MinKingMoveDuration = "MinKingMoveDuration";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string MinKnockUpDuration = "MinKnockUpDuration";
 	/// <summary>On <c>ability_chessmaster_forkpiece_trigger</c>.</summary>
 	public const string MinMoveDuration = "MinMoveDuration";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string MinObjectiveDistance = "MinObjectiveDistance";
 	/// <summary>On <c>drifter_darkness</c>.</summary>
 	public const string MinProjectileSpeed = "MinProjectileSpeed";
 	/// <summary>On <c>citadel_ability_fissure_wall</c>.</summary>
@@ -2725,12 +2949,16 @@ public static class AbilityProperties {
 	public const string MinVelocityZ = "MinVelocityZ";
 	/// <summary>On <c>ability_trapper_webwall</c>.</summary>
 	public const string MinWallToWallDistance = "MinWallToWallDistance";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string MinZoneDistance = "MinZoneDistance";
 	/// <summary>On <c>ability_deadpack_chargeblast</c>.</summary>
 	public const string MineArmTime = "MineArmTime";
 	/// <summary>On <c>ability_boho_doublehit</c>, <c>ability_vampirebat_steallife</c>.</summary>
 	public const string MiniJumpVelocity = "MiniJumpVelocity";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string MinimumDamage = "MinimumDamage";
+	/// <summary>On <c>upgrade_charity_kettle</c>.</summary>
+	public const string MinimumDonation = "MinimumDonation";
 	/// <summary>On <c>upgrade_healbuff</c>.</summary>
 	public const string MinimumHealAmount = "MinimumHealAmount";
 	/// <summary>On <c>ability_sleep_dagger</c>, <c>cadence_ability_lullaby</c>.</summary>
@@ -2755,6 +2983,8 @@ public static class AbilityProperties {
 	public const string ModifierRadius = "ModifierRadius";
 	/// <summary>On <c>ability_chessmaster_knightbuff</c>, <c>ability_chessmaster_queen</c>, <c>ability_chessmaster_throwbishop</c>.</summary>
 	public const string MoveCooldown = "MoveCooldown";
+	/// <summary>On <c>upgrade_sleigh_bell</c>.</summary>
+	public const string MoveDamagePerMeter = "MoveDamagePerMeter";
 	/// <summary>On 5 abilities and items.</summary>
 	public const string MoveDistance = "MoveDistance";
 	/// <summary>On <c>citadel_ability_rocket_barrage</c>.</summary>
@@ -2777,7 +3007,7 @@ public static class AbilityProperties {
 	public const string MoveSpeedGroundSlow = "MoveSpeedGroundSlow";
 	/// <summary>On <c>ability_wrecking_ball</c>.</summary>
 	public const string MoveSpeedLimit = "MoveSpeedLimit";
-	/// <summary>On 4 abilities and items.</summary>
+	/// <summary>On 5 abilities and items.</summary>
 	public const string MoveSpeedMax = "MoveSpeedMax";
 	/// <summary>On <c>ability_fencer_ultimate</c>, <c>ability_nano_dash</c>, <c>citadel_ability_shiv_dash</c>.</summary>
 	public const string MoveSpeedPenaltyDuration = "MoveSpeedPenaltyDuration";
@@ -2813,7 +3043,7 @@ public static class AbilityProperties {
 	public const string MovementSlowPct = "MovementSlowPct";
 	/// <summary>On <c>citadel_ability_nikuman</c>, <c>citadel_ability_sticky_bomb</c>.</summary>
 	public const string MovementSpeedBonus = "MovementSpeedBonus";
-	/// <summary>On 5 abilities and items.</summary>
+	/// <summary>On 8 abilities and items.</summary>
 	public const string MovementSpeedBonusDuration = "MovementSpeedBonusDuration";
 	/// <summary>On 6 abilities and items.</summary>
 	public const string MovementSpeedSlow = "MovementSpeedSlow";
@@ -2839,6 +3069,14 @@ public static class AbilityProperties {
 	public const string NPCInfestDuration = "NPCInfestDuration";
 	/// <summary>On <c>upgrade_proc_tech_damage</c>.</summary>
 	public const string NanoTechPerShot = "NanoTechPerShot";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string NapCooldownReduction = "NapCooldownReduction";
+	/// <summary>On <c>upgrade_naughty_list</c>.</summary>
+	public const string NaughtyBulletLifesteal = "NaughtyBulletLifesteal";
+	/// <summary>On <c>upgrade_naughty_list</c>.</summary>
+	public const string NaughtyListDuration = "NaughtyListDuration";
+	/// <summary>On <c>upgrade_naughty_list</c>.</summary>
+	public const string NaughtyWeaponDamage = "NaughtyWeaponDamage";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string NearbyHeroKillDistance = "NearbyHeroKillDistance";
 	/// <summary>On <c>ability_unicorn_dazzlingorb</c>.</summary>
@@ -2895,6 +3133,8 @@ public static class AbilityProperties {
 	public const string NumBloodShards = "NumBloodShards";
 	/// <summary>On <c>citadel_ability_fissure_wall</c>.</summary>
 	public const string NumWallSegments = "NumWallSegments";
+	/// <summary>On <c>upgrade_nutcracker</c>.</summary>
+	public const string OnHitBulletDamagePercent = "OnHitBulletDamagePercent";
 	/// <summary>On <c>citadel_ability_sticky_bomb</c>.</summary>
 	public const string OnHitDiminish = "OnHitDiminish";
 	/// <summary>On <c>citadel_ability_sticky_bomb</c>.</summary>
@@ -2907,13 +3147,13 @@ public static class AbilityProperties {
 	public const string OpenHeight = "OpenHeight";
 	/// <summary>On <c>ability_familiar_ability02</c>.</summary>
 	public const string OrbsToFire = "OrbsToFire";
-	/// <summary>On 30 abilities and items.</summary>
+	/// <summary>On 34 abilities and items.</summary>
 	public const string OutOfCombatHealthRegen = "OutOfCombatHealthRegen";
 	/// <summary>On <c>yakuza_setting_sun</c>.</summary>
 	public const string OuterDamage = "OuterDamage";
 	/// <summary>On <c>ability_viper_hookdagger</c>.</summary>
 	public const string OutgoingDamage = "OutgoingDamage";
-	/// <summary>On 5 abilities and items.</summary>
+	/// <summary>On 6 abilities and items.</summary>
 	public const string OutgoingDamagePenaltyPercent = "OutgoingDamagePenaltyPercent";
 	/// <summary>On 9 abilities and items.</summary>
 	public const string OutgoingDamagePercent = "OutgoingDamagePercent";
@@ -2943,6 +3183,8 @@ public static class AbilityProperties {
 	public const string ParriedStunTime = "ParriedStunTime";
 	/// <summary>On <c>ability_fencer_lunge</c>, <c>upgrade_melee_rebuttal</c>.</summary>
 	public const string ParryCooldownReduction = "ParryCooldownReduction";
+	/// <summary>On <c>upgrade_return_to_sender</c>.</summary>
+	public const string ParryHoldTime = "ParryHoldTime";
 	/// <summary>On <c>citadel_ability_melee_parry</c>.</summary>
 	public const string ParryMoveSpeed = "ParryMoveSpeed";
 	/// <summary>On <c>upgrade_melee_rebuttal</c>.</summary>
@@ -2967,6 +3209,8 @@ public static class AbilityProperties {
 	public const string PctTravelDistanceToDamageIn = "PctTravelDistanceToDamageIn";
 	/// <summary>On <c>cadence_ability_anthem</c>.</summary>
 	public const string PeakFireRateBonus = "PeakFireRateBonus";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string PelletCount = "PelletCount";
 	/// <summary>On <c>ability_vampirebat_lovebites</c>.</summary>
 	public const string PerTargetCooldown = "PerTargetCooldown";
 	/// <summary>On <c>citadel_ability_tier2boss_rocket_barrage</c>, <c>citadel_ability_tier3boss_rocket_barrage</c>.</summary>
@@ -3001,6 +3245,8 @@ public static class AbilityProperties {
 	public const string PhysicsSpinPerSecond = "PhysicsSpinPerSecond";
 	/// <summary>On <c>ability_necro_haunt</c>.</summary>
 	public const string PhysicsSpringStrength = "PhysicsSpringStrength";
+	/// <summary>On <c>upgrade_santas_sleigh</c>.</summary>
+	public const string PickupRadius = "PickupRadius";
 	/// <summary>On <c>ability_necro_hauntingskull</c>.</summary>
 	public const string PickupsPerBossDeath = "PickupsPerBossDeath";
 	/// <summary>On <c>ability_necro_hauntingskull</c>.</summary>
@@ -3025,6 +3271,8 @@ public static class AbilityProperties {
 	public const string PlayerInfestDuration = "PlayerInfestDuration";
 	/// <summary>On <c>ability_deadpack_zip_line</c>, <c>citadel_ability_trooper_zip_line</c>, <c>citadel_ability_zip_line</c>.</summary>
 	public const string PlayerSpeedCheckScale = "PlayerSpeedCheckScale";
+	/// <summary>On <c>upgrade_christmas_cracker</c>.</summary>
+	public const string PopFireRate = "PopFireRate";
 	/// <summary>On <c>synth_barrage</c>.</summary>
 	public const string PopUpSpeed = "PopUpSpeed";
 	/// <summary>On <c>ability_icepath</c>.</summary>
@@ -3055,6 +3303,18 @@ public static class AbilityProperties {
 	public const string PreExplosionDuration = "PreExplosionDuration";
 	/// <summary>On <c>citadel_ability_charged_tackle</c>, <c>super_neutral_charge</c>.</summary>
 	public const string PrepareTime = "PrepareTime";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string PresentBuffCopies = "PresentBuffCopies";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string PresentClaimTime = "PresentClaimTime";
+	/// <summary>On <c>upgrade_boxing_day</c>.</summary>
+	public const string PresentLifetime = "PresentLifetime";
+	/// <summary>On <c>upgrade_boxing_day</c>.</summary>
+	public const string PresentMeleeDamagePercent = "PresentMeleeDamagePercent";
+	/// <summary>On <c>upgrade_boxing_day</c>.</summary>
+	public const string PresentThrowDistance = "PresentThrowDistance";
+	/// <summary>On <c>upgrade_boxing_day</c>.</summary>
+	public const string PresentThrowLift = "PresentThrowLift";
 	/// <summary>On <c>ability_unicorn_dazzlingorb</c>.</summary>
 	public const string PriorityBounceRadius = "PriorityBounceRadius";
 	/// <summary>On <c>upgrade_express_shot</c>.</summary>
@@ -3063,17 +3323,17 @@ public static class AbilityProperties {
 	public const string ProcBaseAttackDamagePercent = "ProcBaseAttackDamagePercent";
 	/// <summary>On <c>upgrade_express_shot</c>.</summary>
 	public const string ProcBaseAttackDamagePercentAltFire = "ProcBaseAttackDamagePercentAltFire";
-	/// <summary>On <c>upgrade_crackshot</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string ProcBonusMagicDamage = "ProcBonusMagicDamage";
 	/// <summary>On <c>ability_deadpack_primary_weapon_charge</c>.</summary>
 	public const string ProcBuildUpPercent = "ProcBuildUpPercent";
 	/// <summary>On <c>upgrade_express_shot</c>.</summary>
 	public const string ProcBulletVelocity = "ProcBulletVelocity";
-	/// <summary>On 18 abilities and items.</summary>
+	/// <summary>On 19 abilities and items.</summary>
 	public const string ProcChance = "ProcChance";
-	/// <summary>On 13 abilities and items.</summary>
+	/// <summary>On 14 abilities and items.</summary>
 	public const string ProcCooldown = "ProcCooldown";
-	/// <summary>On <c>ability_necro_fear</c>, <c>ability_stacking_damage</c>, <c>gunslinger_demonMark</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string ProcDamage = "ProcDamage";
 	/// <summary>On <c>mirage_sand_phantom</c>.</summary>
 	public const string ProcDamageBase = "ProcDamageBase";
@@ -3173,11 +3433,13 @@ public static class AbilityProperties {
 	public const string PullTargetSpeed = "PullTargetSpeed";
 	/// <summary>On <c>ability_punkgoat_tether</c>.</summary>
 	public const string PullTrackCasterDuration = "PullTrackCasterDuration";
+	/// <summary>On <c>upgrade_christmas_cracker</c>.</summary>
+	public const string PullWindow = "PullWindow";
 	/// <summary>On <c>ability_warden_riot_protocol</c>.</summary>
 	public const string PulseDPS = "PulseDPS";
 	/// <summary>On <c>ability_chessmaster_queen</c>, <c>ability_chessmaster_throwbishop</c>, <c>citadel_ability_chrono_pulse_grenade</c>.</summary>
 	public const string PulseDamage = "PulseDamage";
-	/// <summary>On <c>ability_warden_riot_protocol</c>, <c>citadel_ability_chrono_pulse_grenade</c>.</summary>
+	/// <summary>On <c>ability_warden_riot_protocol</c>, <c>citadel_ability_chrono_pulse_grenade</c>, <c>upgrade_ghost_of_christmas_yet_to_come</c>.</summary>
 	public const string PulseInterval = "PulseInterval";
 	/// <summary>On <c>viscous_telepunch</c>.</summary>
 	public const string PunchFriendlyAirControl = "PunchFriendlyAirControl";
@@ -3213,7 +3475,7 @@ public static class AbilityProperties {
 	public const string QueenBonusMoves = "QueenBonusMoves";
 	/// <summary>On <c>ability_chessmaster_movechesspiece</c>.</summary>
 	public const string QueenMoveDuration = "QueenMoveDuration";
-	/// <summary>On 125 abilities and items.</summary>
+	/// <summary>On 135 abilities and items.</summary>
 	public const string Radius = "Radius";
 	/// <summary>On <c>citadel_ability_chrono_pulse_grenade</c>.</summary>
 	public const string RadiusIncreasePerPulse = "RadiusIncreasePerPulse";
@@ -3293,6 +3555,10 @@ public static class AbilityProperties {
 	public const string RefillDuration = "RefillDuration";
 	/// <summary>On <c>ability_afterburn</c>.</summary>
 	public const string RefillDurationCrit = "RefillDurationCrit";
+	/// <summary>On <c>upgrade_return_to_sender</c>.</summary>
+	public const string ReflectDamageBonus = "ReflectDamageBonus";
+	/// <summary>On <c>upgrade_return_to_sender</c>.</summary>
+	public const string ReflectDamagePercent = "ReflectDamagePercent";
 	/// <summary>On <c>citadel_ability_kali_spinning_blade</c>.</summary>
 	public const string ReflectionSpeedFactor = "ReflectionSpeedFactor";
 	/// <summary>On <c>ability_frank_selfzap</c>.</summary>
@@ -3329,13 +3595,19 @@ public static class AbilityProperties {
 	public const string RemoveDebuffs = "RemoveDebuffs";
 	/// <summary>On <c>ability_necro_gravestone</c>.</summary>
 	public const string ReplicateZombieCast = "ReplicateZombieCast";
+	/// <summary>On <c>upgrade_mistletoe</c>.</summary>
+	public const string RescueHealthPercent = "RescueHealthPercent";
+	/// <summary>On <c>upgrade_mistletoe</c>.</summary>
+	public const string RescueImmunityDuration = "RescueImmunityDuration";
 	/// <summary>On <c>citadel_ability_hook</c>.</summary>
 	public const string ResetCooldownOnFriendlyHook = "ResetCooldownOnFriendlyHook";
 	/// <summary>On <c>ability_werewolf_frenzy</c>.</summary>
 	public const string ResetCooldownOnKill = "ResetCooldownOnKill";
+	/// <summary>On <c>upgrade_stroke_of_midnight</c>.</summary>
+	public const string ResetIntervalMinutes = "ResetIntervalMinutes";
 	/// <summary>On <c>ability_fencer_throwblade</c>.</summary>
 	public const string ResetsAirLimit = "ResetsAirLimit";
-	/// <summary>On <c>upgrade_focus_lens</c>.</summary>
+	/// <summary>On <c>upgrade_focus_lens</c>, <c>upgrade_krampusnacht</c>.</summary>
 	public const string ResistReductionDuration = "ResistReductionDuration";
 	/// <summary>On <c>upgrade_shadow_strike</c>.</summary>
 	public const string ResistStealAmount = "ResistStealAmount";
@@ -3357,7 +3629,7 @@ public static class AbilityProperties {
 	public const string RespawnDelay = "RespawnDelay";
 	/// <summary>On <c>ability_frank_revive</c>, <c>upgrade_rebirth</c>.</summary>
 	public const string RespawnHealthPercent = "RespawnHealthPercent";
-	/// <summary>On <c>upgrade_eternal_gift</c>.</summary>
+	/// <summary>On <c>upgrade_eternal_gift</c>, <c>upgrade_snow_angel</c>.</summary>
 	public const string RespawnTime = "RespawnTime";
 	/// <summary>On <c>upgrade_unstable_concoction</c>.</summary>
 	public const string RespawnTimeMod = "RespawnTimeMod";
@@ -3369,6 +3641,8 @@ public static class AbilityProperties {
 	public const string RestoreStaminaOnUse = "RestoreStaminaOnUse";
 	/// <summary>On <c>citadel_ability_hook</c>.</summary>
 	public const string RestrictionDuration = "RestrictionDuration";
+	/// <summary>On <c>upgrade_star_of_wonder</c>.</summary>
+	public const string RetargetRange = "RetargetRange";
 	/// <summary>On <c>ability_viper_hookdagger</c>.</summary>
 	public const string ReturnDamage = "ReturnDamage";
 	/// <summary>On <c>upgrade_return_fire</c>.</summary>
@@ -3383,7 +3657,7 @@ public static class AbilityProperties {
 	public const string ReturnUpVelocity = "ReturnUpVelocity";
 	/// <summary>On <c>ability_viper_hookdagger</c>.</summary>
 	public const string ReturnVelocity = "ReturnVelocity";
-	/// <summary>On <c>ability_priest_beartrap</c>, <c>drifter_darkness</c>, <c>mirage_sand_phantom</c>.</summary>
+	/// <summary>On 5 abilities and items.</summary>
 	public const string RevealDuration = "RevealDuration";
 	/// <summary>On 13 abilities and items.</summary>
 	public const string RevealOnDamageDuration = "RevealOnDamageDuration";
@@ -3393,6 +3667,8 @@ public static class AbilityProperties {
 	public const string ReverseLifeLeech = "ReverseLifeLeech";
 	/// <summary>On <c>ability_kali_trappers_bolo</c>.</summary>
 	public const string ReverseLifeLeechDuration = "ReverseLifeLeechDuration";
+	/// <summary>On <c>upgrade_ghost_of_christmas_past</c>.</summary>
+	public const string RewindTime = "RewindTime";
 	/// <summary>On <c>ability_skyrunner_flakshot</c>.</summary>
 	public const string RicochetAssistRatio = "RicochetAssistRatio";
 	/// <summary>On <c>ability_skyrunner_flakshot</c>.</summary>
@@ -3451,6 +3727,8 @@ public static class AbilityProperties {
 	public const string SecondaryHealHeroRange = "SecondaryHealHeroRange";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
 	public const string SecondaryShotHealPercent = "SecondaryShotHealPercent";
+	/// <summary>On <c>upgrade_secret_santa</c>.</summary>
+	public const string SecretSantaWeaponDamage = "SecretSantaWeaponDamage";
 	/// <summary>On <c>citadel_ability_fissure_wall</c>.</summary>
 	public const string SegmentEmitTime = "SegmentEmitTime";
 	/// <summary>On <c>ability_health_swap</c>.</summary>
@@ -3469,8 +3747,14 @@ public static class AbilityProperties {
 	public const string SelfDamagePercentage = "SelfDamagePercentage";
 	/// <summary>On <c>ability_deadpack_rocketeer</c>.</summary>
 	public const string SelfDamageReductionOnPlayerHitPercent = "SelfDamageReductionOnPlayerHitPercent";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string SelfLaunchMinPitch = "SelfLaunchMinPitch";
 	/// <summary>On <c>rutger_rocket</c>.</summary>
 	public const string SelfLaunchPercent = "SelfLaunchPercent";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string SelfLaunchRange = "SelfLaunchRange";
+	/// <summary>On <c>upgrade_popgun</c>.</summary>
+	public const string SelfLaunchSpeed = "SelfLaunchSpeed";
 	/// <summary>On <c>upgrade_rescue_beam</c>.</summary>
 	public const string SelfModifier = "SelfModifier";
 	/// <summary>On <c>ability_chessmaster_knightbuff</c>.</summary>
@@ -3603,7 +3887,7 @@ public static class AbilityProperties {
 	public const string SlashRange = "SlashRange";
 	/// <summary>On <c>ability_familiar_ability01</c>.</summary>
 	public const string SleepDamageThreshold = "SleepDamageThreshold";
-	/// <summary>On <c>ability_familiar_ability01</c>, <c>ability_sleep_dagger</c>, <c>gunslinger_sleep_bomb</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string SleepDuration = "SleepDuration";
 	/// <summary>On <c>ability_familiar_ability01</c>, <c>ability_sleep_dagger</c>.</summary>
 	public const string SleepMoveSpeed = "SleepMoveSpeed";
@@ -3621,28 +3905,48 @@ public static class AbilityProperties {
 	public const string SlideScale = "SlideScale";
 	/// <summary>On <c>ability_artist_rollingprojectile</c>, <c>upgrade_electric_slippers</c>.</summary>
 	public const string SlideTurnScale = "SlideTurnScale";
-	/// <summary>On 74 abilities and items.</summary>
+	/// <summary>On 82 abilities and items.</summary>
 	public const string SlowDuration = "SlowDuration";
 	/// <summary>On <c>ability_nurse_fear</c>.</summary>
 	public const string SlowLingerDuration = "SlowLingerDuration";
-	/// <summary>On 104 abilities and items.</summary>
+	/// <summary>On 114 abilities and items.</summary>
 	public const string SlowPercent = "SlowPercent";
 	/// <summary>On <c>ability_necro_gravestone</c>, <c>ability_necro_wither</c>, <c>ability_viper_debuffdagger</c>.</summary>
 	public const string SlowPercentPerStack = "SlowPercentPerStack";
 	/// <summary>On <c>ability_flame_dash</c>, <c>ability_frank_selfzap</c>, <c>ability_priest_selfheal</c>.</summary>
 	public const string SlowResistance = "SlowResistance";
-	/// <summary>On 9 abilities and items.</summary>
+	/// <summary>On 11 abilities and items.</summary>
 	public const string SlowResistancePercent = "SlowResistancePercent";
 	/// <summary>On <c>citadel_ability_bebop_laser_beam</c>.</summary>
 	public const string SlowTargetDuration = "SlowTargetDuration";
 	/// <summary>On <c>drifter_darkness</c>.</summary>
 	public const string SmallVisionDistance = "SmallVisionDistance";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string SnoozeBonusHealPercent = "SnoozeBonusHealPercent";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string SnoozeDuration = "SnoozeDuration";
+	/// <summary>On <c>upgrade_snow_shovel</c>.</summary>
+	public const string SnowConeAngle = "SnowConeAngle";
+	/// <summary>On <c>upgrade_snow_shovel</c>.</summary>
+	public const string SnowDamagePercent = "SnowDamagePercent";
+	/// <summary>On <c>upgrade_snow_shovel</c>.</summary>
+	public const string SnowRange = "SnowRange";
 	/// <summary>On <c>cosmetic_ability_snowball</c>.</summary>
 	public const string SnowballCount = "SnowballCount";
 	/// <summary>On <c>cosmetic_ability_snowball</c>.</summary>
 	public const string SnowballSpeed = "SnowballSpeed";
+	/// <summary>On <c>upgrade_not_a_snowman</c>.</summary>
+	public const string SnowmanHeavyMeleeHits = "SnowmanHeavyMeleeHits";
+	/// <summary>On <c>upgrade_not_a_snowman</c>.</summary>
+	public const string SnowmanSpacing = "SnowmanSpacing";
+	/// <summary>On <c>upgrade_six_geese_a_laying</c>.</summary>
+	public const string SoulsPerBuff = "SoulsPerBuff";
+	/// <summary>On <c>upgrade_boxing_day</c>.</summary>
+	public const string SoulsStolen = "SoulsStolen";
 	/// <summary>On <c>citadel_ability_card_toss</c>.</summary>
 	public const string SpadeDamageBonus = "SpadeDamageBonus";
+	/// <summary>On <c>upgrade_santas_sleigh</c>.</summary>
+	public const string SpawnDistanceBehind = "SpawnDistanceBehind";
 	/// <summary>On <c>ability_necro_gravestone</c>.</summary>
 	public const string SpawnDuration = "SpawnDuration";
 	/// <summary>On <c>ability_necro_haunt</c>, <c>ability_necro_hauntingskull</c>, <c>ability_necro_wither</c>.</summary>
@@ -3731,12 +4035,18 @@ public static class AbilityProperties {
 	public const string SpiritPerPickup = "SpiritPerPickup";
 	/// <summary>On <c>ability_necro_gravestone</c>, <c>ability_necro_wither</c>.</summary>
 	public const string SpiritPerStack = "SpiritPerStack";
-	/// <summary>On 7 abilities and items.</summary>
+	/// <summary>On 8 abilities and items.</summary>
 	public const string SpiritPower = "SpiritPower";
 	/// <summary>On <c>upgrade_counterspell</c>.</summary>
 	public const string SpiritPowerInnate = "SpiritPowerInnate";
+	/// <summary>On <c>upgrade_second_helpings</c>.</summary>
+	public const string SpiritPowerPerHelping = "SpiritPowerPerHelping";
 	/// <summary>On <c>ability_nurse_leech_therapy</c>.</summary>
 	public const string SpiritPowerPerLeechStack = "SpiritPowerPerLeechStack";
+	/// <summary>On <c>upgrade_advent_calendar</c>.</summary>
+	public const string SpiritPowerPerLevel = "SpiritPowerPerLevel";
+	/// <summary>On <c>upgrade_not_a_snowman</c>.</summary>
+	public const string SpiritPowerPerSecond = "SpiritPowerPerSecond";
 	/// <summary>On <c>upgrade_ammo_scavenger</c>.</summary>
 	public const string SpiritPowerPerSoul = "SpiritPowerPerSoul";
 	/// <summary>On <c>ability_trapper_spiderwave</c>.</summary>
@@ -3745,6 +4055,8 @@ public static class AbilityProperties {
 	public const string SpiritResReducedPerStack = "SpiritResReducedPerStack";
 	/// <summary>On <c>citadel_ability_mobile_resupply</c>.</summary>
 	public const string SpiritResist = "SpiritResist";
+	/// <summary>On <c>upgrade_not_a_snowman</c>.</summary>
+	public const string SpiritResistPerSecond = "SpiritResistPerSecond";
 	/// <summary>On <c>ability_baba_hexing_brew</c>.</summary>
 	public const string SpiritResistReduction = "SpiritResistReduction";
 	/// <summary>On <c>upgrade_disarm</c>.</summary>
@@ -3821,11 +4133,11 @@ public static class AbilityProperties {
 	public const string StageRadius = "StageRadius";
 	/// <summary>On <c>ability_priest_weaponswap</c>.</summary>
 	public const string StakeCount = "StakeCount";
-	/// <summary>On 11 abilities and items.</summary>
+	/// <summary>On 12 abilities and items.</summary>
 	public const string Stamina = "Stamina";
 	/// <summary>On <c>ability_chessmaster_knightbuff</c>.</summary>
 	public const string StaminaCooldown = "StaminaCooldown";
-	/// <summary>On 13 abilities and items.</summary>
+	/// <summary>On 15 abilities and items.</summary>
 	public const string StaminaCooldownReduction = "StaminaCooldownReduction";
 	/// <summary>On <c>ability_doorman_hotel</c>, <c>ability_priest_silencebomb</c>, <c>ability_priest_smokegrenade</c>.</summary>
 	public const string StaminaDrain = "StaminaDrain";
@@ -3847,12 +4159,18 @@ public static class AbilityProperties {
 	public const string StaminaRestore = "StaminaRestore";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
 	public const string StaminaRestorePerHit = "StaminaRestorePerHit";
+	/// <summary>On <c>upgrade_peppermint</c>.</summary>
+	public const string StaminaStolen = "StaminaStolen";
 	/// <summary>On <c>ability_drifter_hunger</c>, <c>ability_fencer_throwblade</c>.</summary>
 	public const string StaminaToRestore = "StaminaToRestore";
 	/// <summary>On <c>fathom_lurkers_ambush</c>.</summary>
 	public const string StandStillMinTime = "StandStillMinTime";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string StandingPushSpeed = "StandingPushSpeed";
 	/// <summary>On 6 abilities and items.</summary>
 	public const string StartRadius = "StartRadius";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string StartWidth = "StartWidth";
 	/// <summary>On <c>upgrade_goose_egg</c>.</summary>
 	public const string StartingGold = "StartingGold";
 	/// <summary>On <c>ability_bookworm_dragonfire</c>.</summary>
@@ -3865,7 +4183,7 @@ public static class AbilityProperties {
 	public const string StatueHealth = "StatueHealth";
 	/// <summary>On <c>upgrade_cloak_of_opportunity</c>.</summary>
 	public const string StatusImmuneDuration = "StatusImmuneDuration";
-	/// <summary>On 17 abilities and items.</summary>
+	/// <summary>On 25 abilities and items.</summary>
 	public const string StatusResistancePercent = "StatusResistancePercent";
 	/// <summary>On 4 abilities and items.</summary>
 	public const string StealDuration = "StealDuration";
@@ -3899,9 +4217,17 @@ public static class AbilityProperties {
 	public const string StoredSpiritDamage = "StoredSpiritDamage";
 	/// <summary>On <c>citadel_ability_lash_down_strike</c>.</summary>
 	public const string StrikeVelocity = "StrikeVelocity";
+	/// <summary>On <c>upgrade_stocking_stuffer</c>.</summary>
+	public const string StuffedAmmoPerHeroKill = "StuffedAmmoPerHeroKill";
+	/// <summary>On <c>upgrade_stocking_stuffer</c>.</summary>
+	public const string StuffedAmmoPerTrooperKill = "StuffedAmmoPerTrooperKill";
+	/// <summary>On <c>upgrade_stocking_stuffer</c>.</summary>
+	public const string StuffedRoundWeaponDamage = "StuffedRoundWeaponDamage";
+	/// <summary>On <c>upgrade_spiked_eggnog</c>.</summary>
+	public const string StumbleDuration = "StumbleDuration";
 	/// <summary>On <c>upgrade_mystical_piano</c>, <c>upgrade_target_stun</c>.</summary>
 	public const string StunDelay = "StunDelay";
-	/// <summary>On 37 abilities and items.</summary>
+	/// <summary>On 38 abilities and items.</summary>
 	public const string StunDuration = "StunDuration";
 	/// <summary>On <c>ability_deadpack_ultimate</c>.</summary>
 	public const string StunDurationSelf = "StunDurationSelf";
@@ -3951,6 +4277,8 @@ public static class AbilityProperties {
 	public const string SummonTakesDamage = "SummonTakesDamage";
 	/// <summary>On <c>citadel_ability_chrono_swap</c>.</summary>
 	public const string SwapDamage = "SwapDamage";
+	/// <summary>On <c>upgrade_white_elephant</c>.</summary>
+	public const string SwapDuration = "SwapDuration";
 	/// <summary>On <c>ability_nurse_healing_needles</c>, <c>ability_priest_weaponswap</c>.</summary>
 	public const string SwapEndDelay = "SwapEndDelay";
 	/// <summary>On <c>ability_nurse_healing_needles</c>.</summary>
@@ -3969,6 +4297,10 @@ public static class AbilityProperties {
 	public const string TackleRadius = "TackleRadius";
 	/// <summary>On <c>citadel_ability_charged_tackle</c>, <c>super_neutral_charge</c>.</summary>
 	public const string TackleSpeed = "TackleSpeed";
+	/// <summary>On <c>upgrade_north_wind</c>.</summary>
+	public const string TailwindSpeedPercent = "TailwindSpeedPercent";
+	/// <summary>On <c>upgrade_christmas_snare</c>.</summary>
+	public const string TangleSearchRadius = "TangleSearchRadius";
 	/// <summary>On <c>citadel_ability_hornet_sting</c>.</summary>
 	public const string TargetBounceCount = "TargetBounceCount";
 	/// <summary>On <c>citadel_ability_hornet_sting</c>.</summary>
@@ -4019,7 +4351,7 @@ public static class AbilityProperties {
 	public const string TargetingDuration = "TargetingDuration";
 	/// <summary>On <c>ability_bullet_flurry</c>.</summary>
 	public const string TargetsPerTick = "TargetsPerTick";
-	/// <summary>On 16 abilities and items.</summary>
+	/// <summary>On 19 abilities and items.</summary>
 	public const string TechArmorDamageReduction = "TechArmorDamageReduction";
 	/// <summary>On <c>ability_chessmaster_throwbishop</c>, <c>ability_necro_gravestone</c>, <c>ability_necro_wither</c>.</summary>
 	public const string TechArmorDamageReductionPerStack = "TechArmorDamageReductionPerStack";
@@ -4039,7 +4371,7 @@ public static class AbilityProperties {
 	public const string TechDamageReduction = "TechDamageReduction";
 	/// <summary>On <c>ability_power_jump</c>, <c>ability_punkgoat_blasted</c>.</summary>
 	public const string TechLifestealPercent = "TechLifestealPercent";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string TechPower = "TechPower";
 	/// <summary>On <c>ability_death_tax</c>.</summary>
 	public const string TechPowerAmpBonus = "TechPowerAmpBonus";
@@ -4051,19 +4383,21 @@ public static class AbilityProperties {
 	public const string TechPowerGain = "TechPowerGain";
 	/// <summary>On <c>seasonal_ability_eat_halloween_candy</c>.</summary>
 	public const string TechPowerPerMinute = "TechPowerPerMinute";
+	/// <summary>On <c>upgrade_nutcracker</c>.</summary>
+	public const string TechPowerPerWeaponDamage = "TechPowerPerWeaponDamage";
 	/// <summary>On <c>ability_familiar_attach</c>, <c>upgrade_boundless_spirit</c>, <c>upgrade_haunting_scream</c>.</summary>
 	public const string TechPowerPercent = "TechPowerPercent";
-	/// <summary>On <c>upgrade_focus_lens</c>, <c>upgrade_spirit_sap</c>, <c>upgrade_spirit_snatch</c>.</summary>
+	/// <summary>On 4 abilities and items.</summary>
 	public const string TechPowerReduction = "TechPowerReduction";
-	/// <summary>On 17 abilities and items.</summary>
+	/// <summary>On 20 abilities and items.</summary>
 	public const string TechRadiusMultiplier = "TechRadiusMultiplier";
-	/// <summary>On <c>upgrade_arcane_surge</c>.</summary>
+	/// <summary>On <c>upgrade_arcane_surge</c>, <c>upgrade_wind_up_toy</c>.</summary>
 	public const string TechRadiusMultiplierBuff = "TechRadiusMultiplierBuff";
-	/// <summary>On 17 abilities and items.</summary>
+	/// <summary>On 20 abilities and items.</summary>
 	public const string TechRangeMultiplier = "TechRangeMultiplier";
-	/// <summary>On <c>upgrade_arcane_surge</c>.</summary>
+	/// <summary>On <c>upgrade_arcane_surge</c>, <c>upgrade_wind_up_toy</c>.</summary>
 	public const string TechRangeMultiplierBuff = "TechRangeMultiplierBuff";
-	/// <summary>On 44 abilities and items.</summary>
+	/// <summary>On 54 abilities and items.</summary>
 	public const string TechResist = "TechResist";
 	/// <summary>On <c>upgrade_tech_purge</c>.</summary>
 	public const string TechResistBelowThreshold = "TechResistBelowThreshold";
@@ -4095,7 +4429,7 @@ public static class AbilityProperties {
 	public const string TetherLeashRange = "TetherLeashRange";
 	/// <summary>On <c>citadel_weapon_necro_set</c>.</summary>
 	public const string TetherMinimumDuration = "TetherMinimumDuration";
-	/// <summary>On 5 abilities and items.</summary>
+	/// <summary>On 6 abilities and items.</summary>
 	public const string TetherRadius = "TetherRadius";
 	/// <summary>On <c>citadel_ability_tangotether</c>.</summary>
 	public const string TetherSharedHealPct = "TetherSharedHealPct";
@@ -4123,7 +4457,7 @@ public static class AbilityProperties {
 	public const string TickDamageIncreasePerHit = "TickDamageIncreasePerHit";
 	/// <summary>On 7 abilities and items.</summary>
 	public const string TickInterval = "TickInterval";
-	/// <summary>On 67 abilities and items.</summary>
+	/// <summary>On 68 abilities and items.</summary>
 	public const string TickRate = "TickRate";
 	/// <summary>On <c>yakuza_shakedown_target</c>.</summary>
 	public const string TickTime = "TickTime";
@@ -4257,6 +4591,8 @@ public static class AbilityProperties {
 	public const string TrapHeight = "TrapHeight";
 	/// <summary>On <c>ability_fencer_ultimate</c>.</summary>
 	public const string TravelDistPctBeforeWallGapCheck = "TravelDistPctBeforeWallGapCheck";
+	/// <summary>On <c>upgrade_jack_in_the_box</c>.</summary>
+	public const string TriggerRadius = "TriggerRadius";
 	/// <summary>On <c>ability_immobilize_trap</c>.</summary>
 	public const string TripGravity = "TripGravity";
 	/// <summary>On <c>ability_immobilize_trap</c>.</summary>
@@ -4299,6 +4635,8 @@ public static class AbilityProperties {
 	public const string TurretLifeTime = "TurretLifeTime";
 	/// <summary>On <c>citadel_ability_magewalk</c>, <c>citadel_ability_shieldedsentry</c>.</summary>
 	public const string TurretLifetime = "TurretLifetime";
+	/// <summary>On <c>upgrade_second_helpings</c>.</summary>
+	public const string UltimateCooldownCut = "UltimateCooldownCut";
 	/// <summary>On <c>upgrade_diviners_kevlar</c>.</summary>
 	public const string UltimateCooldownReduction = "UltimateCooldownReduction";
 	/// <summary>On <c>mirage_teleport</c>.</summary>
@@ -4385,6 +4723,8 @@ public static class AbilityProperties {
 	public const string VolleyInterval = "VolleyInterval";
 	/// <summary>On <c>ability_blood_shards</c>.</summary>
 	public const string VulnerabilityPerStack = "VulnerabilityPerStack";
+	/// <summary>On <c>upgrade_long_winters_nap</c>.</summary>
+	public const string WakeHealPercent = "WakeHealPercent";
 	/// <summary>On <c>ability_doorman_luggage_cart</c>.</summary>
 	public const string WallImpactDamage = "WallImpactDamage";
 	/// <summary>On <c>fathom_breach</c>.</summary>
@@ -4403,6 +4743,8 @@ public static class AbilityProperties {
 	public const string WallStunDistance = "WallStunDistance";
 	/// <summary>On <c>citadel_ability_fissure_wall</c>.</summary>
 	public const string WallStunDuration = "WallStunDuration";
+	/// <summary>On <c>upgrade_hand_warmers</c>.</summary>
+	public const string WarmedUpFireRate = "WarmedUpFireRate";
 	/// <summary>On <c>upgrade_magic_shock</c>.</summary>
 	public const string WatcherMaxDuration = "WatcherMaxDuration";
 	/// <summary>On <c>ability_bookworm_knightcharge</c>.</summary>
@@ -4431,6 +4773,8 @@ public static class AbilityProperties {
 	public const string WeaponDamageBurst = "WeaponDamageBurst";
 	/// <summary>On <c>ability_punkgoat_goatflip</c>.</summary>
 	public const string WeaponDamageBurstDuration = "WeaponDamageBurstDuration";
+	/// <summary>On <c>upgrade_gift_of_the_magi</c>.</summary>
+	public const string WeaponDamagePerGiftedKill = "WeaponDamagePerGiftedKill";
 	/// <summary>On <c>ability_priest_stackingdefense</c>, <c>upgrade_split_shot</c>.</summary>
 	public const string WeaponDamagePerStack = "WeaponDamagePerStack";
 	/// <summary>On <c>gunslinger_rapid_fire</c>.</summary>
@@ -4439,7 +4783,7 @@ public static class AbilityProperties {
 	public const string WeaponDmgPerIsolationKill = "WeaponDmgPerIsolationKill";
 	/// <summary>On <c>citadel_ability_lash</c>.</summary>
 	public const string WeaponFireRateBonus = "WeaponFireRateBonus";
-	/// <summary>On 838 abilities and items.</summary>
+	/// <summary>On 907 abilities and items.</summary>
 	public const string WeaponPower = "WeaponPower";
 	/// <summary>On <c>citadel_ability_charged_tackle</c>, <c>thumper_ability_2</c>.</summary>
 	public const string WeaponPowerBuffDuration = "WeaponPowerBuffDuration";
@@ -4473,6 +4817,12 @@ public static class AbilityProperties {
 	public const string WhirlwindDuration = "WhirlwindDuration";
 	/// <summary>On <c>mirage_tornado</c>.</summary>
 	public const string WhirlwindEvasionChance = "WhirlwindEvasionChance";
+	/// <summary>On <c>upgrade_snowblind</c>.</summary>
+	public const string WhiteoutDuration = "WhiteoutDuration";
+	/// <summary>On <c>upgrade_rolling_snowball</c>.</summary>
+	public const string WidthPerEnemy = "WidthPerEnemy";
+	/// <summary>On <c>upgrade_jack_in_the_box</c>, <c>upgrade_wind_up_toy</c>.</summary>
+	public const string WindUpDelay = "WindUpDelay";
 	/// <summary>On <c>citadel_weapon_frank_set2</c>.</summary>
 	public const string WindUpSpread = "WindUpSpread";
 	/// <summary>On <c>citadel_weapon_bebop_set</c>, <c>citadel_weapon_frank_set2</c>, <c>citadel_weapon_priest_crossbow</c>.</summary>
@@ -4487,6 +4837,8 @@ public static class AbilityProperties {
 	public const string ZAcceleration = "ZAcceleration";
 	/// <summary>On <c>ability_deadpack_zip_line</c>, <c>citadel_ability_trooper_zip_line</c>, <c>citadel_ability_zip_line</c>.</summary>
 	public const string ZipAcc = "ZipAcc";
+	/// <summary>On <c>upgrade_home_for_christmas</c>.</summary>
+	public const string ZipLineSpeedPercent = "ZipLineSpeedPercent";
 	/// <summary>On <c>ability_deadpack_zip_line</c>, <c>citadel_ability_trooper_zip_line</c>, <c>citadel_ability_zip_line</c>.</summary>
 	public const string ZipSpeedInner = "ZipSpeedInner";
 	/// <summary>On <c>ability_deadpack_zip_line</c>, <c>citadel_ability_trooper_zip_line</c>, <c>citadel_ability_zip_line</c>.</summary>
@@ -4511,6 +4863,8 @@ public static class AbilityProperties {
 	public const string ZombieWallHeight = "ZombieWallHeight";
 	/// <summary>On <c>ability_necro_zombiewall</c>.</summary>
 	public const string ZombieWallLength = "ZombieWallLength";
+	/// <summary>On <c>upgrade_no_peeking</c>.</summary>
+	public const string ZoneRadius = "ZoneRadius";
 	/// <summary>On <c>citadel_ability_bebop_laser_beam</c>.</summary>
 	public const string ZoomBias = "ZoomBias";
 	/// <summary>On <c>citadel_ability_bebop_laser_beam</c>.</summary>

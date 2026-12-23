@@ -17,6 +17,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. When false the effect is applied but never shown. Used for hidden twins such as tech radius or heal amp regen.</summary>
 		public bool m_bDisplay { get => Get<bool>(__m_bDisplay); set => Set(__m_bDisplay, value); }
 
+		private static readonly SchemaField __m_bNoVariance = new("CorruptedPenaltyEffect_t", "m_bNoVariance");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bNoVariance { get => Get<bool>(__m_bNoVariance); set => Set(__m_bNoVariance, value); }
+
 		private static readonly SchemaField __m_eDisplayType = new("CorruptedPenaltyEffect_t", "m_eDisplayType");
 		/// <summary><c>EStatsType</c>. Set this so we know how to display the value (prefix, postfix, and # decimal places).</summary>
 		public EStatsType m_eDisplayType { get => Get<EStatsType>(__m_eDisplayType); set => Set(__m_eDisplayType, value); }
@@ -36,5 +40,9 @@ public static partial class Schema {
 		private static readonly SchemaField __m_strLocTokenOverride = new("CorruptedPenaltyEffect_t", "m_strLocTokenOverride");
 		/// <summary><c>CUtlString</c>. Localization stem in citadel_attributes used for the label, prefix and postfix.</summary>
 		public string m_strLocTokenOverride => GetString(__m_strLocTokenOverride);
+
+		private static readonly SchemaField __m_strRolledValueIncrement = new("CorruptedPenaltyEffect_t", "m_strRolledValueIncrement");
+		/// <summary><c>CUtlString</c>.</summary>
+		public string m_strRolledValueIncrement => GetString(__m_strRolledValueIncrement);
 	}
 }

@@ -45,10 +45,6 @@ public static partial class Schema {
 		/// <summary><c>CUtlStringToken</c>.</summary>
 		public uint m_unAbilityIDToSpawn { get => Get<uint>(__m_unAbilityIDToSpawn); set => Set(__m_unAbilityIDToSpawn, value); }
 
-		private static readonly SchemaField __m_vecPickupRewards = new("CCitadel_BreakableProp", "m_vecPickupRewards");
-		/// <summary><c>CUtlVector&lt;CSubclassName&gt;</c>. No typed mapping yet: read it through its address.</summary>
-		public RawField m_vecPickupRewards => Raw(__m_vecPickupRewards, "CUtlVector<CSubclassName>");
-
 		/// <summary>The data entry this was created from, as <see cref="CCitadel_BreakablePropVData"/>, or null if it has none.</summary>
 		public CCitadel_BreakablePropVData? VData => SubclassVData<CCitadel_BreakablePropVData>();
 	}

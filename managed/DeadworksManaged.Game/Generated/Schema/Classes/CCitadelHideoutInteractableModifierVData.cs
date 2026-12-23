@@ -21,10 +21,6 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_flInteractDistance { get => Get<float>(__m_flInteractDistance); set => Set(__m_flInteractDistance, value); }
 
-		private static readonly SchemaField __m_flInteractLookRadius = new("CCitadelHideoutInteractableModifierVData", "m_flInteractLookRadius");
-		/// <summary><c>float32</c>.</summary>
-		public float m_flInteractLookRadius { get => Get<float>(__m_flInteractLookRadius); set => Set(__m_flInteractLookRadius, value); }
-
 		private static readonly SchemaField __m_nInteractStyle = new("CCitadelHideoutInteractableModifierVData", "m_nInteractStyle");
 		/// <summary><c>EHideoutButtonInteractStyle</c>.</summary>
 		public EHideoutButtonInteractStyle m_nInteractStyle { get => Get<EHideoutButtonInteractStyle>(__m_nInteractStyle); set => Set(__m_nInteractStyle, value); }

@@ -15,6 +15,7 @@ public static partial class Schema {
 		EShopTab_Weapon = 4,
 		EShopTab_Spirit = 5,
 		EShopTab_Vitality = 6,
-		EShopTab_END = 7,
+		EShopTab_ChristmasBroker = 7,
+		EShopTab_END = 8,
 	}
 }

@@ -261,6 +261,10 @@ public static partial class Schema {
 		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
 		public int m_nAmberGold { get => Get<int>(__m_nAmberGold); set => Set(__m_nAmberGold, value); }
 
+		private static readonly SchemaField __m_nChristmasBrokerStockTier = new("CCitadelGameRules", "m_nChristmasBrokerStockTier");
+		/// <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+		public int m_nChristmasBrokerStockTier { get => Get<int>(__m_nChristmasBrokerStockTier); set => Set(__m_nChristmasBrokerStockTier, value); }
+
 		private static readonly SchemaField __m_nCorruptedPenaltySeed = new("CCitadelGameRules", "m_nCorruptedPenaltySeed");
 		/// <summary><c>uint32</c>. Networked: a write is sent to clients.</summary>
 		public uint m_nCorruptedPenaltySeed { get => Get<uint>(__m_nCorruptedPenaltySeed); set => Set(__m_nCorruptedPenaltySeed, value); }

@@ -9,8 +9,16 @@ namespace DeadworksManaged.Game;
 public static partial class Keys {
 	/// <summary>Spawn key values of entities with the <c>CCitadelHideoutInteractableProp</c> datamap.</summary>
 	public class CCitadelHideoutInteractableProp : CDynamicProp {
+		/// <summary><c>int32</c> key <c>alt_hideout_action</c>, read into <c>CCitadelHideoutInteractableProp.m_eAltHideoutAction</c>.</summary>
+		public Schema.EHideoutButtonAction? alt_hideout_action { get => GetValue<Schema.EHideoutButtonAction>("alt_hideout_action"); set => SetKey("alt_hideout_action", value); }
+		/// <summary><c>utlstring</c> key <c>alt_interact_loc_string</c>, read into <c>CCitadelHideoutInteractableProp.m_strAltInteractLocString</c>.</summary>
+		public string? alt_interact_loc_string { get => GetText("alt_interact_loc_string"); set => SetKey("alt_interact_loc_string", value); }
 		/// <summary><c>int32</c> key <c>hideout_action</c>, read into <c>CCitadelHideoutInteractableProp.m_eHideoutAction</c>.</summary>
 		public Schema.EHideoutButtonAction? hideout_action { get => GetValue<Schema.EHideoutButtonAction>("hideout_action"); set => SetKey("hideout_action", value); }
+		/// <summary><c>utlstring</c> key <c>inspect_description</c>, read into <c>CCitadelHideoutInteractableProp.m_strInspectDescription</c>.</summary>
+		public string? inspect_description { get => GetText("inspect_description"); set => SetKey("inspect_description", value); }
+		/// <summary><c>utlstring</c> key <c>inspect_title</c>, read into <c>CCitadelHideoutInteractableProp.m_strInspectTitle</c>.</summary>
+		public string? inspect_title { get => GetText("inspect_title"); set => SetKey("inspect_title", value); }
 		/// <summary><c>float32</c> key <c>interact_distance</c>, read into <c>CCitadelHideoutInteractableProp.m_flInteractDistance</c>.</summary>
 		public float? interact_distance { get => GetValue<float>("interact_distance"); set => SetKey("interact_distance", value); }
 		/// <summary><c>utlstring</c> key <c>interact_loc_string</c>, read into <c>CCitadelHideoutInteractableProp.m_strInteractLocString</c>.</summary>

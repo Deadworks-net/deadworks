@@ -25,6 +25,8 @@ public static class SubclassNames {
 	public const string big_gold_pickup = "big_gold_pickup";
 	/// <summary>A <c>bullet_redirect_volume</c>, from <c>scripts/npc_units.vdata</c>.</summary>
 	public const string bullet_redirect_volume = "bullet_redirect_volume";
+	/// <summary>A <c>bullet_redirect_volume</c>, from <c>scripts/npc_units.vdata</c>.</summary>
+	public const string bullet_redirect_volume_forward = "bullet_redirect_volume_forward";
 	/// <summary>A <c>bullet_time_warp</c>, from <c>scripts/npc_units.vdata</c>.</summary>
 	public const string bullet_time_warp = "bullet_time_warp";
 	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -64,6 +66,8 @@ public static class SubclassNames {
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_box_multi = "citadel_breakable_prop_box_multi";
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_breakable_prop_boxing_day_present = "citadel_breakable_prop_boxing_day_present";
+	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_candy_cauldron = "citadel_breakable_prop_candy_cauldron";
 	/// <summary>A <c>citadel_breakable_prop_hideout</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_candy_cauldron_hideout = "citadel_breakable_prop_candy_cauldron_hideout";
@@ -71,6 +75,10 @@ public static class SubclassNames {
 	public const string citadel_breakable_prop_drop_gold = "citadel_breakable_prop_drop_gold";
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_drop_powerups = "citadel_breakable_prop_drop_powerups";
+	/// <summary>A <c>citadel_breakable_prop_no_peeking_present</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_breakable_prop_no_peeking_present = "citadel_breakable_prop_no_peeking_present";
+	/// <summary>A <c>citadel_breakable_prop_not_a_snowman</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string citadel_breakable_prop_not_a_snowman = "citadel_breakable_prop_not_a_snowman";
 	/// <summary>A <c>citadel_breakable_prop_parade_float_box</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string citadel_breakable_prop_parade_float_box = "citadel_breakable_prop_parade_float_box";
 	/// <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -175,6 +183,12 @@ public static class SubclassNames {
 	public const string gun_powerup_pickup = "gun_powerup_pickup";
 	/// <summary>A <c>citadel_pickup_halloween_candy</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string halloween_candy_pickup = "halloween_candy_pickup";
+	/// <summary>A <c>citadel_client_pickup</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string hideout_xmas_2026_present1_pickup = "hideout_xmas_2026_present1_pickup";
+	/// <summary>A <c>citadel_client_pickup</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string hideout_xmas_2026_present2_pickup = "hideout_xmas_2026_present2_pickup";
+	/// <summary>A <c>citadel_client_pickup</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string hideout_xmas_2026_present3_pickup = "hideout_xmas_2026_present3_pickup";
 	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string hp_permanent_pickup = "hp_permanent_pickup";
 	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -187,6 +201,8 @@ public static class SubclassNames {
 	public const string medic_trooper_aoe_health_pickup_amber = "medic_trooper_aoe_health_pickup_amber";
 	/// <summary>A <c>citadel_pickup_health</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string medic_trooper_aoe_health_pickup_sapphire = "medic_trooper_aoe_health_pickup_sapphire";
+	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string melee_permanent_pickup = "melee_permanent_pickup";
 	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string movement_powerup_pickup = "movement_powerup_pickup";
 	/// <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>

@@ -301,6 +301,15 @@ public static class ConCommands {
 	/// <summary>Re-lays the pickup trail on every catapult that has one, clearing the old pickups first. Flags: cheat, release, gamedll.</summary>
 	public static void citadel_catapult_respawn_pickup_trails(string arguments = "") => Run("citadel_catapult_respawn_pickup_trails", arguments);
 
+	/// <summary>[tier] Roll a Christmas Broker offer for your hero and open the broker menu. Tier is 1-4, random stocked tier if omitted. Flags: cheat, release, gamedll.</summary>
+	public static void citadel_christmas_broker_offer(string arguments = "") => Run("citadel_christmas_broker_offer", arguments);
+
+	/// <summary>&lt;1-4&gt; Play one of the four Christmas Broker arrival announcements without changing his stock. 1 = he opens shop with Tier 1, 2-4 = new supply of Tier 2-4. Flags: cheat, release, gamedll.</summary>
+	public static void citadel_christmas_broker_test_announce(string arguments = "") => Run("citadel_christmas_broker_test_announce", arguments);
+
+	/// <summary>Test shopping mode. Flags: cheat, release, gamedll.</summary>
+	public static void citadel_christmas_broker_test_shopping(string arguments = "") => Run("citadel_christmas_broker_test_shopping", arguments);
+
 	/// <summary>citadel_clear_killstreak [player_slot]. Flags: defensive, developmentonly, gamedll.</summary>
 	public static void citadel_clear_killstreak(string arguments = "") => Run("citadel_clear_killstreak", arguments);
 

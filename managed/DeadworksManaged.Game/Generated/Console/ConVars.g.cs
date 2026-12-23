@@ -884,8 +884,10 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_catapult_on_damage_disable_time = new("citadel_catapult_on_damage_disable_time");
 	/// <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_check_walk_on_skyclip = new("citadel_check_walk_on_skyclip");
-	/// <summary>Is the Christmas broker enabled?. Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	/// <summary>Is the Christmas broker enabled?. Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_christmas_broker_enabled = new("citadel_christmas_broker_enabled");
+	/// <summary>Give players a new broker offer every visit (normally one per stock tier). Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<bool> citadel_christmas_broker_unlimited_offers = new("citadel_christmas_broker_unlimited_offers");
 	/// <summary>How long is the cinematic intro applied to npcs (shrine/patron). Default <c>7.5</c>. Flags: cheat, gamedll.</summary>
 	public static readonly GameConVar<float> citadel_cinematic_intro_duration_npc = new("citadel_cinematic_intro_duration_npc");
 	/// <summary>How long is the cinematic intro applied to the player. Default <c>9.5</c>. Flags: cheat, gamedll.</summary>
@@ -926,7 +928,7 @@ public static class ConVars {
 	public static readonly GameConVar<bool> citadel_corrupted_items_force_variance = new("citadel_corrupted_items_force_variance");
 	/// <summary>Seed used to roll the corrupted item penalties at match start. 0 rolls a random seed. Default <c>0</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<int> citadel_corrupted_penalty_seed = new("citadel_corrupted_penalty_seed");
-	/// <summary>Percent each corrupted penalty magnitude can roll above or below its authored value each match. Results round away from zero to whole numbers. Default <c>15</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	/// <summary>Percent each corrupted penalty magnitude can roll above or below its authored value each match. Results round away from zero to whole numbers. Default <c>35</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_corrupted_penalty_variance = new("citadel_corrupted_penalty_variance");
 	/// <summary>Default <c>30</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<float> citadel_crate_client_notification_time = new("citadel_crate_client_notification_time");
@@ -1452,10 +1454,10 @@ public static class ConVars {
 	public static readonly GameConVar<bool> citadel_new_abandon_rules_early_t1 = new("citadel_new_abandon_rules_early_t1");
 	/// <summary>[New Abandon Rules] Time for the 'early' trigger to take effect. Match will not be scored, etc. Default <c>300</c>. Flags: defensive, developmentonly, gamedll.</summary>
 	public static readonly GameConVar<int> citadel_new_abandon_rules_early_time = new("citadel_new_abandon_rules_early_time");
-	/// <summary>Default <c>1798779600</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
-	public static readonly GameConVar<uint> citadel_new_years_fireworks_epoch_override = new("citadel_new_years_fireworks_epoch_override");
 	/// <summary>Default <c>0</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<int> citadel_new_years_fireworks_force_start = new("citadel_new_years_fireworks_force_start");
+	/// <summary>Default <c>1798779600</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+	public static readonly GameConVar<uint> citadel_new_years_fireworks_start_time = new("citadel_new_years_fireworks_start_time");
 	/// <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_no_orbs_on_hero_kill = new("citadel_no_orbs_on_hero_kill");
 	/// <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>

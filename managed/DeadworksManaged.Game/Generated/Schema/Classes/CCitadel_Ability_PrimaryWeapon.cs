@@ -41,6 +41,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
 		public bool m_bFiredRecently { get => Get<bool>(__m_bFiredRecently); set => Set(__m_bFiredRecently, value); }
 
+		private static readonly SchemaField __m_bFiringFromAltFire = new("CCitadel_Ability_PrimaryWeapon", "m_bFiringFromAltFire");
+		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+		public bool m_bFiringFromAltFire { get => Get<bool>(__m_bFiringFromAltFire); set => Set(__m_bFiringFromAltFire, value); }
+
 		private static readonly SchemaField __m_bHasReleasedForFireOnRelease = new("CCitadel_Ability_PrimaryWeapon", "m_bHasReleasedForFireOnRelease");
 		/// <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
 		public bool m_bHasReleasedForFireOnRelease { get => Get<bool>(__m_bHasReleasedForFireOnRelease); set => Set(__m_bHasReleasedForFireOnRelease, value); }

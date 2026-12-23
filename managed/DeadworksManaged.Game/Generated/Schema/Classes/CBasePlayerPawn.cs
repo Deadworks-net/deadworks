@@ -106,7 +106,7 @@ public static partial class Schema {
 		public SchemaObjectList<sndopvarlatchdata_t> m_sndOpvarLatchData => new(this, __m_sndOpvarLatchData, ListStorage.Vector);
 
 		private static readonly SchemaField __v_angle = new("CBasePlayerPawn", "v_angle");
-		/// <summary><c>QAngle</c>.</summary>
+		/// <summary><c>QAngle</c>. Wrapped by <c>CCitadelPlayerPawn.ViewAngles</c> in DeadworksManaged.Api.</summary>
 		public Vector3 v_angle { get => Get<Vector3>(__v_angle); set => Set(__v_angle, value); }
 
 		private static readonly SchemaField __v_anglePrevious = new("CBasePlayerPawn", "v_anglePrevious");

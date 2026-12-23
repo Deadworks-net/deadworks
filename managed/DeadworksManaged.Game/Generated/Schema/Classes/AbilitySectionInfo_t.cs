@@ -21,6 +21,10 @@ public static partial class Schema {
 		/// <summary><c>CUtlString</c>. The loc string that will appear above the attributes box. If no loc string is set, it's collapsed.</summary>
 		public string m_strLocString => GetString(__m_strLocString);
 
+		private static readonly SchemaField __m_strTechPowerFromWeaponDamageLocString = new("AbilitySectionInfo_t", "m_strTechPowerFromWeaponDamageLocString");
+		/// <summary><c>CUtlString</c>.</summary>
+		public string m_strTechPowerFromWeaponDamageLocString => GetString(__m_strTechPowerFromWeaponDamageLocString);
+
 		private static readonly SchemaField __m_vecAbilityPropertiesBlock = new("AbilitySectionInfo_t", "m_vecAbilityPropertiesBlock");
 		/// <summary><c>CUtlVector&lt;SectionProperties_t&gt;</c>. What Ability Property do we put in this block?.</summary>
 		public SchemaObjectList<SectionProperties_t> m_vecAbilityPropertiesBlock => new(this, __m_vecAbilityPropertiesBlock, ListStorage.Vector);

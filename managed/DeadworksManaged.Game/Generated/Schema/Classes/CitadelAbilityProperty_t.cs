@@ -41,6 +41,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>. Do we round the value down? i.e. 2.8 will be 2.</summary>
 		public bool m_bRoundDown { get => Get<bool>(__m_bRoundDown); set => Set(__m_bRoundDown, value); }
 
+		private static readonly SchemaField __m_bTechPowerFromWeaponDamageConvertValue = new("CitadelAbilityProperty_t", "m_bTechPowerFromWeaponDamageConvertValue");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bTechPowerFromWeaponDamageConvertValue { get => Get<bool>(__m_bTechPowerFromWeaponDamageConvertValue); set => Set(__m_bTechPowerFromWeaponDamageConvertValue, value); }
+
 		private static readonly SchemaField __m_eApplyFilter = new("CitadelAbilityProperty_t", "m_eApplyFilter");
 		/// <summary><c>PropertyValueApplyFilter_t</c>. Conditions to filter what other abilities this property can affect.</summary>
 		public PropertyValueApplyFilter_t m_eApplyFilter { get => Get<PropertyValueApplyFilter_t>(__m_eApplyFilter); set => Set(__m_eApplyFilter, value); }
@@ -92,6 +96,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_strStreetBrawlValue = new("CitadelAbilityProperty_t", "m_strStreetBrawlValue");
 		/// <summary><c>CUtlString</c>. SB.</summary>
 		public string m_strStreetBrawlValue => GetString(__m_strStreetBrawlValue);
+
+		private static readonly SchemaField __m_strTechPowerFromWeaponDamageLocToken = new("CitadelAbilityProperty_t", "m_strTechPowerFromWeaponDamageLocToken");
+		/// <summary><c>CUtlString</c>.</summary>
+		public string m_strTechPowerFromWeaponDamageLocToken => GetString(__m_strTechPowerFromWeaponDamageLocToken);
 
 		private static readonly SchemaField __m_strValue = new("CitadelAbilityProperty_t", "m_strValue");
 		/// <summary><c>CUtlString</c>.</summary>
