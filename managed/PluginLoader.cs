@@ -413,7 +413,11 @@ internal static partial class PluginLoader
         _debounceTimer?.Change(500, Timeout.Infinite);
     }
 
-    private static void OnDebounceElapsed(object? state)
+    // Fires on a thread-pool thread, but OnUnload/OnLoad call into the engine, so reload on the game
+    // thread. A hibernating server runs no frames and reloads when someone joins.
+    private static void OnDebounceElapsed(object? state) => TimerEngine.EnqueueNextTick(ReloadPending);
+
+    private static void ReloadPending()
     {
         string[] paths;
         lock (_pendingReloads)
