@@ -364,6 +364,10 @@ public enum EModifierState : ushort {
 	AltFireDisabled = 0x165,
 	HideoutViewing = 0x166,
 	HideoutViewingFireplace = 0x167,
-	Count = 0x168,
+	ItemPurchasesOverridden = 0x168,
+	EscapableByTeleport = 0x169,
+	Cold = 0x16a,
+	PackedInSnow = 0x16b,
+	Count = 0x16c,
 	Invalid = 0xFFFF,
 }

@@ -46,5 +46,9 @@ public enum ECurrencySource : uint {
 	EItemDraftRerollUsed = 0x28,
 	EItemEnhacementUsed = 0x29,
 	EStreetBrawlRoundReset = 0x2a,
-	ECurrencySourceCount = 0x2b,
+	EItemScroogesLedger = 0x2b,
+	EItemCharityKettle = 0x2c,
+	EItemSixGeeseALaying = 0x2d,
+	EItemNaughtyList = 0x2e,
+	ECurrencySourceCount = 0x2f,
 }
