@@ -857,6 +857,10 @@ public static class EntityNames {
 	public const string citadel_breakable_prop = "citadel_breakable_prop";
 	/// <summary><c>CCitadel_BreakableProp_Hideout</c>.</summary>
 	public const string citadel_breakable_prop_hideout = "citadel_breakable_prop_hideout";
+	/// <summary><c>CCitadel_BreakableProp_NoPeekingPresent</c>.</summary>
+	public const string citadel_breakable_prop_no_peeking_present = "citadel_breakable_prop_no_peeking_present";
+	/// <summary><c>CCitadel_BreakableProp_NotASnowman</c>.</summary>
+	public const string citadel_breakable_prop_not_a_snowman = "citadel_breakable_prop_not_a_snowman";
 	/// <summary><c>CCitadel_BreakableProp_ParadeFloatBox</c>.</summary>
 	public const string citadel_breakable_prop_parade_float_box = "citadel_breakable_prop_parade_float_box";
 	/// <summary><c>CCitadel_BreakableProp_PunchableTroll</c>.</summary>
@@ -869,6 +873,8 @@ public static class EntityNames {
 	public const string citadel_cat_animating = "citadel_cat_animating";
 	/// <summary><c>CNPC_ChessPiece</c>.</summary>
 	public const string citadel_chesspiece_entity = "citadel_chesspiece_entity";
+	/// <summary><c>CCitadelClientPickup</c>.</summary>
+	public const string citadel_client_pickup = "citadel_client_pickup";
 	/// <summary><c>CCitadelConfigurableTrackedProjectile</c>.</summary>
 	public const string citadel_configurable_tracked_projectile = "citadel_configurable_tracked_projectile";
 	/// <summary><c>CCitadelControlPointTrigger</c>.</summary>
@@ -1397,6 +1403,8 @@ public static class EntityNames {
 	public const string genericperson_ability_3 = "genericperson_ability_3";
 	/// <summary><c>CCitadel_Ability_GenericPerson_4</c>.</summary>
 	public const string genericperson_ability_4 = "genericperson_ability_4";
+	/// <summary><c>CCitadelGhostOfChristmasPresentClonePlayerPawn</c>.</summary>
+	public const string ghost_of_christmas_present_clone = "ghost_of_christmas_present_clone";
 	/// <summary><c>CCitadel_Projectile_Guided_Arrow</c>.</summary>
 	public const string guided_arrow_projectile = "guided_arrow_projectile";
 	/// <summary><c>CCitadel_Ability_RapidFire</c>.</summary>
@@ -1913,12 +1921,18 @@ public static class EntityNames {
 	public const string projectile_dust_storm = "projectile_dust_storm";
 	/// <summary><c>CProjectile_GraveStone_Projectile</c>.</summary>
 	public const string projectile_gravestone_projectile = "projectile_gravestone_projectile";
+	/// <summary><c>CCitadel_Projectile_JackInTheBox</c>.</summary>
+	public const string projectile_jack_in_the_box = "projectile_jack_in_the_box";
 	/// <summary><c>CProjectile_Necro_ZombieWall_Projectile</c>.</summary>
 	public const string projectile_necro_zombiewall_projectile = "projectile_necro_zombiewall_projectile";
 	/// <summary><c>CProjectile_Perched_Predator</c>.</summary>
 	public const string projectile_perched_predator = "projectile_perched_predator";
 	/// <summary><c>CProjectile_Rolling_FireBall</c>.</summary>
 	public const string projectile_rolling_fireball = "projectile_rolling_fireball";
+	/// <summary><c>CCitadel_Projectile_RollingSnowball</c>.</summary>
+	public const string projectile_rolling_snowball = "projectile_rolling_snowball";
+	/// <summary><c>CCitadel_Projectile_SantasSleigh</c>.</summary>
+	public const string projectile_santas_sleigh = "projectile_santas_sleigh";
 	/// <summary><c>CProjectile_Stomp_Projectile</c>.</summary>
 	public const string projectile_stomp_projectile = "projectile_stomp_projectile";
 	/// <summary><c>CCitadelProjectileTouchVolume</c>.</summary>
@@ -2231,6 +2245,8 @@ public static class EntityNames {
 	public const string upgrade_active_bullet_shield = "upgrade_active_bullet_shield";
 	/// <summary><c>CCitadel_Item_ActiveReload</c>.</summary>
 	public const string upgrade_active_reload = "upgrade_active_reload";
+	/// <summary><c>CCitadel_Item_AdventCalendar</c>.</summary>
+	public const string upgrade_advent_calendar = "upgrade_advent_calendar";
 	/// <summary><c>CCitadel_Upgrade_AerialAssault</c>.</summary>
 	public const string upgrade_aerial_assault = "upgrade_aerial_assault";
 	/// <summary><c>CCitadel_Upgrade_AmmoScavenger</c>.</summary>
@@ -2249,6 +2265,8 @@ public static class EntityNames {
 	public const string upgrade_auto_cleanse = "upgrade_auto_cleanse";
 	/// <summary><c>CCitadel_WeaponUpgrade_BloodTribute</c>.</summary>
 	public const string upgrade_blood_tribute = "upgrade_blood_tribute";
+	/// <summary><c>CCitadel_Item_BoxingDay</c>.</summary>
+	public const string upgrade_boxing_day = "upgrade_boxing_day";
 	/// <summary><c>CCitadel_ArmorUpgrade_BulletArmorReductionAura</c>.</summary>
 	public const string upgrade_bullet_armor_reduction_aura = "upgrade_bullet_armor_reduction_aura";
 	/// <summary><c>CCitadel_Ability_Shield</c>.</summary>
@@ -2257,14 +2275,24 @@ public static class EntityNames {
 	public const string upgrade_burst_fire = "upgrade_burst_fire";
 	/// <summary><c>CCitadel_Item_Camouflage</c>.</summary>
 	public const string upgrade_camouflage = "upgrade_camouflage";
+	/// <summary><c>CCitadel_Item_CandyCaneHook</c>.</summary>
+	public const string upgrade_candy_cane_hook = "upgrade_candy_cane_hook";
 	/// <summary><c>CItemCapacitor</c>.</summary>
 	public const string upgrade_capacitor = "upgrade_capacitor";
 	/// <summary><c>CCitadel_Item_CelestialGuidance</c>.</summary>
 	public const string upgrade_celestial_guidance = "upgrade_celestial_guidance";
 	/// <summary><c>CCitadel_Item_Charge_Mastery</c>.</summary>
 	public const string upgrade_charge_mastery = "upgrade_charge_mastery";
+	/// <summary><c>CCitadel_Item_CharityKettle</c>.</summary>
+	public const string upgrade_charity_kettle = "upgrade_charity_kettle";
 	/// <summary><c>CCitadel_Item_CheatDeath</c>.</summary>
 	public const string upgrade_cheat_death = "upgrade_cheat_death";
+	/// <summary><c>CCitadel_Item_ChristmasMiracle</c>.</summary>
+	public const string upgrade_christmas_miracle = "upgrade_christmas_miracle";
+	/// <summary><c>CCitadel_Item_ChristmasSnare</c>.</summary>
+	public const string upgrade_christmas_snare = "upgrade_christmas_snare";
+	/// <summary><c>CCitadel_Item_ChristmasTruce</c>.</summary>
+	public const string upgrade_christmas_truce = "upgrade_christmas_truce";
 	/// <summary><c>CCitadel_ArmorUpgrade_CloakingDevice</c>.</summary>
 	public const string upgrade_cloaking_device = "upgrade_cloaking_device";
 	/// <summary><c>CCitadel_ArmorUpgrade_CloakingDeviceActive</c>.</summary>
@@ -2283,6 +2311,8 @@ public static class EntityNames {
 	public const string upgrade_corpse_explosion = "upgrade_corpse_explosion";
 	/// <summary><c>CCitadel_ArmorUpgrade_DamageRecycler</c>.</summary>
 	public const string upgrade_damage_recycler = "upgrade_damage_recycler";
+	/// <summary><c>CCitadel_Item_DashAwayAll</c>.</summary>
+	public const string upgrade_dash_away_all = "upgrade_dash_away_all";
 	/// <summary><c>CCitadel_UtilityUpgrade_DebuffImmunity</c>.</summary>
 	public const string upgrade_debuff_absorb = "upgrade_debuff_absorb";
 	/// <summary><c>CCitadel_Item_Disarm</c>.</summary>
@@ -2309,6 +2339,16 @@ public static class EntityNames {
 	public const string upgrade_frenzy = "upgrade_frenzy";
 	/// <summary><c>CCitadel_WeaponUpgrade_FuryTrance</c>.</summary>
 	public const string upgrade_fury_trance = "upgrade_fury_trance";
+	/// <summary><c>CCitadel_Item_GhostOfChristmasPast</c>.</summary>
+	public const string upgrade_ghost_of_christmas_past = "upgrade_ghost_of_christmas_past";
+	/// <summary><c>CCitadel_Item_GhostOfChristmasYetToCome</c>.</summary>
+	public const string upgrade_ghost_of_christmas_yet_to_come = "upgrade_ghost_of_christmas_yet_to_come";
+	/// <summary><c>CCitadel_Item_GiftExchange</c>.</summary>
+	public const string upgrade_gift_exchange = "upgrade_gift_exchange";
+	/// <summary><c>CCitadel_Item_GiftOfTheMagi</c>.</summary>
+	public const string upgrade_gift_of_the_magi = "upgrade_gift_of_the_magi";
+	/// <summary><c>CCitadel_Item_GingerbreadMan</c>.</summary>
+	public const string upgrade_gingerbread_man = "upgrade_gingerbread_man";
 	/// <summary><c>CCitadel_WeaponUpgrade_GlassCannon</c>.</summary>
 	public const string upgrade_glass_cannon = "upgrade_glass_cannon";
 	/// <summary><c>CCitadel_Item_GooseEgg</c>.</summary>
@@ -2333,24 +2373,48 @@ public static class EntityNames {
 	public const string upgrade_health_stimpak = "upgrade_health_stimpak";
 	/// <summary><c>CCitadel_ArmorUpgrade_HighImpactArmor</c>.</summary>
 	public const string upgrade_high_impact_armor = "upgrade_high_impact_armor";
+	/// <summary><c>CCitadel_Item_HomeForChristmas</c>.</summary>
+	public const string upgrade_home_for_christmas = "upgrade_home_for_christmas";
+	/// <summary><c>CCitadel_Item_IcicleDrop</c>.</summary>
+	public const string upgrade_icicle_drop = "upgrade_icicle_drop";
 	/// <summary><c>CCitadel_WeaponUpgrade_InfiniteMagazine</c>.</summary>
 	public const string upgrade_infinitemagazine = "upgrade_infinitemagazine";
 	/// <summary><c>CCitadel_TechUpgrade_Infuser</c>.</summary>
 	public const string upgrade_infuser = "upgrade_infuser";
 	/// <summary><c>CCitadel_Item_Intensifying_Clip</c>.</summary>
 	public const string upgrade_intensifying_clip = "upgrade_intensifying_clip";
+	/// <summary><c>CCitadel_Item_JackInTheBox</c>.</summary>
+	public const string upgrade_jack_in_the_box = "upgrade_jack_in_the_box";
+	/// <summary><c>CCitadel_Item_Krampusnacht</c>.</summary>
+	public const string upgrade_krampusnacht = "upgrade_krampusnacht";
+	/// <summary><c>CCitadel_Item_LetterToSanta</c>.</summary>
+	public const string upgrade_letter_to_santa = "upgrade_letter_to_santa";
+	/// <summary><c>CCitadel_Item_LongWintersNap</c>.</summary>
+	public const string upgrade_long_winters_nap = "upgrade_long_winters_nap";
+	/// <summary><c>CCitadel_Item_LumpOfCoal</c>.</summary>
+	public const string upgrade_lump_of_coal = "upgrade_lump_of_coal";
 	/// <summary><c>CCitadel_Upgrade_MagicCarpet</c>.</summary>
 	public const string upgrade_magic_carpet = "upgrade_magic_carpet";
 	/// <summary><c>CCitadel_ArmorUpgrade_MetalSkin</c>.</summary>
 	public const string upgrade_metal_skin = "upgrade_metal_skin";
+	/// <summary><c>CCitadel_Item_Mistletoe</c>.</summary>
+	public const string upgrade_mistletoe = "upgrade_mistletoe";
 	/// <summary><c>CCitadel_Item_ModDisruptor</c>.</summary>
 	public const string upgrade_mod_disruptor = "upgrade_mod_disruptor";
 	/// <summary><c>CCitadel_Item_Mystic_Regeneration</c>.</summary>
 	public const string upgrade_mystic_regeneration = "upgrade_mystic_regeneration";
 	/// <summary><c>CItemMysticReverb</c>.</summary>
 	public const string upgrade_mystic_reverb = "upgrade_mystic_reverb";
+	/// <summary><c>CCitadel_Item_NaughtyList</c>.</summary>
+	public const string upgrade_naughty_list = "upgrade_naughty_list";
+	/// <summary><c>CCitadel_Item_NewYearsCountdown</c>.</summary>
+	public const string upgrade_new_years_countdown = "upgrade_new_years_countdown";
 	/// <summary><c>CCitadel_WeaponUpgrade_CultistSacrifice</c>.</summary>
 	public const string upgrade_non_player_bonus_sacrifice = "upgrade_non_player_bonus_sacrifice";
+	/// <summary><c>CCitadel_Item_NorthWind</c>.</summary>
+	public const string upgrade_north_wind = "upgrade_north_wind";
+	/// <summary><c>CCitadel_Item_NotASnowman</c>.</summary>
+	public const string upgrade_not_a_snowman = "upgrade_not_a_snowman";
 	/// <summary><c>CCitadel_Item_NullificationAura</c>.</summary>
 	public const string upgrade_nullification_aura = "upgrade_nullification_aura";
 	/// <summary><c>CCitadel_Omnicharge_Pendant</c>.</summary>
@@ -2359,6 +2423,8 @@ public static class EntityNames {
 	public const string upgrade_personal_rejuvenator = "upgrade_personal_rejuvenator";
 	/// <summary><c>CCitadel_Item_PhantomStrike</c>.</summary>
 	public const string upgrade_phantom_strike = "upgrade_phantom_strike";
+	/// <summary><c>CCitadel_Item_Popgun</c>.</summary>
+	public const string upgrade_popgun = "upgrade_popgun";
 	/// <summary><c>CCitadel_Item_PrismBlast</c>.</summary>
 	public const string upgrade_prism_blast = "upgrade_prism_blast";
 	/// <summary><c>CCitadel_WeaponUpgrade_RechargingBullets</c>.</summary>
@@ -2383,6 +2449,18 @@ public static class EntityNames {
 	public const string upgrade_rocket_booster = "upgrade_rocket_booster";
 	/// <summary><c>CCitadel_UtilityUpgrade_RocketBoots</c>.</summary>
 	public const string upgrade_rocket_boots = "upgrade_rocket_boots";
+	/// <summary><c>CCitadel_Item_RollingSnowball</c>.</summary>
+	public const string upgrade_rolling_snowball = "upgrade_rolling_snowball";
+	/// <summary><c>CCitadel_Item_SantasSleigh</c>.</summary>
+	public const string upgrade_santas_sleigh = "upgrade_santas_sleigh";
+	/// <summary><c>CCitadel_Item_SantasSuit</c>.</summary>
+	public const string upgrade_santas_suit = "upgrade_santas_suit";
+	/// <summary><c>CCitadel_Item_ScroogesLedger</c>.</summary>
+	public const string upgrade_scrooges_ledger = "upgrade_scrooges_ledger";
+	/// <summary><c>CCitadel_Item_SecondHelpings</c>.</summary>
+	public const string upgrade_second_helpings = "upgrade_second_helpings";
+	/// <summary><c>CCitadel_Item_SecretSanta</c>.</summary>
+	public const string upgrade_secret_santa = "upgrade_secret_santa";
 	/// <summary><c>CCitadel_Item_Bubble</c>.</summary>
 	public const string upgrade_self_bubble = "upgrade_self_bubble";
 	/// <summary><c>CCitadel_Item_SelfBuffModifier</c>.</summary>
@@ -2391,24 +2469,40 @@ public static class EntityNames {
 	public const string upgrade_shadow_step = "upgrade_shadow_step";
 	/// <summary><c>CCitadel_Item_ShadowStrike</c>.</summary>
 	public const string upgrade_shadow_strike = "upgrade_shadow_strike";
+	/// <summary><c>CCitadel_Item_ShakeTheGlobe</c>.</summary>
+	public const string upgrade_shake_the_globe = "upgrade_shake_the_globe";
 	/// <summary><c>CCitadel_ArmorUpgrade_Shrink_Ray</c>.</summary>
 	public const string upgrade_shrink_ray = "upgrade_shrink_ray";
 	/// <summary><c>CItemSilenceGlyph</c>.</summary>
 	public const string upgrade_silence_glyph = "upgrade_silence_glyph";
+	/// <summary><c>CCitadel_Item_SixGeeseALaying</c>.</summary>
+	public const string upgrade_six_geese_a_laying = "upgrade_six_geese_a_laying";
 	/// <summary><c>CCitadel_ArmorUpgrade_SlowImmunity</c>.</summary>
 	public const string upgrade_slow_immunity = "upgrade_slow_immunity";
+	/// <summary><c>CCitadel_Item_SnowDay</c>.</summary>
+	public const string upgrade_snow_day = "upgrade_snow_day";
+	/// <summary><c>CCitadel_Item_Snowblind</c>.</summary>
+	public const string upgrade_snowblind = "upgrade_snowblind";
 	/// <summary><c>CCitadel_ArmorUpgrade_SpellShield</c>.</summary>
 	public const string upgrade_spellshield = "upgrade_spellshield";
 	/// <summary><c>CCitadel_WeaponUpgrade_SpellslingerHeadshots</c>.</summary>
 	public const string upgrade_spellslinger_headshots = "upgrade_spellslinger_headshots";
+	/// <summary><c>CCitadel_Item_SpikedEggnog</c>.</summary>
+	public const string upgrade_spiked_eggnog = "upgrade_spiked_eggnog";
 	/// <summary><c>CCitadel_ArmorUpgrade_SpiritBubble</c>.</summary>
 	public const string upgrade_spirit_bubble = "upgrade_spirit_bubble";
 	/// <summary><c>CCitadel_Item_SpiritSap</c>.</summary>
 	public const string upgrade_spirit_sap = "upgrade_spirit_sap";
 	/// <summary><c>CCitadel_WeaponUpgrade_SplitShot</c>.</summary>
 	public const string upgrade_split_shot = "upgrade_split_shot";
+	/// <summary><c>CCitadel_Item_StarOfWonder</c>.</summary>
+	public const string upgrade_star_of_wonder = "upgrade_star_of_wonder";
 	/// <summary><c>CCitadel_Item_Stasis_Bomb</c>.</summary>
 	public const string upgrade_stasis_bomb = "upgrade_stasis_bomb";
+	/// <summary><c>CCitadel_Item_StaticSweater</c>.</summary>
+	public const string upgrade_static_sweater = "upgrade_static_sweater";
+	/// <summary><c>CCitadel_Item_SugarCookie</c>.</summary>
+	public const string upgrade_sugar_cookie = "upgrade_sugar_cookie";
 	/// <summary><c>CCitadel_TechUpgrade_SuperAcolyteGloves</c>.</summary>
 	public const string upgrade_superacolytegloves = "upgrade_superacolytegloves";
 	/// <summary><c>CCitadel_WeaponUpgrade_SurgingPower</c>.</summary>
@@ -2419,10 +2513,16 @@ public static class EntityNames {
 	public const string upgrade_tech_cleave = "upgrade_tech_cleave";
 	/// <summary><c>CCitadel_Item_TechDamagePulse</c>.</summary>
 	public const string upgrade_tech_damage_pulse = "upgrade_tech_damage_pulse";
+	/// <summary><c>CCitadel_Item_ToAllAGoodNight</c>.</summary>
+	public const string upgrade_to_all_a_good_night = "upgrade_to_all_a_good_night";
 	/// <summary><c>CCitadel_Item_TrackingProjectileApplyModifier</c>.</summary>
 	public const string upgrade_tracking_projectile_apply_modifier = "upgrade_tracking_projectile_apply_modifier";
 	/// <summary><c>CCitadel_Item_TrophyCollector</c>.</summary>
 	public const string upgrade_trophy_collector = "upgrade_trophy_collector";
+	/// <summary><c>CCitadel_Item_TwoTurtleDoves</c>.</summary>
+	public const string upgrade_two_turtle_doves = "upgrade_two_turtle_doves";
+	/// <summary><c>CCitadel_Item_UglySweater</c>.</summary>
+	public const string upgrade_ugly_sweater = "upgrade_ugly_sweater";
 	/// <summary><c>CCitadel_ArmorUpgrade_VexBarrier</c>.</summary>
 	public const string upgrade_vex_barrier = "upgrade_vex_barrier";
 	/// <summary><c>CCitadel_Item_WarpStone</c>.</summary>
@@ -2439,8 +2539,16 @@ public static class EntityNames {
 	public const string upgrade_weapon_shielding = "upgrade_weapon_shielding";
 	/// <summary><c>CCitadel_WeaponUpgrade_SiphonBullets</c>.</summary>
 	public const string upgrade_weapon_siphon_bullets = "upgrade_weapon_siphon_bullets";
+	/// <summary><c>CCitadel_Item_WhiteElephant</c>.</summary>
+	public const string upgrade_white_elephant = "upgrade_white_elephant";
+	/// <summary><c>CCitadel_Item_WhiteElephantGift</c>.</summary>
+	public const string upgrade_white_elephant_gift = "upgrade_white_elephant_gift";
+	/// <summary><c>CCitadel_Item_WishYouWereHere</c>.</summary>
+	public const string upgrade_wish_you_were_here = "upgrade_wish_you_were_here";
 	/// <summary><c>CItem_WitheringWhip</c>.</summary>
 	public const string upgrade_withering_whip = "upgrade_withering_whip";
+	/// <summary><c>CCitadel_Item_YuleLog</c>.</summary>
+	public const string upgrade_yule_log = "upgrade_yule_log";
 	/// <summary><c>CCitadel_Projectile_Pillar</c>.</summary>
 	public const string vandal_pillar_projectile = "vandal_pillar_projectile";
 	/// <summary><c>CCitadel_NPCAbility_Vanguard_AOEBuff</c>.</summary>

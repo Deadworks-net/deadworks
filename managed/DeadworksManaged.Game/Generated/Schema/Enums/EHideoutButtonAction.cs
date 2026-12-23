@@ -17,7 +17,7 @@ public static partial class Schema {
 		k_eExit = 6,
 		k_eNews = 7,
 		k_eHeroReleaseVote = 8,
-		k_eFireEntityOutput = 9,
+		k_eClientCallback = 9,
 		k_eSeasonalEvent = 10,
 		k_eRankedHub = 12,
 		k_eServerCallback = 13,
@@ -25,5 +25,6 @@ public static partial class Schema {
 		k_eHeroReleaseVoteInGame = 18,
 		k_eVoiceLines = 19,
 		k_eFireplaceViewing = 20,
+		k_eInspectProp = 30,
 	}
 }

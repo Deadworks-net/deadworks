@@ -153,6 +153,10 @@ public static partial class Schema {
 		/// <summary><c>CUtlVector&lt;float32&gt;</c>.</summary>
 		public SchemaValueList<float> m_vecBuyTime => new(this, __m_vecBuyTime, ListStorage.Vector);
 
+		private static readonly SchemaField __m_vecChristmasBrokerTierPerRound = new("GameModeStreetBrawl_t", "m_vecChristmasBrokerTierPerRound");
+		/// <summary><c>CUtlVector&lt;EModTier_t&gt;</c>.</summary>
+		public SchemaValueList<EModTier_t> m_vecChristmasBrokerTierPerRound => new(this, __m_vecChristmasBrokerTierPerRound, ListStorage.Vector);
+
 		private static readonly SchemaField __m_vecGoldPerRound = new("GameModeStreetBrawl_t", "m_vecGoldPerRound");
 		/// <summary><c>CUtlVector&lt;int32&gt;</c>.</summary>
 		public SchemaValueList<int> m_vecGoldPerRound => new(this, __m_vecGoldPerRound, ListStorage.Vector);

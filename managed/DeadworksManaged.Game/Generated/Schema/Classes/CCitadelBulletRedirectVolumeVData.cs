@@ -16,5 +16,29 @@ public static partial class Schema {
 		private static readonly SchemaField __m_RedirectParticle = new("CCitadelBulletRedirectVolumeVData", "m_RedirectParticle");
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_RedirectParticle => GetBufferString(__m_RedirectParticle);
+
+		private static readonly SchemaField __m_bRedirectAlongForward = new("CCitadelBulletRedirectVolumeVData", "m_bRedirectAlongForward");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bRedirectAlongForward { get => Get<bool>(__m_bRedirectAlongForward); set => Set(__m_bRedirectAlongForward, value); }
+
+		private static readonly SchemaField __m_bRedirectBulletsInside = new("CCitadelBulletRedirectVolumeVData", "m_bRedirectBulletsInside");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bRedirectBulletsInside { get => Get<bool>(__m_bRedirectBulletsInside); set => Set(__m_bRedirectBulletsInside, value); }
+
+		private static readonly SchemaField __m_bRedirectFriendlyBullets = new("CCitadelBulletRedirectVolumeVData", "m_bRedirectFriendlyBullets");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bRedirectFriendlyBullets { get => Get<bool>(__m_bRedirectFriendlyBullets); set => Set(__m_bRedirectFriendlyBullets, value); }
+
+		private static readonly SchemaField __m_bRedirectProjectiles = new("CCitadelBulletRedirectVolumeVData", "m_bRedirectProjectiles");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bRedirectProjectiles { get => Get<bool>(__m_bRedirectProjectiles); set => Set(__m_bRedirectProjectiles, value); }
+
+		private static readonly SchemaField __m_flRedirectChance = new("CCitadelBulletRedirectVolumeVData", "m_flRedirectChance");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flRedirectChance { get => Get<float>(__m_flRedirectChance); set => Set(__m_flRedirectChance, value); }
+
+		private static readonly SchemaField __m_flRedirectSpreadAngle = new("CCitadelBulletRedirectVolumeVData", "m_flRedirectSpreadAngle");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flRedirectSpreadAngle { get => Get<float>(__m_flRedirectSpreadAngle); set => Set(__m_flRedirectSpreadAngle, value); }
 	}
 }

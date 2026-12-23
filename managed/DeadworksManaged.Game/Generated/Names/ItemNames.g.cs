@@ -58,6 +58,8 @@ public static class ItemNames {
 	/// <summary>Active Reload. Item.</summary>
 	public const string upgrade_active_reload = "upgrade_active_reload";
 	/// <summary>Item.</summary>
+	public const string upgrade_advent_calendar = "upgrade_advent_calendar";
+	/// <summary>Item.</summary>
 	public const string upgrade_aerial_assault = "upgrade_aerial_assault";
 	/// <summary>Aerial Supremacy. Item.</summary>
 	public const string upgrade_aerial_supremacy = "upgrade_aerial_supremacy";
@@ -109,6 +111,8 @@ public static class ItemNames {
 	public const string upgrade_bonus_ability_charge_3 = "upgrade_bonus_ability_charge_3";
 	/// <summary>Boundless Spirit. Item.</summary>
 	public const string upgrade_boundless_spirit = "upgrade_boundless_spirit";
+	/// <summary>Item.</summary>
+	public const string upgrade_boxing_day = "upgrade_boxing_day";
 	/// <summary>Lifestrike. Item.</summary>
 	public const string upgrade_boxing_glove = "upgrade_boxing_glove";
 	/// <summary>Bullet Armor. Item.</summary>
@@ -127,6 +131,8 @@ public static class ItemNames {
 	public const string upgrade_burst_fire_actuator = "upgrade_burst_fire_actuator";
 	/// <summary>Item.</summary>
 	public const string upgrade_camouflage = "upgrade_camouflage";
+	/// <summary>Item.</summary>
+	public const string upgrade_candy_cane_hook = "upgrade_candy_cane_hook";
 	/// <summary>Capacitor. Item.</summary>
 	public const string upgrade_capacitor = "upgrade_capacitor";
 	/// <summary>Enduring Speed. Item.</summary>
@@ -138,11 +144,23 @@ public static class ItemNames {
 	/// <summary>Item.</summary>
 	public const string upgrade_charge_mastery = "upgrade_charge_mastery";
 	/// <summary>Item.</summary>
+	public const string upgrade_charity_kettle = "upgrade_charity_kettle";
+	/// <summary>Item.</summary>
 	public const string upgrade_charmed_wraps = "upgrade_charmed_wraps";
 	/// <summary>Cheat Death. Item.</summary>
 	public const string upgrade_cheat_death = "upgrade_cheat_death";
 	/// <summary>Fortitude. Item.</summary>
 	public const string upgrade_chonky = "upgrade_chonky";
+	/// <summary>Item.</summary>
+	public const string upgrade_christmas_cracker = "upgrade_christmas_cracker";
+	/// <summary>Item.</summary>
+	public const string upgrade_christmas_miracle = "upgrade_christmas_miracle";
+	/// <summary>Item.</summary>
+	public const string upgrade_christmas_morning = "upgrade_christmas_morning";
+	/// <summary>Item.</summary>
+	public const string upgrade_christmas_snare = "upgrade_christmas_snare";
+	/// <summary>Item.</summary>
+	public const string upgrade_christmas_truce = "upgrade_christmas_truce";
 	/// <summary>Extended Magazine. Item.</summary>
 	public const string upgrade_clip_size = "upgrade_clip_size";
 	/// <summary>Item.</summary>
@@ -183,8 +201,12 @@ public static class ItemNames {
 	public const string upgrade_crushing_fists = "upgrade_crushing_fists";
 	/// <summary>Leech. Item.</summary>
 	public const string upgrade_damage_recycler = "upgrade_damage_recycler";
+	/// <summary>Item.</summary>
+	public const string upgrade_dash_away_all = "upgrade_dash_away_all";
 	/// <summary>Debuff Reducer. Item.</summary>
 	public const string upgrade_debuff_reducer = "upgrade_debuff_reducer";
+	/// <summary>Item.</summary>
+	public const string upgrade_deep_freeze_rounds = "upgrade_deep_freeze_rounds";
 	/// <summary>Plated Armor. Item.</summary>
 	public const string upgrade_deflecting_armor = "upgrade_deflecting_armor";
 	/// <summary>Item.</summary>
@@ -203,6 +225,8 @@ public static class ItemNames {
 	public const string upgrade_drum_magazine = "upgrade_drum_magazine";
 	/// <summary>Item.</summary>
 	public const string upgrade_duration_extender = "upgrade_duration_extender";
+	/// <summary>Item.</summary>
+	public const string upgrade_eight_maids_a_milking = "upgrade_eight_maids_a_milking";
 	/// <summary>Haunting Shot. Item.</summary>
 	public const string upgrade_eldritch_shot = "upgrade_eldritch_shot";
 	/// <summary>Electric Slippers. Item.</summary>
@@ -237,6 +261,18 @@ public static class ItemNames {
 	public const string upgrade_fury_trance = "upgrade_fury_trance";
 	/// <summary>Item.</summary>
 	public const string upgrade_galvanic_storm = "upgrade_galvanic_storm";
+	/// <summary>Item.</summary>
+	public const string upgrade_ghost_of_christmas_past = "upgrade_ghost_of_christmas_past";
+	/// <summary>Item.</summary>
+	public const string upgrade_ghost_of_christmas_present = "upgrade_ghost_of_christmas_present";
+	/// <summary>Item.</summary>
+	public const string upgrade_ghost_of_christmas_yet_to_come = "upgrade_ghost_of_christmas_yet_to_come";
+	/// <summary>Item.</summary>
+	public const string upgrade_gift_exchange = "upgrade_gift_exchange";
+	/// <summary>Item.</summary>
+	public const string upgrade_gift_of_the_magi = "upgrade_gift_of_the_magi";
+	/// <summary>Item.</summary>
+	public const string upgrade_gingerbread_man = "upgrade_gingerbread_man";
 	/// <summary>Glass Cannon. Item.</summary>
 	public const string upgrade_glass_cannon = "upgrade_glass_cannon";
 	/// <summary>Glass Cannon v2. Item.</summary>
@@ -251,6 +287,8 @@ public static class ItemNames {
 	public const string upgrade_grit = "upgrade_grit";
 	/// <summary>Guardian Ward. Item.</summary>
 	public const string upgrade_guardian_ward = "upgrade_guardian_ward";
+	/// <summary>Item.</summary>
+	public const string upgrade_hand_warmers = "upgrade_hand_warmers";
 	/// <summary>Haunting Scream. Item.</summary>
 	public const string upgrade_haunting_scream = "upgrade_haunting_scream";
 	/// <summary>Headhunter. Item.</summary>
@@ -287,8 +325,14 @@ public static class ItemNames {
 	public const string upgrade_high_velocity_mag = "upgrade_high_velocity_mag";
 	/// <summary>Hollow Point. Item.</summary>
 	public const string upgrade_hollow_point_rounds = "upgrade_hollow_point_rounds";
+	/// <summary>Item.</summary>
+	public const string upgrade_home_for_christmas = "upgrade_home_for_christmas";
 	/// <summary>Seraphim Wings. Item.</summary>
 	public const string upgrade_icarus_wings = "upgrade_icarus_wings";
+	/// <summary>Item.</summary>
+	public const string upgrade_icicle_drop = "upgrade_icicle_drop";
+	/// <summary>Item.</summary>
+	public const string upgrade_icicle_rounds = "upgrade_icicle_rounds";
 	/// <summary>Item.</summary>
 	public const string upgrade_imbued_ability = "upgrade_imbued_ability";
 	/// <summary>Superior Duration. Item.</summary>
@@ -309,16 +353,28 @@ public static class ItemNames {
 	public const string upgrade_inhibitor = "upgrade_inhibitor";
 	/// <summary>Intensifying Magazine. Item.</summary>
 	public const string upgrade_intensifying_clip = "upgrade_intensifying_clip";
+	/// <summary>Item.</summary>
+	public const string upgrade_jack_in_the_box = "upgrade_jack_in_the_box";
+	/// <summary>Item.</summary>
+	public const string upgrade_jolly_old_elf = "upgrade_jolly_old_elf";
 	/// <summary>Juggernaut. Item.</summary>
 	public const string upgrade_juggernaut = "upgrade_juggernaut";
 	/// <summary>Kinetic Dash. Item.</summary>
 	public const string upgrade_kinetic_sash = "upgrade_kinetic_sash";
+	/// <summary>Item.</summary>
+	public const string upgrade_krampusnacht = "upgrade_krampusnacht";
+	/// <summary>Item.</summary>
+	public const string upgrade_letter_to_santa = "upgrade_letter_to_santa";
 	/// <summary>Melee Lifesteal. Item.</summary>
 	public const string upgrade_lifestrike_gauntlets = "upgrade_lifestrike_gauntlets";
 	/// <summary>Long Range. Item.</summary>
 	public const string upgrade_long_range = "upgrade_long_range";
 	/// <summary>Item.</summary>
 	public const string upgrade_long_range_slowing_tech = "upgrade_long_range_slowing_tech";
+	/// <summary>Item.</summary>
+	public const string upgrade_long_winters_nap = "upgrade_long_winters_nap";
+	/// <summary>Item.</summary>
+	public const string upgrade_lump_of_coal = "upgrade_lump_of_coal";
 	/// <summary>Mystic Burst. Item.</summary>
 	public const string upgrade_magic_burst = "upgrade_magic_burst";
 	/// <summary>Magic Carpet. Item.</summary>
@@ -350,6 +406,8 @@ public static class ItemNames {
 	/// <summary>Metal Skin. Item.</summary>
 	public const string upgrade_metal_skin = "upgrade_metal_skin";
 	/// <summary>Item.</summary>
+	public const string upgrade_mistletoe = "upgrade_mistletoe";
+	/// <summary>Item.</summary>
 	public const string upgrade_mod_disruptor = "upgrade_mod_disruptor";
 	/// <summary>Mystic Regeneration. Item.</summary>
 	public const string upgrade_mystic_regeneration = "upgrade_mystic_regeneration";
@@ -358,21 +416,37 @@ public static class ItemNames {
 	/// <summary>Mystical Piano. Item.</summary>
 	public const string upgrade_mystical_piano = "upgrade_mystical_piano";
 	/// <summary>Item.</summary>
+	public const string upgrade_naughty_list = "upgrade_naughty_list";
+	/// <summary>Item.</summary>
 	public const string upgrade_nearby_enemy_boost = "upgrade_nearby_enemy_boost";
+	/// <summary>Item.</summary>
+	public const string upgrade_new_years_countdown = "upgrade_new_years_countdown";
+	/// <summary>Item.</summary>
+	public const string upgrade_no_peeking = "upgrade_no_peeking";
 	/// <summary>Monster Rounds. Item.</summary>
 	public const string upgrade_non_player_bonus = "upgrade_non_player_bonus";
 	/// <summary>Cultist Sacrifice. Item.</summary>
 	public const string upgrade_non_player_bonus_sacrifice = "upgrade_non_player_bonus_sacrifice";
+	/// <summary>Item.</summary>
+	public const string upgrade_north_wind = "upgrade_north_wind";
+	/// <summary>Item.</summary>
+	public const string upgrade_not_a_snowman = "upgrade_not_a_snowman";
 	/// <summary>Nullification Burst. Item.</summary>
 	public const string upgrade_nullification_aura = "upgrade_nullification_aura";
+	/// <summary>Item.</summary>
+	public const string upgrade_nutcracker = "upgrade_nutcracker";
 	/// <summary>Omnicharge Signet. Item.</summary>
 	public const string upgrade_omnicharge_pendant = "upgrade_omnicharge_pendant";
 	/// <summary>Mystic Conduit. Item.</summary>
 	public const string upgrade_patrons_blessing = "upgrade_patrons_blessing";
+	/// <summary>Item.</summary>
+	public const string upgrade_peppermint = "upgrade_peppermint";
 	/// <summary>Rebirth. Item.</summary>
 	public const string upgrade_personal_rejuvenator = "upgrade_personal_rejuvenator";
 	/// <summary>Phantom Strike. Item.</summary>
 	public const string upgrade_phantom_strike = "upgrade_phantom_strike";
+	/// <summary>Item.</summary>
+	public const string upgrade_popgun = "upgrade_popgun";
 	/// <summary>Item.</summary>
 	public const string upgrade_predator_precision = "upgrade_predator_precision";
 	/// <summary>Prism Blast. Item.</summary>
@@ -417,22 +491,40 @@ public static class ItemNames {
 	public const string upgrade_restorative_locket = "upgrade_restorative_locket";
 	/// <summary>Return Fire. Item.</summary>
 	public const string upgrade_return_fire = "upgrade_return_fire";
+	/// <summary>Item.</summary>
+	public const string upgrade_return_to_sender = "upgrade_return_to_sender";
 	/// <summary>Ricochet. Item.</summary>
 	public const string upgrade_ricochet = "upgrade_ricochet";
 	/// <summary>Majestic Leap. Item.</summary>
 	public const string upgrade_rocket_booster = "upgrade_rocket_booster";
 	/// <summary>Majestic Leap - Disabled. Item.</summary>
 	public const string upgrade_rocket_boots = "upgrade_rocket_boots";
+	/// <summary>Item.</summary>
+	public const string upgrade_rolling_snowball = "upgrade_rolling_snowball";
 	/// <summary>Runed Gauntlets. Item.</summary>
 	public const string upgrade_runed_gauntlets = "upgrade_runed_gauntlets";
 	/// <summary>Decay. Item.</summary>
 	public const string upgrade_rupture = "upgrade_rupture";
+	/// <summary>Item.</summary>
+	public const string upgrade_santas_sleigh = "upgrade_santas_sleigh";
+	/// <summary>Item.</summary>
+	public const string upgrade_santas_suit = "upgrade_santas_suit";
+	/// <summary>Item.</summary>
+	public const string upgrade_santas_workshop = "upgrade_santas_workshop";
+	/// <summary>Item.</summary>
+	public const string upgrade_scrooges_ledger = "upgrade_scrooges_ledger";
+	/// <summary>Item.</summary>
+	public const string upgrade_second_helpings = "upgrade_second_helpings";
+	/// <summary>Item.</summary>
+	public const string upgrade_secret_santa = "upgrade_secret_santa";
 	/// <summary>Ethereal Shift. Item.</summary>
 	public const string upgrade_self_bubble = "upgrade_self_bubble";
 	/// <summary>Shadow Step. Item.</summary>
 	public const string upgrade_shadow_step = "upgrade_shadow_step";
 	/// <summary>Shadow Strike. Item.</summary>
 	public const string upgrade_shadow_strike = "upgrade_shadow_strike";
+	/// <summary>Item.</summary>
+	public const string upgrade_shake_the_globe = "upgrade_shake_the_globe";
 	/// <summary>Sharpshooter. Item.</summary>
 	public const string upgrade_sharpshooter = "upgrade_sharpshooter";
 	/// <summary>Frostbite Charm. Item.</summary>
@@ -444,6 +536,12 @@ public static class ItemNames {
 	/// <summary>Siphon Bullets. Item.</summary>
 	public const string upgrade_siphon_bullets = "upgrade_siphon_bullets";
 	/// <summary>Item.</summary>
+	public const string upgrade_six_geese_a_laying = "upgrade_six_geese_a_laying";
+	/// <summary>Item.</summary>
+	public const string upgrade_six_geese_a_laying_hatched = "upgrade_six_geese_a_laying_hatched";
+	/// <summary>Item.</summary>
+	public const string upgrade_sleigh_bell = "upgrade_sleigh_bell";
+	/// <summary>Item.</summary>
 	public const string upgrade_slow_immunity = "upgrade_slow_immunity";
 	/// <summary>Slowing Bullets. Item.</summary>
 	public const string upgrade_slowing_bullets = "upgrade_slowing_bullets";
@@ -451,6 +549,16 @@ public static class ItemNames {
 	public const string upgrade_slowing_tech = "upgrade_slowing_tech";
 	/// <summary>Item.</summary>
 	public const string upgrade_small_attack_speed = "upgrade_small_attack_speed";
+	/// <summary>Item.</summary>
+	public const string upgrade_snow_angel = "upgrade_snow_angel";
+	/// <summary>Item.</summary>
+	public const string upgrade_snow_boots = "upgrade_snow_boots";
+	/// <summary>Item.</summary>
+	public const string upgrade_snow_day = "upgrade_snow_day";
+	/// <summary>Item.</summary>
+	public const string upgrade_snow_shovel = "upgrade_snow_shovel";
+	/// <summary>Item.</summary>
+	public const string upgrade_snowblind = "upgrade_snowblind";
 	/// <summary>Improved Spirit. Item.</summary>
 	public const string upgrade_soaring_spirit = "upgrade_soaring_spirit";
 	/// <summary>Spellbreaker. Item.</summary>
@@ -459,6 +567,8 @@ public static class ItemNames {
 	public const string upgrade_spellshield = "upgrade_spellshield";
 	/// <summary>Spirit Rend. Item.</summary>
 	public const string upgrade_spellslinger_headshots = "upgrade_spellslinger_headshots";
+	/// <summary>Item.</summary>
+	public const string upgrade_spiked_eggnog = "upgrade_spiked_eggnog";
 	/// <summary>Spirit Shielding. Item.</summary>
 	public const string upgrade_spirit_bubble = "upgrade_spirit_bubble";
 	/// <summary>Spirit Burn. Item.</summary>
@@ -474,7 +584,17 @@ public static class ItemNames {
 	/// <summary>Item.</summary>
 	public const string upgrade_stabilizer = "upgrade_stabilizer";
 	/// <summary>Item.</summary>
+	public const string upgrade_star_of_wonder = "upgrade_star_of_wonder";
+	/// <summary>Item.</summary>
 	public const string upgrade_stasis_bomb = "upgrade_stasis_bomb";
+	/// <summary>Item.</summary>
+	public const string upgrade_static_sweater = "upgrade_static_sweater";
+	/// <summary>Item.</summary>
+	public const string upgrade_stocking_stuffer = "upgrade_stocking_stuffer";
+	/// <summary>Item.</summary>
+	public const string upgrade_stroke_of_midnight = "upgrade_stroke_of_midnight";
+	/// <summary>Item.</summary>
+	public const string upgrade_sugar_cookie = "upgrade_sugar_cookie";
 	/// <summary>Hex-Sealed Knuckles. Item.</summary>
 	public const string upgrade_superacolytes_glove = "upgrade_superacolytes_glove";
 	/// <summary>Stamina Mastery. Item.</summary>
@@ -508,6 +628,8 @@ public static class ItemNames {
 	/// <summary>Titanic Magazine. Item.</summary>
 	public const string upgrade_titan_round = "upgrade_titan_round";
 	/// <summary>Item.</summary>
+	public const string upgrade_to_all_a_good_night = "upgrade_to_all_a_good_night";
+	/// <summary>Item.</summary>
 	public const string upgrade_toughness_3 = "upgrade_toughness_3";
 	/// <summary>Toxic Bullets. Item.</summary>
 	public const string upgrade_toxic_bullets = "upgrade_toxic_bullets";
@@ -515,6 +637,10 @@ public static class ItemNames {
 	public const string upgrade_transcendent_cooldown = "upgrade_transcendent_cooldown";
 	/// <summary>Trophy Collector. Item.</summary>
 	public const string upgrade_trophy_collector = "upgrade_trophy_collector";
+	/// <summary>Item.</summary>
+	public const string upgrade_two_turtle_doves = "upgrade_two_turtle_doves";
+	/// <summary>Item.</summary>
+	public const string upgrade_ugly_sweater = "upgrade_ugly_sweater";
 	/// <summary>Lightning Scroll. Item.</summary>
 	public const string upgrade_ultimate_burst = "upgrade_ultimate_burst";
 	/// <summary>Unstable Concoction. Item.</summary>
@@ -527,6 +653,8 @@ public static class ItemNames {
 	public const string upgrade_veil_walker = "upgrade_veil_walker";
 	/// <summary>Reactive Barrier. Item.</summary>
 	public const string upgrade_vex_barrier = "upgrade_vex_barrier";
+	/// <summary>Item.</summary>
+	public const string upgrade_warm_mittens = "upgrade_warm_mittens";
 	/// <summary>Warp Stone. Item.</summary>
 	public const string upgrade_warp_stone = "upgrade_warp_stone";
 	/// <summary>Stalker. Item.</summary>
@@ -545,8 +673,18 @@ public static class ItemNames {
 	public const string upgrade_weapon_shielding = "upgrade_weapon_shielding";
 	/// <summary>Weighted Shots. Item.</summary>
 	public const string upgrade_weighted_shots = "upgrade_weighted_shots";
+	/// <summary>Item.</summary>
+	public const string upgrade_white_elephant = "upgrade_white_elephant";
+	/// <summary>Item.</summary>
+	public const string upgrade_white_elephant_gift = "upgrade_white_elephant_gift";
+	/// <summary>Item.</summary>
+	public const string upgrade_wind_up_toy = "upgrade_wind_up_toy";
+	/// <summary>Item.</summary>
+	public const string upgrade_wish_you_were_here = "upgrade_wish_you_were_here";
 	/// <summary>Rusted Barrel. Item.</summary>
 	public const string upgrade_withering_whip = "upgrade_withering_whip";
+	/// <summary>Item.</summary>
+	public const string upgrade_yule_log = "upgrade_yule_log";
 	/// <summary>Item.</summary>
 	public const string weapon_upgrade_base = "weapon_upgrade_base";
 	/// <summary>Item.</summary>

@@ -34,6 +34,10 @@ public static partial class Schema {
 		/// <summary><c>CEntityIOOutput</c>.</summary>
 		public CEntityIOOutput m_OnStartTouchAll => Embedded<CEntityIOOutput>(__m_OnStartTouchAll);
 
+		private static readonly SchemaField __m_eAltHideoutAction = new("CCitadelHideoutInteractableProp", "m_eAltHideoutAction");
+		/// <summary><c>EHideoutButtonAction</c>. Networked: a write is sent to clients.</summary>
+		public EHideoutButtonAction m_eAltHideoutAction { get => Get<EHideoutButtonAction>(__m_eAltHideoutAction); set => Set(__m_eAltHideoutAction, value); }
+
 		private static readonly SchemaField __m_eHideoutAction = new("CCitadelHideoutInteractableProp", "m_eHideoutAction");
 		/// <summary><c>EHideoutButtonAction</c>. Networked: a write is sent to clients.</summary>
 		public EHideoutButtonAction m_eHideoutAction { get => Get<EHideoutButtonAction>(__m_eHideoutAction); set => Set(__m_eHideoutAction, value); }
@@ -45,6 +49,18 @@ public static partial class Schema {
 		private static readonly SchemaField __m_flInteractDistance = new("CCitadelHideoutInteractableProp", "m_flInteractDistance");
 		/// <summary><c>float32</c>. Networked: a write is sent to clients.</summary>
 		public float m_flInteractDistance { get => Get<float>(__m_flInteractDistance); set => Set(__m_flInteractDistance, value); }
+
+		private static readonly SchemaField __m_strAltInteractLocString = new("CCitadelHideoutInteractableProp", "m_strAltInteractLocString");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strAltInteractLocString => GetString(__m_strAltInteractLocString);
+
+		private static readonly SchemaField __m_strInspectDescription = new("CCitadelHideoutInteractableProp", "m_strInspectDescription");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strInspectDescription => GetString(__m_strInspectDescription);
+
+		private static readonly SchemaField __m_strInspectTitle = new("CCitadelHideoutInteractableProp", "m_strInspectTitle");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strInspectTitle => GetString(__m_strInspectTitle);
 
 		private static readonly SchemaField __m_strInteractLocString = new("CCitadelHideoutInteractableProp", "m_strInteractLocString");
 		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>

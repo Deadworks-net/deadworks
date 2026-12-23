@@ -52,6 +52,10 @@ public static partial class Schema {
 		EItemDraftRerollUsed = 40,
 		EItemEnhacementUsed = 41,
 		EStreetBrawlRoundReset = 42,
-		ECurrencySourceCount = 43,
+		EItemScroogesLedger = 43,
+		EItemCharityKettle = 44,
+		EItemSixGeeseALaying = 45,
+		EItemNaughtyList = 46,
+		ECurrencySourceCount = 47,
 	}
 }

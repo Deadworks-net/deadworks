@@ -153,6 +153,22 @@ public static partial class Schema {
 		/// <summary><c>TeleporterParams_t</c>.</summary>
 		public TeleporterParams_t m_TeleporterParams => Embedded<TeleporterParams_t>(__m_TeleporterParams);
 
+		private static readonly SchemaField __m_eChristmasBrokerPickAnnouncementMinTier = new("CitadelGenericData_t", "m_eChristmasBrokerPickAnnouncementMinTier");
+		/// <summary><c>EModTier_t</c>.</summary>
+		public EModTier_t m_eChristmasBrokerPickAnnouncementMinTier { get => Get<EModTier_t>(__m_eChristmasBrokerPickAnnouncementMinTier); set => Set(__m_eChristmasBrokerPickAnnouncementMinTier, value); }
+
+		private static readonly SchemaField __m_flChristmasBrokerShoppingProtectionDelay = new("CitadelGenericData_t", "m_flChristmasBrokerShoppingProtectionDelay");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerShoppingProtectionDelay { get => Get<float>(__m_flChristmasBrokerShoppingProtectionDelay); set => Set(__m_flChristmasBrokerShoppingProtectionDelay, value); }
+
+		private static readonly SchemaField __m_flChristmasBrokerShoppingProtectionTime = new("CitadelGenericData_t", "m_flChristmasBrokerShoppingProtectionTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerShoppingProtectionTime { get => Get<float>(__m_flChristmasBrokerShoppingProtectionTime); set => Set(__m_flChristmasBrokerShoppingProtectionTime, value); }
+
+		private static readonly SchemaField __m_flChristmasBrokerStockMinutesPerTier = new("CitadelGenericData_t", "m_flChristmasBrokerStockMinutesPerTier");
+		/// <summary><c>float32[6]</c>. Match time (minutes) when each tier of Christmas Broker items gets stocked, by EModTier_t. Only tiers 1-4 are used, times must be ascending.</summary>
+		public SchemaValueList<float> m_flChristmasBrokerStockMinutesPerTier => new(this, __m_flChristmasBrokerStockMinutesPerTier, 6);
+
 		private static readonly SchemaField __m_flHeroKillGoldShareFrac = new("CitadelGenericData_t", "m_flHeroKillGoldShareFrac");
 		/// <summary><c>float32[6]</c>.</summary>
 		public SchemaValueList<float> m_flHeroKillGoldShareFrac => new(this, __m_flHeroKillGoldShareFrac, 6);
@@ -201,6 +217,22 @@ public static partial class Schema {
 		/// <summary><c>CUtlOrderedMap&lt;EStatsType, CUtlString&gt;</c>. No typed mapping yet: read it through its address.</summary>
 		public RawField m_mapStatTypeImages => Raw(__m_mapStatTypeImages, "CUtlOrderedMap<EStatsType, CUtlString>");
 
+		private static readonly SchemaField __m_nActiveItemSlotCount = new("CitadelGenericData_t", "m_nActiveItemSlotCount");
+		/// <summary><c>int32</c>.</summary>
+		public int m_nActiveItemSlotCount { get => Get<int>(__m_nActiveItemSlotCount); set => Set(__m_nActiveItemSlotCount, value); }
+
+		private static readonly SchemaField __m_nChristmasBrokerActiveItemSlotCount = new("CitadelGenericData_t", "m_nChristmasBrokerActiveItemSlotCount");
+		/// <summary><c>int32</c>.</summary>
+		public int m_nChristmasBrokerActiveItemSlotCount { get => Get<int>(__m_nChristmasBrokerActiveItemSlotCount); set => Set(__m_nChristmasBrokerActiveItemSlotCount, value); }
+
+		private static readonly SchemaField __m_nChristmasBrokerItemPricePerTier = new("CitadelGenericData_t", "m_nChristmasBrokerItemPricePerTier");
+		/// <summary><c>int32[6]</c>. Soul cost of a Christmas Broker item per tier, by EModTier_t.</summary>
+		public SchemaValueList<int> m_nChristmasBrokerItemPricePerTier => new(this, __m_nChristmasBrokerItemPricePerTier, 6);
+
+		private static readonly SchemaField __m_nChristmasBrokerItemSlotCount = new("CitadelGenericData_t", "m_nChristmasBrokerItemSlotCount");
+		/// <summary><c>int32</c>.</summary>
+		public int m_nChristmasBrokerItemSlotCount { get => Get<int>(__m_nChristmasBrokerItemSlotCount); set => Set(__m_nChristmasBrokerItemSlotCount, value); }
+
 		private static readonly SchemaField __m_nItemCorruptionPricePerTier = new("CitadelGenericData_t", "m_nItemCorruptionPricePerTier");
 		/// <summary><c>int32[6]</c>. Souls charged to corrupt an owned item of each tier. Items can override this with m_nSoulCostOverride.</summary>
 		public SchemaValueList<int> m_nItemCorruptionPricePerTier => new(this, __m_nItemCorruptionPricePerTier, 6);
@@ -216,6 +248,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_vecArmorGroups = new("CitadelGenericData_t", "m_vecArmorGroups");
 		/// <summary><c>CUtlVector&lt;ShopGroups_t&gt;</c>.</summary>
 		public SchemaObjectList<ShopGroups_t> m_vecArmorGroups => new(this, __m_vecArmorGroups, ListStorage.Vector);
+
+		private static readonly SchemaField __m_vecChristmasBrokerSetOffers = new("CitadelGenericData_t", "m_vecChristmasBrokerSetOffers");
+		/// <summary><c>CUtlVector&lt;ChristmasBrokerSetOffer_t&gt;</c>.</summary>
+		public SchemaObjectList<ChristmasBrokerSetOffer_t> m_vecChristmasBrokerSetOffers => new(this, __m_vecChristmasBrokerSetOffers, ListStorage.Vector);
 
 		private static readonly SchemaField __m_vecCorruptedPenaltyDefs = new("CitadelGenericData_t", "m_vecCorruptedPenaltyDefs");
 		/// <summary><c>CUtlVector&lt;CorruptedPenaltyDef_t&gt;</c>. Downsides rolled onto every corruptible item at match start. The networked id is the index into this list, so only ever append.</summary>

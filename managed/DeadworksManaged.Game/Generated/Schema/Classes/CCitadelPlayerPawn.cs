@@ -46,8 +46,8 @@ public static partial class Schema {
 		public Vector3 m_angLockedEyeAngles { get => Get<Vector3>(__m_angLockedEyeAngles); set => Set(__m_angLockedEyeAngles, value); }
 
 		private static readonly SchemaField __m_arrGoldSources = new("CCitadelPlayerPawn", "m_arrGoldSources");
-		/// <summary><c>int32[43]</c>.</summary>
-		public SchemaValueList<int> m_arrGoldSources => new(this, __m_arrGoldSources, 43);
+		/// <summary><c>int32[47]</c>.</summary>
+		public SchemaValueList<int> m_arrGoldSources => new(this, __m_arrGoldSources, 47);
 
 		private static readonly SchemaField __m_arrPreventAbilityLearning = new("CCitadelPlayerPawn", "m_arrPreventAbilityLearning");
 		/// <summary><c>bool[4]</c>. Networked: a write is sent to clients.</summary>

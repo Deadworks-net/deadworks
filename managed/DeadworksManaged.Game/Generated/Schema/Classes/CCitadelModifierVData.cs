@@ -101,6 +101,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bReverseHudProgressBar { get => Get<bool>(__m_bReverseHudProgressBar); set => Set(__m_bReverseHudProgressBar, value); }
 
+		private static readonly SchemaField __m_bShowProhibitedSymbol = new("CCitadelModifierVData", "m_bShowProhibitedSymbol");
+		/// <summary><c>bool</c>. When set, show a Red Circle and Slash over the Icon.</summary>
+		public bool m_bShowProhibitedSymbol { get => Get<bool>(__m_bShowProhibitedSymbol); set => Set(__m_bShowProhibitedSymbol, value); }
+
 		private static readonly SchemaField __m_bSuppressBarrierRefreshSound = new("CCitadelModifierVData", "m_bSuppressBarrierRefreshSound");
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bSuppressBarrierRefreshSound { get => Get<bool>(__m_bSuppressBarrierRefreshSound); set => Set(__m_bSuppressBarrierRefreshSound, value); }
