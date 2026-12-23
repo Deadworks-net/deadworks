@@ -467,6 +467,9 @@
 		"CCitadelBaseAbility::AddCharges": 291,
 		"CCitadelBaseAbility::GetMaxCharges": 319,
 		"CAI_Navigator::StopMoving": 13,
-		"CAI_BaseNPC::VetoSchedule": 430
+		"CAI_BaseNPC::VetoSchedule": 430,
+		// AnimGraph2 control parameter nodes (CNmControlParameter*Node): GetValueInternal(node, context, out), the
+		// second-to-last virtual, before SetValueInternal. A parameter override replaces it.
+		"CNmValueNode::GetValueInternal": 9
 	}
 }

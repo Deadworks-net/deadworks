@@ -233,6 +233,16 @@ struct NativeCallbacks {
     int32_t(__cdecl *BotGetLane)(void *pawn);
     void *(__cdecl *BotGetDifficulty)(void *pawn);
     void *(__cdecl *NpcCreateTrooper)(const float *origin, const float *angles, int32_t team, int32_t type, int32_t variant, uint8_t snapToGround);
+    // AnimGraph2 — see NativeAnimGraph.cpp. Everything but GetInstance takes the instance it returns.
+    void *(__cdecl *AnimGraphGetInstance)(void *entity);
+    void *(__cdecl *AnimGraphGetDefinition)(void *instance);
+    const char *(__cdecl *AnimGraphGetVariation)(void *instance);
+    int32_t(__cdecl *AnimGraphGetParameters)(void *instance, const char **names, uint8_t *types, int32_t max);
+    uint8_t(__cdecl *AnimGraphGetValue)(void *instance, int32_t index, void *out);
+    uint8_t(__cdecl *AnimGraphSetOverride)(void *instance, int32_t index, const void *value);
+    uint8_t(__cdecl *AnimGraphClearOverride)(void *instance, int32_t index);
+    void(__cdecl *AnimGraphForget)(void *instance);
+    int32_t(__cdecl *AnimGraphGetKnownValues)(void *instance, int32_t index, const char **out, int32_t max);
 };
 
 void PopulateNativeCallbacks(NativeCallbacks &callbacks);

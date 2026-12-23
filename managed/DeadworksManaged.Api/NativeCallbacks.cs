@@ -186,4 +186,13 @@ internal struct NativeCallbacks
 	public nint BotGetLane;
 	public nint BotGetDifficulty;
 	public nint NpcCreateTrooper;
+	public nint AnimGraphGetInstance;
+	public nint AnimGraphGetDefinition;
+	public nint AnimGraphGetVariation;
+	public nint AnimGraphGetParameters;
+	public nint AnimGraphGetValue;
+	public nint AnimGraphSetOverride;
+	public nint AnimGraphClearOverride;
+	public nint AnimGraphForget;
+	public nint AnimGraphGetKnownValues;
 }

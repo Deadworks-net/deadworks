@@ -7,6 +7,7 @@
 #include "NativeBot.hpp"
 #include "NativeNav.hpp"
 #include "NativeNpc.hpp"
+#include "NativeAnimGraph.hpp"
 #include "Deadworks.hpp"
 
 #include "Hooks/CCitadelPlayerPawn.hpp"
@@ -1287,6 +1288,7 @@ void deadworks::ResolveNativeStatics() {
     ResolveNpcStatics();
     ResolveNavStatics();
     ResolveBotStatics();
+    ResolveAnimGraphStatics();
 
     g_pSetMoveType = reinterpret_cast<SetMoveTypeFn>(
         MemoryDataLoader::Get().GetOffset("CBaseEntity::SetMoveType").value());
@@ -1400,6 +1402,7 @@ void deadworks::PopulateNativeCallbacks(NativeCallbacks &callbacks) {
     PopulateNpcNatives(callbacks);
     PopulateNavNatives(callbacks);
     PopulateBotNatives(callbacks);
+    PopulateAnimGraphNatives(callbacks);
 
     // Server command execution
     callbacks.ExecuteServerCommand = &NativeExecuteServerCommand;
