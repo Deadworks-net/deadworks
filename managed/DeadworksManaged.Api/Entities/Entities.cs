@@ -19,7 +19,7 @@ public static class Entities {
 		}
 	}
 
-	/// <summary>All entities whose native DLL class matches <typeparamref name="T"/>.</summary>
+	/// <summary>All entities whose native DLL class is <typeparamref name="T"/>'s or derives from it.</summary>
 	public static IEnumerable<T> ByClass<T>() where T : CBaseEntity {
 		var list = new List<T>();
 		for (int i = 0; i < MaxTotalEntities; i++) {
@@ -63,7 +63,7 @@ public static class Entities {
 			var result = (nint)NativeInterop.FindEntityByName(null, ptr);
 			if (result == 0) return null;
 			var entity = new CBaseEntity(result);
-			return NativeEntityFactory.IsMatch<T>(entity.Classname) ? NativeEntityFactory.Create<T>(result) : null;
+			return entity.Is<T>() ? NativeEntityFactory.Create<T>(result) : null;
 		}
 	}
 
@@ -87,7 +87,7 @@ public static class Entities {
 			void* cursor = null;
 			while ((cursor = NativeInterop.FindEntityByName(cursor, ptr)) != null) {
 				var entity = new CBaseEntity((nint)cursor);
-				if (NativeEntityFactory.IsMatch<T>(entity.Classname))
+				if (entity.Is<T>())
 					list.Add(NativeEntityFactory.Create<T>((nint)cursor));
 			}
 		}

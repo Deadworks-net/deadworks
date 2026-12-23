@@ -110,7 +110,7 @@ public unsafe class CBaseEntity : NativeEntity, IEquatable<CBaseEntity> {
 		var ptr = (nint)NativeInterop.GetEntityFromHandle(handle);
 		if (ptr == 0) return null;
 		var entity = new CBaseEntity(handle);
-		return NativeEntityFactory.IsMatch<T>(entity.Classname) ? NativeEntityFactory.Create<T>(ptr) : null;
+		return entity.Is<T>() ? NativeEntityFactory.Create<T>(ptr) : null;
 	}
 
 	/// <summary>Gets a typed entity by index. Returns null if invalid or native class doesn't match T.</summary>
@@ -118,7 +118,7 @@ public unsafe class CBaseEntity : NativeEntity, IEquatable<CBaseEntity> {
 		var ptr = (nint)NativeInterop.GetEntityByIndex(index);
 		if (ptr == 0) return null;
 		var entity = new CBaseEntity(ptr);
-		return NativeEntityFactory.IsMatch<T>(entity.Classname) ? NativeEntityFactory.Create<T>(ptr) : null;
+		return entity.Is<T>() ? NativeEntityFactory.Create<T>(ptr) : null;
 	}
 
 	/// <summary>The designer/map name (e.g. "npc_boss_tier3", "player").</summary>
@@ -150,12 +150,12 @@ public unsafe class CBaseEntity : NativeEntity, IEquatable<CBaseEntity> {
 		}
 	}
 
-	/// <summary>Check if this entity's native type matches T's class name.</summary>
+	/// <summary>Check if this entity's native class is T's native class or derives from it.</summary>
 	public bool Is<T>() where T : CBaseEntity {
-		return NativeEntityFactory.IsMatch<T>(Classname);
+		return NativeEntityFactory.IsMatch<T>(Handle, Classname);
 	}
 
-	/// <summary>Cast this entity to T if the native type matches, otherwise null.</summary>
+	/// <summary>Cast this entity to T if its native class is T's or derives from it, otherwise null.</summary>
 	public T? As<T>() where T : CBaseEntity {
 		return Is<T>() ? NativeEntityFactory.Create<T>(Handle) : null;
 	}

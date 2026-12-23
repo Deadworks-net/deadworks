@@ -24,6 +24,7 @@ internal sealed unsafe class FakeGame : IDisposable {
 	private readonly Dictionary<uint, nint> _entities = new();
 	private readonly Dictionary<nint, (nint ClassName, nint DesignerName)> _names = new();
 	private readonly Dictionary<string, nint> _strings = new();
+	private readonly HashSet<(string Class, string Base)> _bases = new();
 	private readonly List<nint> _allocations = [];
 
 	/// <summary>Every state-change notification, as (object, field offset, chain offset).</summary>
@@ -60,6 +61,9 @@ internal sealed unsafe class FakeGame : IDisposable {
 	}
 
 	public FakeGame Chain(string className, short offset) { _chains[className] = offset; return this; }
+
+	/// <summary>Declares that <paramref name="className"/> derives from <paramref name="baseClassName"/>.</summary>
+	public FakeGame Derives(string className, string baseClassName) { _bases.Add((className, baseClassName)); return this; }
 
 	public FakeGame Size(string className, int size, int alignment = 8) {
 		_sizes[className] = size;
@@ -122,10 +126,12 @@ internal sealed unsafe class FakeGame : IDisposable {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static byte* GetEntityDesignerName(void* entity) => (byte*)_current!._names[(nint)entity].DesignerName;
 
-	// The fake has no class hierarchy: a class "derives" from a name it starts with.
+	// The fake has no class hierarchy: a class "derives" from a name it starts with, or from a base a test declares.
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static byte EntityDerivesFrom(void* entity, byte* baseClassName)
-		=> (byte)(Read((byte*)_current!._names[(nint)entity].ClassName).StartsWith(Read(baseClassName)) ? 1 : 0);
+	private static byte EntityDerivesFrom(void* entity, byte* baseClassName) {
+		string cls = Read((byte*)_current!._names[(nint)entity].ClassName), baseName = Read(baseClassName);
+		return (byte)(cls.StartsWith(baseName) || _current._bases.Contains((cls, baseName)) ? 1 : 0);
+	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static int GetUtlVectorSize(void* vector) => *(int*)vector;

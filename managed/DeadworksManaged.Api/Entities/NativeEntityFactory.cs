@@ -1,8 +1,9 @@
+using System.Text;
+
 namespace DeadworksManaged.Api;
 
 internal static class NativeEntityFactory {
 	private static readonly Dictionary<Type, Func<nint, CBaseEntity>> _constructors = new();
-	private static readonly Dictionary<Type, HashSet<string>> _classNames = new();
 
 	public static T Create<T>(nint handle) where T : CBaseEntity {
 		if (!_constructors.TryGetValue(typeof(T), out var ctor)) {
@@ -16,39 +17,40 @@ internal static class NativeEntityFactory {
 		return (T)ctor(handle);
 	}
 
-	public static bool IsMatch<T>(string dllClassName) where T : CBaseEntity {
+	/// <summary>
+	/// True if <paramref name="entity"/>, whose DLL class is <paramref name="dllClassName"/>, is a T: its class is one
+	/// of T's native classes or derives from one in the server schema (CCitadel_Ability_SleepDagger is a CCitadelBaseAbility).
+	/// </summary>
+	public static unsafe bool IsMatch<T>(nint entity, string dllClassName) where T : CBaseEntity {
 		if (string.IsNullOrEmpty(dllClassName))
 			return false;
 
-		if (!_classNames.TryGetValue(typeof(T), out var names)) {
-			names = BuildClassNames(typeof(T));
-			_classNames[typeof(T)] = names;
+		// Whether a class derives from another depends only on the class, so each class is asked about once per T.
+		var matches = Matches<T>.ByClass;
+		if (matches.TryGetValue(dllClassName, out bool match))
+			return match;
+
+		var utf8Names = Matches<T>.Utf8Names;
+		match = Array.IndexOf(Matches<T>.Names, dllClassName) >= 0;
+		for (int i = 0; !match && i < utf8Names.Length; i++) {
+			fixed (byte* p = utf8Names[i])
+				match = NativeInterop.EntityDerivesFrom((void*)entity, p) != 0;
 		}
-		return names.Contains(dllClassName);
+		matches[dllClassName] = match;
+		return match;
 	}
 
-	private static HashSet<string> BuildClassNames(Type type) {
-		var names = new HashSet<string>(StringComparer.Ordinal);
+	private static class Matches<T> where T : CBaseEntity {
+		public static readonly string[] Names = NativeClassNames(typeof(T));
+		public static readonly byte[][] Utf8Names = Names.Select(n => Encoding.UTF8.GetBytes(n + '\0')).ToArray();
+		public static readonly Dictionary<string, bool> ByClass = new(StringComparer.Ordinal);
+	}
 
-		// Add from [NativeClass] attribute on T
+	// From the [NativeClass] attribute on the type, or the C# class name itself.
+	private static string[] NativeClassNames(Type type) {
 		var attr = type.GetCustomAttributes(typeof(NativeClassAttribute), false);
-		if (attr.Length > 0) {
-			foreach (var a in attr)
-				foreach (var n in ((NativeClassAttribute)a).ClassNames)
-					names.Add(n);
-		} else {
-			// Default: use the C# class name itself
-			names.Add(type.Name);
-		}
-
-		// Also accept any subclass that has been loaded
-		foreach (var kvp in _classNames) {
-			if (type.IsAssignableFrom(kvp.Key) && kvp.Key != type) {
-				foreach (var n in kvp.Value)
-					names.Add(n);
-			}
-		}
-
-		return names;
+		return attr.Length > 0
+			? attr.SelectMany(a => ((NativeClassAttribute)a).ClassNames).Distinct().ToArray()
+			: [type.Name];
 	}
 }
