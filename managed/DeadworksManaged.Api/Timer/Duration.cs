@@ -19,5 +19,7 @@ public readonly record struct Duration
     internal static Duration FromMilliseconds(long ms) => new(ms, DurationKind.RealTime);
     internal static Duration FromSeconds(double seconds) => new((long)(seconds * 1000), DurationKind.RealTime);
 
+    internal float ToGameSeconds() => Kind == DurationKind.Ticks ? Value * GlobalVars.IntervalPerTick : Value / 1000f;
+
     public static implicit operator Duration(TimeSpan timeSpan) => FromMilliseconds((long)timeSpan.TotalMilliseconds);
 }

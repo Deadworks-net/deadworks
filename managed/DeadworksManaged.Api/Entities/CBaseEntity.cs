@@ -233,6 +233,25 @@ public unsafe class CBaseEntity : NativeEntity, IEquatable<CBaseEntity> {
 	}
 
 	/// <summary>
+	/// Adds a modifier that ends after <paramref name="duration"/>.
+	/// </summary>
+	/// <param name="name">VData name of the modifier.</param>
+	/// <param name="duration">How long it lasts. Must be longer than zero.</param>
+	/// <param name="abilityValues">Ability property values to override, by property name.</param>
+	/// <returns>The new modifier, or null if the game refused it.</returns>
+	/// <example><code>pawn.AddModifier("modifier_citadel_knockdown", 3.Seconds());</code></example>
+	public CBaseModifier? AddModifier(string name, Duration duration, Dictionary<string, float>? abilityValues = null,
+		CBaseEntity? caster = null, CBaseEntity? ability = null, int team = 0) {
+		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(duration.Value, nameof(duration));
+
+		using var kv = new KeyValues3();
+		kv.SetFloat("duration", duration.ToGameSeconds());
+		return abilityValues != null
+			? AddModifier(name, abilityValues, kv, caster, ability, team)
+			: AddModifier(name, kv, caster, ability, team);
+	}
+
+	/// <summary>
 	/// Adds a modifier with per-instance ability property value overrides.
 	/// Use this to apply modifiers without a real ability, or to override the default
 	/// values from the ability's property map. Property names match the VData's
