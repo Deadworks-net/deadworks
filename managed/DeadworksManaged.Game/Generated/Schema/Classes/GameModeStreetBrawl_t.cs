@@ -21,6 +21,10 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_flBuyTimeGracePeriod { get => Get<float>(__m_flBuyTimeGracePeriod); set => Set(__m_flBuyTimeGracePeriod, value); }
 
+		private static readonly SchemaField __m_flChristmasBrokerExtraBuyTime = new("GameModeStreetBrawl_t", "m_flChristmasBrokerExtraBuyTime");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerExtraBuyTime { get => Get<float>(__m_flChristmasBrokerExtraBuyTime); set => Set(__m_flChristmasBrokerExtraBuyTime, value); }
+
 		private static readonly SchemaField __m_flComebackWeightScale_Trailing_1 = new("GameModeStreetBrawl_t", "m_flComebackWeightScale_Trailing_1");
 		/// <summary><c>float32</c>. When a players' team is in comeback state, apply this weighting scale to their "Good" bucket of items.</summary>
 		public float m_flComebackWeightScale_Trailing_1 { get => Get<float>(__m_flComebackWeightScale_Trailing_1); set => Set(__m_flComebackWeightScale_Trailing_1, value); }
