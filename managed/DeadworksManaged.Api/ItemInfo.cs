@@ -1,7 +1,7 @@
 namespace DeadworksManaged.Api;
 
 /// <summary>
-/// Lookups against item definitions by internal name (e.g. <c>"upgrade_echo_shard"</c>).
+/// Lookups against item definitions by internal name (e.g. <c>"upgrade_ability_power_shard"</c>).
 /// These read the item's VData, so they work before the item has ever been granted.
 /// </summary>
 public static unsafe class ItemInfo {

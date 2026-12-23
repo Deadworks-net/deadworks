@@ -268,7 +268,7 @@ public sealed unsafe class CCitadelPlayerPawn : CBasePlayerPawn {
 	/// <see cref="TryAddItem(string, EAbilitySlot, out CCitadelBaseAbility, bool, bool)"/> when you
 	/// need to know <em>why</em> it failed.
 	/// </para>
-	/// <param name="itemName">Internal item name, e.g. "upgrade_echo_shard".</param>
+	/// <param name="itemName">Internal item name, e.g. "upgrade_ability_power_shard".</param>
 	/// <param name="imbueSlot">
 	/// Ability to imbue into. The four imbuable slots are <see cref="EAbilitySlot.Signature1"/>
 	/// through <see cref="EAbilitySlot.Signature4"/> (indices 0-3).
