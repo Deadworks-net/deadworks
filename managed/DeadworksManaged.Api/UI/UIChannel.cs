@@ -826,6 +826,9 @@ internal static class UIChannel {
 		if (state == AddonState.Unknown) return;
 
 		var s = _slots[slot];
+		// Addons report on a panel the server sent this player. Any other id is the client's invention, and
+		// keeping it would let one player grow this until they leave.
+		if (!s.Panels.ContainsKey(panelId)) return;
 		s.Addons.TryGetValue(panelId, out var prev);
 		if (prev == state) return;
 		s.Addons[panelId] = state;

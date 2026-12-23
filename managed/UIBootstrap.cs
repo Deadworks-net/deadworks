@@ -64,6 +64,6 @@ internal static class UIBootstrap
             return;
         }
 
-        UI.Panel(panelId).TryDispatch(new UIEvent(ctx.Controller, panelId, eventName, args));
+        UI.DispatchFromClient(ctx.Controller, panelId, eventName, args);
     }
 }

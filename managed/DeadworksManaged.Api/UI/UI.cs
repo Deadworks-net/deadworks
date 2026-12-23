@@ -39,6 +39,16 @@ public static class UI {
 		return p;
 	}
 
+	/// <summary>The panel with this id, or null. Unlike <see cref="Panel"/>, it never creates one.</summary>
+	internal static UIPanel? Find(string id) => _panels.GetValueOrDefault(id);
+
+	/// <summary>
+	/// An event a client sent for <paramref name="panelId"/>. A client can name any id, and a panel kept for each
+	/// would grow until the server stops, so this only looks the panel up: one no plugin made has no handlers anyway.
+	/// </summary>
+	internal static void DispatchFromClient(CCitadelPlayerController caller, string panelId, string eventName, string[] args)
+		=> Find(panelId)?.TryDispatch(new UIEvent(caller, panelId, eventName, args));
+
 	/// <summary>Per-recipient subtitle send rate, in frames/s. Defaults to 24.</summary>
 	public static int RatePerSecond {
 		get => UIChannel.RatePerSecond;
