@@ -6,6 +6,9 @@ namespace DeadworksManaged.Api;
 
 /// <summary>Typed accessor for the variant value carried by an entity I/O input or output hook.</summary>
 /// <remarks>
+/// A value sent with <see cref="CBaseEntity.AcceptInput"/> is always text. The number, boolean, vector and color
+/// accessors parse it, so <c>"7"</c> reads as 7 and <c>"1 2 3"</c> as a vector.
+/// <para/>
 /// Holds a pointer to the native <c>variant_t</c> for the duration of the hook callback.
 /// Do not retain an <see cref="EntityIOValue"/> past the callback's return — the native pointer becomes invalid.
 /// If you need to retain the value, call the typed accessor (e.g. <see cref="AsString"/>) immediately and store the result.
@@ -30,19 +33,19 @@ public readonly unsafe struct EntityIOValue {
 		return p == null ? "" : Marshal.PtrToStringUTF8((nint)p) ?? "";
 	}
 
-	/// <summary>Converts the variant to a 32-bit signed integer. Returns 0 if the conversion is not supported.</summary>
+	/// <summary>Converts the variant to a 32-bit signed integer. Returns 0 if it isn't a number.</summary>
 	public int AsInt() => (int)AsInt64();
 
-	/// <summary>Converts the variant to a 64-bit signed integer. Returns 0 if the conversion is not supported.</summary>
+	/// <summary>Converts the variant to a 64-bit signed integer. Returns 0 if it isn't a number.</summary>
 	public long AsInt64() => _ptr == 0 ? 0 : NativeInterop.VariantToInt64((void*)_ptr);
 
 	/// <summary>Converts the variant to a 32-bit unsigned integer.</summary>
 	public uint AsUInt() => (uint)AsInt64();
 
-	/// <summary>Converts the variant to a 32-bit float. Returns 0 if the conversion is not supported.</summary>
+	/// <summary>Converts the variant to a 32-bit float. Returns 0 if it isn't a number.</summary>
 	public float AsFloat() => (float)AsDouble();
 
-	/// <summary>Converts the variant to a 64-bit float. Returns 0 if the conversion is not supported.</summary>
+	/// <summary>Converts the variant to a 64-bit float. Returns 0 if it isn't a number.</summary>
 	public double AsDouble() => _ptr == 0 ? 0.0 : NativeInterop.VariantToFloat64((void*)_ptr);
 
 	/// <summary>Converts the variant to a boolean.</summary>

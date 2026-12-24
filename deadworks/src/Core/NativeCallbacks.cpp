@@ -1201,8 +1201,20 @@ static const char *__cdecl NativeVariantToCString(const void *variantPtr) {
     return static_cast<const variant_t *>(variantPtr)->ToString();
 }
 
+// The text of a string variant, or nullptr for any other type. AcceptInput always sends text, and the
+// SDK's 64-bit, double and vector conversions don't parse it.
+static const char *VariantText(const variant_t *v) {
+    switch (v->FieldType()) {
+        case FIELD_CSTRING: return v->m_pszString ? v->m_pszString : "";
+        case FIELD_STRING: return v->m_stringt.ToCStr();
+        default: return nullptr;
+    }
+}
+
 static int64_t __cdecl NativeVariantToInt64(const void *variantPtr) {
     if (!variantPtr) return 0;
+    if (const char *text = VariantText(static_cast<const variant_t *>(variantPtr)))
+        return V_atoi64(text);
     int64_t out = 0;
     static_cast<const variant_t *>(variantPtr)->AssignTo(&out);
     return out;
@@ -1210,6 +1222,8 @@ static int64_t __cdecl NativeVariantToInt64(const void *variantPtr) {
 
 static double __cdecl NativeVariantToFloat64(const void *variantPtr) {
     if (!variantPtr) return 0.0;
+    if (const char *text = VariantText(static_cast<const variant_t *>(variantPtr)))
+        return V_atof(text);
     double out = 0.0;
     static_cast<const variant_t *>(variantPtr)->AssignTo(&out);
     return out;
@@ -1236,6 +1250,19 @@ static void __cdecl NativeVariantToVector(const void *variantPtr, float *outXYZW
     if (!variantPtr) return;
 
     const variant_t *v = static_cast<const variant_t *>(variantPtr);
+    if (const char *text = VariantText(v)) {
+        bool parsed = false;
+        Vector4D vec4(0, 0, 0, 0);
+        V_StringToVector4D(text, vec4, &parsed);
+        if (parsed) { outXYZW[0] = vec4.x; outXYZW[1] = vec4.y; outXYZW[2] = vec4.z; outXYZW[3] = vec4.w; return; }
+        Vector vec3(0, 0, 0);
+        V_StringToVector(text, vec3, &parsed);
+        if (parsed) { outXYZW[0] = vec3.x; outXYZW[1] = vec3.y; outXYZW[2] = vec3.z; return; }
+        Vector2D vec2(0, 0);
+        V_StringToVector2D(text, vec2, &parsed);
+        if (parsed) { outXYZW[0] = vec2.x; outXYZW[1] = vec2.y; }
+        return;
+    }
     switch (v->FieldType()) {
         case FIELD_VECTOR:
         case FIELD_QANGLE: {
