@@ -4,6 +4,7 @@
 
 #include "Hooks/CBaseEntity.hpp"
 #include "../Memory/MemoryDataLoader.hpp"
+#include "../SDK/CTakeDamageInfo.hpp"
 #include "../SDK/Schema/Schema.hpp"
 
 using namespace deadworks;
@@ -42,8 +43,41 @@ static void __cdecl NativeDestroyDamageInfo(void *info) {
     _aligned_free(info);
 }
 
+static constexpr uint64_t kDamageFlagAllowSuicide = 0x40000;
+
+// The game crashes on damage whose attacker is missing or gone, lethal or not. For the length of one call, such
+// damage counts as the victim's own, as CBaseEntity.Hurt does it. The caller's info is put back afterwards.
+class AttackerFallback {
+public:
+    AttackerFallback(CBaseEntity *victim, CTakeDamageInfo *info) : m_info(info) {
+        if (info->m_hAttacker.Get().Get())
+            return;
+        m_active = true;
+        m_attacker = info->m_hAttacker.Get();
+        m_allowedSuicide = info->m_nDamageFlags.Get() & kDamageFlagAllowSuicide;
+        info->m_hAttacker.Get() = victim;
+        info->m_nDamageFlags.Get() |= kDamageFlagAllowSuicide;
+    }
+    ~AttackerFallback() {
+        if (!m_active)
+            return;
+        m_info->m_hAttacker.Get() = m_attacker;
+        if (!m_allowedSuicide)
+            m_info->m_nDamageFlags.Get() &= ~kDamageFlagAllowSuicide;
+    }
+    AttackerFallback(const AttackerFallback &) = delete;
+    AttackerFallback &operator=(const AttackerFallback &) = delete;
+
+private:
+    CTakeDamageInfo *m_info;
+    CHandle<CBaseEntity> m_attacker;
+    bool m_active = false;
+    bool m_allowedSuicide = false;
+};
+
 static void __cdecl NativeTakeDamage(void *victim, void *info) {
     if (!victim || !info) return;
+    AttackerFallback fallback(static_cast<CBaseEntity *>(victim), static_cast<CTakeDamageInfo *>(info));
     // Direct TakeDamageOld route - skips the ApplyDamage wrapper (see NativeApplyDamage).
     hooks::g_CBaseEntity_TakeDamageOld.thiscall<void>(victim, info, nullptr);
 }
@@ -56,6 +90,7 @@ static void __cdecl NativeApplyDamage(void *victim, void *info) {
     // so plugin OnTakeDamage dispatch is preserved).
     static const auto target = MemoryDataLoader::Get().GetOffset("CBaseEntity::ApplyDamage");
     if (!target) return;
+    AttackerFallback fallback(static_cast<CBaseEntity *>(victim), static_cast<CTakeDamageInfo *>(info));
     reinterpret_cast<void (*)(void *, void *, void *)>(target.value())(victim, info, nullptr);
 }
 
