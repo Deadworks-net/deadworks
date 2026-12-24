@@ -74,10 +74,10 @@ public static class PawnExtensions {
 				return false;
 
 			if (respawnImmediately) {
-				// The game sets the respawn time while it processes the death, after Hurt returns, so clear it a tick later.
+				// The game is still processing the death when Hurt returns.
 				TimerResolver.RunNextTick(() => {
 					if (pawn.IsValid && !pawn.IsAlive)
-						pawn.RespawnTime = 0f;
+						pawn.ForceRespawn();
 				});
 			}
 			return true;
