@@ -58,7 +58,7 @@ public static unsafe partial class SchemaRegistry {
 			return _byClassName.GetValueOrDefault(name);
 		});
 
-		// A class the server never networks has no class name here; its designer name still tells.
+		// A class without a view of its own; its designer name may still tell.
 		if (factory == null) {
 			string designerName = Marshal.PtrToStringUTF8((nint)NativeInterop.GetEntityDesignerName(pointer)) ?? "";
 			_byDesignerName.TryGetValue(designerName, out factory);

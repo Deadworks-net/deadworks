@@ -155,17 +155,21 @@ static const char *__cdecl NativeGetEntityClassname(void *entity) {
     if (!entity)
         return "";
     auto *ent = static_cast<CBaseEntity *>(entity);
-    if (!ent->m_pEntity ||
-        !ent->m_pEntity->m_pClass ||
-        !ent->m_pEntity->m_pClass->m_pServerClass ||
-        !ent->m_pEntity->m_pClass->m_pServerClass->m_pDLLClassName) {
+    if (!ent->m_pEntity || !ent->m_pEntity->m_pClass)
         return "";
-    }
-    return ent->m_pEntity->m_pClass->m_pServerClass->m_pDLLClassName;
+
+    auto *entityClass = ent->m_pEntity->m_pClass;
+    if (entityClass->m_pServerClass && entityClass->m_pServerClass->m_pDLLClassName)
+        return entityClass->m_pServerClass->m_pDLLClassName;
+
+    // Classes such as CEnvBeam have no ServerClass of their own.
+    if (!entityClass->m_pClassInfo)
+        return "";
+    auto *binding = entityClass->GetSchemaBinding();
+    return binding && binding->m_pszName ? binding->m_pszName : "";
 }
 
-// Walks the schema base classes of the entity's DLL class name, so a server-only class (no
-// ServerClass, empty classname) never matches.
+// Walks the schema base classes of the entity's DLL class name.
 static uint8_t __cdecl NativeEntityDerivesFrom(void *entity, const char *baseClassName) {
     if (!entity || !baseClassName)
         return 0;
