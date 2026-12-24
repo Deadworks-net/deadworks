@@ -794,7 +794,14 @@ static void *__cdecl NativeCreateEntityKeyValues() {
 
 static void __cdecl NativeEKVSetString(void *ekv, const char *key, const char *value) {
     if (!ekv || !key) return;
-    static_cast<CEntityKeyValues *>(ekv)->SetString(CKV3MemberName::Make(key), value ? value : "");
+    auto *values = static_cast<CEntityKeyValues *>(ekv);
+    const auto name = CKV3MemberName::Make(key);
+    if (value && *value) {
+        values->SetString(name, value);
+    } else if (auto *kv = values->SetKeyValue(name)) {
+        // CEntityKeyValues::SetString crashes on "": its string table returns null for an empty string.
+        kv->SetString("");
+    }
 }
 
 static void __cdecl NativeEKVSetBool(void *ekv, const char *key, uint8_t value) {
