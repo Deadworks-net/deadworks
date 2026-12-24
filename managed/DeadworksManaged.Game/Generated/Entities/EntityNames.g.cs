@@ -2359,6 +2359,8 @@ public static class EntityNames {
 	public const string upgrade_grit = "upgrade_grit";
 	/// <summary><c>CCitadel_Item_GuardianWard</c>.</summary>
 	public const string upgrade_guardian_ward = "upgrade_guardian_ward";
+	/// <summary><c>CCitadel_Item_HandWarmers</c>.</summary>
+	public const string upgrade_hand_warmers = "upgrade_hand_warmers";
 	/// <summary><c>CItemHauntingScream</c>.</summary>
 	public const string upgrade_haunting_scream = "upgrade_haunting_scream";
 	/// <summary><c>CCitadel_WeaponUpgrade_HeadshotDamage</c>.</summary>

@@ -17,6 +17,10 @@ public static partial class Schema {
 		/// <summary><c>bool</c>.</summary>
 		public bool m_bAtTargetElevation { get => Get<bool>(__m_bAtTargetElevation); set => Set(__m_bAtTargetElevation, value); }
 
+		private static readonly SchemaField __m_flDisplacementScale = new("CCitadel_Modifier_GoatGoingUp", "m_flDisplacementScale");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flDisplacementScale { get => Get<float>(__m_flDisplacementScale); set => Set(__m_flDisplacementScale, value); }
+
 		private static readonly SchemaField __m_flTargetElevation = new("CCitadel_Modifier_GoatGoingUp", "m_flTargetElevation");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flTargetElevation { get => Get<float>(__m_flTargetElevation); set => Set(__m_flTargetElevation, value); }

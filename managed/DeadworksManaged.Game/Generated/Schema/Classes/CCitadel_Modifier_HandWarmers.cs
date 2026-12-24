@@ -12,13 +12,5 @@ public static partial class Schema {
 		internal CCitadel_Modifier_HandWarmers() { }
 		static CCitadel_Modifier_HandWarmers ISchemaClass<CCitadel_Modifier_HandWarmers>.New() => new();
 		static string ISchemaClass<CCitadel_Modifier_HandWarmers>.NativeName => "CCitadel_Modifier_HandWarmers";
-
-		private static readonly SchemaField __m_flLastWarmthUpdateTime = new("CCitadel_Modifier_HandWarmers", "m_flLastWarmthUpdateTime");
-		/// <summary><c>GameTime_t</c>.</summary>
-		public GameTime m_flLastWarmthUpdateTime { get => Get<GameTime>(__m_flLastWarmthUpdateTime); set => Set(__m_flLastWarmthUpdateTime, value); }
-
-		private static readonly SchemaField __m_flWarmth = new("CCitadel_Modifier_HandWarmers", "m_flWarmth");
-		/// <summary><c>float32</c>.</summary>
-		public float m_flWarmth { get => Get<float>(__m_flWarmth); set => Set(__m_flWarmth, value); }
 	}
 }

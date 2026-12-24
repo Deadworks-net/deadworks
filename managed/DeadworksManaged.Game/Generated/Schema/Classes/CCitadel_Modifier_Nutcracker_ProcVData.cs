@@ -17,6 +17,10 @@ public static partial class Schema {
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_CrackParticle => GetBufferString(__m_CrackParticle);
 
+		private static readonly SchemaField __m_flLingeringDamageGap = new("CCitadel_Modifier_Nutcracker_ProcVData", "m_flLingeringDamageGap");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flLingeringDamageGap { get => Get<float>(__m_flLingeringDamageGap); set => Set(__m_flLingeringDamageGap, value); }
+
 		private static readonly SchemaField __m_strCrackSound = new("CCitadel_Modifier_Nutcracker_ProcVData", "m_strCrackSound");
 		/// <summary><c>CSoundEventName</c>.</summary>
 		public string m_strCrackSound => GetBufferString(__m_strCrackSound);
