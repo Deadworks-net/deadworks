@@ -1,13 +1,14 @@
 #include "CBasePlayerController.hpp"
 
 #include <cstddef>
+#include <cstring>
 
 #include <iserver.h>
 #include <serversideclient.h>
 #include <interfaces/interfaces.h>
 
 #include "../Deadworks.hpp"
-#include "../../SDK/CBasePlayerController.hpp"
+#include "../../SDK/CCitadelPlayerController.hpp"
 
 namespace deadworks {
 namespace hooks {
@@ -28,22 +29,32 @@ static void ForceFullUpdate(CServerSideClientBase *client) {
     client->m_nForceWaitForTick = -1;
 }
 
-// A pawn change mid-connection freezes the client for good (0 HP, blank portrait, can't move or look,
-// "Prediction time ... is less than sim time" spam) whenever the snapshot carrying the new m_hPawn goes out unreliably
-// (<= sv_max_unreliable_delta_size) and the next snapshot is built before the client's ack arrives: that snapshot is
-// delta'd from before the change and resends m_hPawn. client.dll's m_hPawn change callback has no old != new check, so
-// the resend makes it call ForceFullUpdate("pawn swapped"); the client then drops every delta and acks -1, and the
-// engine's UpdateAcknowledgedFramecount treats a -1 ack as "no change" and never sends the update. Matchmaking never
-// swaps a connected player's pawn, but changeteam from team select does (and so can plugins), and on maps where joining
-// a team reveals little (no vis, sparse layouts) the join snapshot is small enough to lose that race nearly every time.
-// Sending the full update from the same frame as the swap means the new pawn never arrives as a delta at all.
+// A new hero pawn mid-connection can freeze the client for good (0 HP, blank portrait, can't move or look,
+// "Prediction time ... is less than sim time" spam). client.dll's OnHeroPawnChanged calls ForceFullUpdate("pawn swapped")
+// whenever m_hHeroPawn arrives while the hero pawn it last tracked still exists, even if the value is the same. The
+// client then drops every delta until a full update comes, but the engine can miss the request (it treats the client's
+// -1 ack as "no change") and never send one. Sending the full update from the same frame as the swap means the new pawn
+// never arrives as a delta at all.
+//
+// Only m_hHeroPawn matters: the client never asks for a full update over m_hPawn. Every death swaps in an observer pawn
+// and then the same hero back, so neither needs one (#99 reports it breaking Street Brawl's item draft). Don't compare
+// teams instead: ChangeTeam moves the current pawn too, so a plugin's ChangeTeam + SelectHero, or TakeOverHero, looks
+// like a same-team swap, and TakeOverHero then freezes the client.
+static bool BringsNewHeroPawn(CCitadelPlayerController *controller, CBasePlayerPawn *pawn, CEntityHandle handle) {
+    // The game writes m_hHeroPawn after SetPawn, so a match means the player is getting their own hero back.
+    return handle.ToInt() != controller->m_hHeroPawn.Get().ToInt() && std::strcmp(pawn->GetClassname(), "observer") != 0;
+}
+
 void __fastcall Hook_CBasePlayerController_SetPawn(CBasePlayerController *thisptr, CBasePlayerPawn *pPawn, bool bRetainOldPawnTeam, bool bCopyMovementState, bool bAllowTeamMismatch, bool bPreserveMovementState) {
     const int oldPawn = thisptr->m_hPawn.Get().ToInt();
 
     g_CBasePlayerController_SetPawn.call<void>(thisptr, pPawn, bRetainOldPawnTeam, bCopyMovementState, bAllowTeamMismatch, bPreserveMovementState);
 
     const CEntityHandle newPawn = thisptr->m_hPawn.Get();
-    if (!newPawn.IsValid() || newPawn.ToInt() == oldPawn || !g_pNetworkServerService)
+    if (!pPawn || !newPawn.IsValid() || newPawn.ToInt() == oldPawn || !g_pNetworkServerService)
+        return;
+
+    if (!BringsNewHeroPawn(static_cast<CCitadelPlayerController *>(thisptr), pPawn, newPawn))
         return;
 
     auto *server = g_pNetworkServerService->GetIGameServer();
@@ -55,7 +66,7 @@ void __fastcall Hook_CBasePlayerController_SetPawn(CBasePlayerController *thispt
         return;
 
     ForceFullUpdate(client);
-    g_Log->Debug("Pawn changed for slot {}; forcing a full update", client->GetPlayerSlot().Get());
+    g_Log->Debug("New hero pawn for slot {}; forcing a full update", client->GetPlayerSlot().Get());
 }
 
 } // namespace hooks
