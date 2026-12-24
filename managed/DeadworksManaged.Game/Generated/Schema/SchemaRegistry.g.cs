@@ -675,6 +675,7 @@ public static partial class SchemaRegistry {
 		classes["CCitadel_Item_GingerbreadMan"] = static () => new Schema.CCitadel_Item_GingerbreadMan();
 		classes["CCitadel_Item_GooseEgg"] = static () => new Schema.CCitadel_Item_GooseEgg();
 		classes["CCitadel_Item_GuardianWard"] = static () => new Schema.CCitadel_Item_GuardianWard();
+		classes["CCitadel_Item_HandWarmers"] = static () => new Schema.CCitadel_Item_HandWarmers();
 		classes["CCitadel_Item_HealthRegenAura"] = static () => new Schema.CCitadel_Item_HealthRegenAura();
 		classes["CCitadel_Item_HomeForChristmas"] = static () => new Schema.CCitadel_Item_HomeForChristmas();
 		classes["CCitadel_Item_IcicleDrop"] = static () => new Schema.CCitadel_Item_IcicleDrop();
@@ -2506,6 +2507,7 @@ public static partial class SchemaRegistry {
 		designerNames["upgrade_greater_withering_whip"] = static () => new Schema.CItem_GreaterWitheringWhip();
 		designerNames["upgrade_grit"] = static () => new Schema.CCitadel_ArmorUpgrade_Grit();
 		designerNames["upgrade_guardian_ward"] = static () => new Schema.CCitadel_Item_GuardianWard();
+		designerNames["upgrade_hand_warmers"] = static () => new Schema.CCitadel_Item_HandWarmers();
 		designerNames["upgrade_haunting_scream"] = static () => new Schema.CItemHauntingScream();
 		designerNames["upgrade_headshot_damage"] = static () => new Schema.CCitadel_WeaponUpgrade_HeadshotDamage();
 		designerNames["upgrade_healonlevel"] = static () => new Schema.CCitadel_ArmorUpgrade_HealOnLevel();

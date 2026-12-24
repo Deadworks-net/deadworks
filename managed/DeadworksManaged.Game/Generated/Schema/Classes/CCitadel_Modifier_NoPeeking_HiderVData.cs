@@ -73,6 +73,10 @@ public static partial class Schema {
 		/// <summary><c>float32</c>.</summary>
 		public float m_flTakenPresentRemoveDelay { get => Get<float>(__m_flTakenPresentRemoveDelay); set => Set(__m_flTakenPresentRemoveDelay, value); }
 
+		private static readonly SchemaField __m_flTunnelEntranceDistance = new("CCitadel_Modifier_NoPeeking_HiderVData", "m_flTunnelEntranceDistance");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flTunnelEntranceDistance { get => Get<float>(__m_flTunnelEntranceDistance); set => Set(__m_flTunnelEntranceDistance, value); }
+
 		private static readonly SchemaField __m_flZoneNavSearchDistance = new("CCitadel_Modifier_NoPeeking_HiderVData", "m_flZoneNavSearchDistance");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flZoneNavSearchDistance { get => Get<float>(__m_flZoneNavSearchDistance); set => Set(__m_flZoneNavSearchDistance, value); }

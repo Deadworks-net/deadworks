@@ -13,10 +13,6 @@ public static partial class Schema {
 		static CCitadel_Modifier_Nutcracker_Proc ISchemaClass<CCitadel_Modifier_Nutcracker_Proc>.New() => new();
 		static string ISchemaClass<CCitadel_Modifier_Nutcracker_Proc>.NativeName => "CCitadel_Modifier_Nutcracker_Proc";
 
-		private static readonly SchemaField __m_vecTargetsHitThisCast = new("CCitadel_Modifier_Nutcracker_Proc", "m_vecTargetsHitThisCast");
-		/// <summary><c>CUtlVector&lt;CHandle&lt;CBaseEntity&gt;&gt;</c>.</summary>
-		public SchemaHandleList<CBaseEntity> m_vecTargetsHitThisCast => new(this, __m_vecTargetsHitThisCast, ListStorage.Vector);
-
 		/// <summary>The data entry this was created from, as <see cref="CCitadel_Modifier_Nutcracker_ProcVData"/>, or null if it has none.</summary>
 		public new CCitadel_Modifier_Nutcracker_ProcVData? VData => ModifierData<CCitadel_Modifier_Nutcracker_ProcVData>();
 	}
