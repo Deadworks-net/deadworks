@@ -243,6 +243,9 @@ struct NativeCallbacks {
     uint8_t(__cdecl *AnimGraphClearOverride)(void *instance, int32_t index);
     void(__cdecl *AnimGraphForget)(void *instance);
     int32_t(__cdecl *AnimGraphGetKnownValues)(void *instance, int32_t index, const char **out, int32_t max);
+    // On the pawn's modifier_christmas_broker. Both return 0 if the game has no Broker.
+    uint8_t(__cdecl *BrokerOffer)(void *modifier, uint8_t tier);
+    uint8_t(__cdecl *BrokerSkip)(void *modifier);
 };
 
 void PopulateNativeCallbacks(NativeCallbacks &callbacks);

@@ -5,6 +5,7 @@ using Google.Protobuf;
 using DeadworksManaged.Api;
 using DeadworksManaged.Api.UI;
 using DeadworksManaged.Api.Utils;
+using DeadworksManaged.Game;
 
 namespace DeadworksManaged;
 
@@ -354,6 +355,7 @@ internal static partial class PluginLoader
 
         // Stop the plugin's zones before OnUnload, like its timers below.
         ZoneRegistry.RemoveOwnedBy(entry.Context);
+        ItemOffer.RemoveOwnedBy(entry.Context);
         AnimOverrides.RemoveOwnedBy(entry.Context);
         CommandConverters.RemoveOwnedBy(entry.Context);
 
@@ -580,6 +582,7 @@ internal static partial class PluginLoader
         UI.Tick();
         if (simulating)
             ZoneRegistry.Tick();
+        ItemOffer.Tick();
         ContentAddonManager.Tick();
         DispatchToPlugins(p => p.OnGameFrame(simulating, firstTick, lastTick), nameof(IDeadworksPlugin.OnGameFrame));
     }
@@ -713,6 +716,7 @@ internal static partial class PluginLoader
         TimerRegistry.Clear();
         TimerEngine.Reset();
         ZoneRegistry.Clear();
+        ItemOffer.Clear();
         AnimOverrides.RemoveAll();
 
         foreach (var entry in entries)

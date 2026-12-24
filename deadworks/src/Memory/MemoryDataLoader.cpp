@@ -31,7 +31,7 @@ std::expected<void, std::string> MemoryDataLoader::Load(std::string_view configP
             const auto scanResult = Scanner::FindFirst(module.GetSectionMemory(".text"), Scanner::ParseSignature(pattern).value());
             if (scanResult.has_value()) {
                 m_resolved[key] = *scanResult;
-            } else {
+            } else if (!value.value("optional", false)) {
                 // Keep going: after a game update the whole list is what is wanted, not the first.
                 m_missing.push_back(key);
             }

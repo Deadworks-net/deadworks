@@ -195,4 +195,6 @@ internal struct NativeCallbacks
 	public nint AnimGraphClearOverride;
 	public nint AnimGraphForget;
 	public nint AnimGraphGetKnownValues;
+	public nint BrokerOffer;
+	public nint BrokerSkip;
 }

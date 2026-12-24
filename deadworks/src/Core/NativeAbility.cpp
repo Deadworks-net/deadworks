@@ -356,6 +356,23 @@ static uint8_t __cdecl NativeSellItem(void *pawn, const char *itemName, uint8_t 
     return static_cast<CCitadelPlayerPawn *>(pawn)->SellItem(itemName, bFullRefund, bForceSellPrice);
 }
 
+// What citadel_christmas_broker_offer uses. A restock doesn't replace this kind.
+static constexpr int32_t kBrokerOfferKindCheat = 3;
+
+static uint8_t __cdecl NativeBrokerOffer(void *modifier, uint8_t tier) {
+    static const auto fn = MemoryDataLoader::Get().GetOffset("CCitadel_Modifier_ChristmasBroker::Offer");
+    if (!modifier || !fn) return 0;
+    reinterpret_cast<void(__fastcall *)(void *, uint8_t, int32_t)>(*fn)(modifier, tier, kBrokerOfferKindCheat);
+    return 1;
+}
+
+static uint8_t __cdecl NativeBrokerSkip(void *modifier) {
+    static const auto fn = MemoryDataLoader::Get().GetOffset("CCitadel_Modifier_ChristmasBroker::Skip");
+    if (!modifier || !fn) return 0;
+    reinterpret_cast<void(__fastcall *)(void *)>(*fn)(modifier);
+    return 1;
+}
+
 // ---------------------------------------------------------------------------
 // Item imbuement
 //
@@ -557,6 +574,8 @@ void deadworks::PopulateAbilityNatives(NativeCallbacks &cb) {
     cb.AddAbility = &NativeAddAbility;
     cb.AddItem = &NativeAddItem;
     cb.SellItem = &NativeSellItem;
+    cb.BrokerOffer = &NativeBrokerOffer;
+    cb.BrokerSkip = &NativeBrokerSkip;
     cb.GetItemImbueEffects = &NativeGetItemImbueEffects;
     cb.CanImbueAbility = &NativeCanImbueAbility;
     cb.ImbueAbility = &NativeImbueAbility;

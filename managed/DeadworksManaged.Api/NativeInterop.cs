@@ -210,4 +210,6 @@ internal static unsafe class NativeInterop
 	public static delegate* unmanaged[Cdecl]<void*, int, byte> AnimGraphClearOverride => (delegate* unmanaged[Cdecl]<void*, int, byte>)_cb.AnimGraphClearOverride;
 	public static delegate* unmanaged[Cdecl]<void*, void> AnimGraphForget => (delegate* unmanaged[Cdecl]<void*, void>)_cb.AnimGraphForget;
 	public static delegate* unmanaged[Cdecl]<void*, int, byte**, int, int> AnimGraphGetKnownValues => (delegate* unmanaged[Cdecl]<void*, int, byte**, int, int>)_cb.AnimGraphGetKnownValues;
+	public static delegate* unmanaged[Cdecl]<void*, byte, byte> BrokerOffer => (delegate* unmanaged[Cdecl]<void*, byte, byte>)_cb.BrokerOffer;
+	public static delegate* unmanaged[Cdecl]<void*, byte> BrokerSkip => (delegate* unmanaged[Cdecl]<void*, byte>)_cb.BrokerSkip;
 }

@@ -72,6 +72,7 @@ ConCommands.changelevel("dl_midtown");
 | `AbilityProperties`, `VData.Property(name)` | Every ability property name, and a property's base value as a number. |
 | `GameTime`, `Transform`, `Matrix3x4`, `ResourceHandle` | The game's `GameTime_t`, `CTransform`, `matrix3x4_t` and `CStrongHandle` as values. |
 | `GameBuild` | The build the assembly was generated from. |
+| `pawn.OfferItems(...)` | Lets a player choose one of up to three items in the Christmas Broker's menu. |
 
 ## How it behaves
 
