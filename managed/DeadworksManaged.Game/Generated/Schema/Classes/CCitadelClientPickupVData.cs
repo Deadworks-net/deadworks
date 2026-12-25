@@ -25,9 +25,17 @@ public static partial class Schema {
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Overhead effect played on the owner after collecting, showing the pickup model like permanent buff pickups do.</summary>
 		public string m_GainedParticle => GetBufferString(__m_GainedParticle);
 
+		private static readonly SchemaField __m_HoverColor = new("CCitadelClientPickupVData", "m_HoverColor");
+		/// <summary><c>Color</c>. Sent to the hover particle on CP60, like regular pickups' m_Color.</summary>
+		public Color32 m_HoverColor { get => Get<Color32>(__m_HoverColor); set => Set(__m_HoverColor, value); }
+
 		private static readonly SchemaField __m_HoverParticle = new("CCitadelClientPickupVData", "m_HoverParticle");
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
 		public string m_HoverParticle => GetBufferString(__m_HoverParticle);
+
+		private static readonly SchemaField __m_LandParticle = new("CCitadelClientPickupVData", "m_LandParticle");
+		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Played at the entity when the pickup lands on it.</summary>
+		public string m_LandParticle => GetBufferString(__m_LandParticle);
 
 		private static readonly SchemaField __m_Model = new("CCitadelClientPickupVData", "m_Model");
 		/// <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeCModel&gt;&gt;</c>.</summary>
@@ -41,13 +49,29 @@ public static partial class Schema {
 		/// <summary><c>float32</c>. Bobs per second while hovering.</summary>
 		public float m_flBobFrequency { get => Get<float>(__m_flBobFrequency); set => Set(__m_flBobFrequency, value); }
 
+		private static readonly SchemaField __m_flFlyArcHeight = new("CCitadelClientPickupVData", "m_flFlyArcHeight");
+		/// <summary><c>float32</c>. How far above the higher end of the flight the arc peaks.</summary>
+		public float m_flFlyArcHeight { get => Get<float>(__m_flFlyArcHeight); set => Set(__m_flFlyArcHeight, value); }
+
+		private static readonly SchemaField __m_flFlyDuration = new("CCitadelClientPickupVData", "m_flFlyDuration");
+		/// <summary><c>float32</c>. Seconds the flight to the entity takes.</summary>
+		public float m_flFlyDuration { get => Get<float>(__m_flFlyDuration); set => Set(__m_flFlyDuration, value); }
+
 		private static readonly SchemaField __m_flHoverDuration = new("CCitadelClientPickupVData", "m_flHoverDuration");
 		/// <summary><c>float32</c>. Seconds the pickup hovers before vacuuming in.</summary>
 		public float m_flHoverDuration { get => Get<float>(__m_flHoverDuration); set => Set(__m_flHoverDuration, value); }
 
+		private static readonly SchemaField __m_flHoverHeight = new("CCitadelClientPickupVData", "m_flHoverHeight");
+		/// <summary><c>float32</c>. Units above its spawn point that the pickup hovers.</summary>
+		public float m_flHoverHeight { get => Get<float>(__m_flHoverHeight); set => Set(__m_flHoverHeight, value); }
+
 		private static readonly SchemaField __m_flModelScale = new("CCitadelClientPickupVData", "m_flModelScale");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flModelScale { get => Get<float>(__m_flModelScale); set => Set(__m_flModelScale, value); }
+
+		private static readonly SchemaField __m_flRiseTime = new("CCitadelClientPickupVData", "m_flRiseTime");
+		/// <summary><c>float32</c>. Seconds the pickup takes to rise from its spawn point up to m_flHoverHeight.</summary>
+		public float m_flRiseTime { get => Get<float>(__m_flRiseTime); set => Set(__m_flRiseTime, value); }
 
 		private static readonly SchemaField __m_flScaleInTime = new("CCitadelClientPickupVData", "m_flScaleInTime");
 		/// <summary><c>float32</c>. Seconds the pickup takes to scale up to full size after it spawns.</summary>
@@ -64,5 +88,13 @@ public static partial class Schema {
 		private static readonly SchemaField __m_strCollectSound = new("CCitadelClientPickupVData", "m_strCollectSound");
 		/// <summary><c>CSoundEventName</c>. Played to the owner when the pickup finishes vacuuming into them.</summary>
 		public string m_strCollectSound => GetBufferString(__m_strCollectSound);
+
+		private static readonly SchemaField __m_strFlyToEntityName = new("CCitadelClientPickupVData", "m_strFlyToEntityName");
+		/// <summary><c>CUtlString</c>. If set and found, the pickup flies here after hovering instead of into the player. That entity is hidden for the owner until the pickup lands, then shown.</summary>
+		public string m_strFlyToEntityName => GetString(__m_strFlyToEntityName);
+
+		private static readonly SchemaField __m_strLandSound = new("CCitadelClientPickupVData", "m_strLandSound");
+		/// <summary><c>CSoundEventName</c>. Played at the entity when the pickup lands on it.</summary>
+		public string m_strLandSound => GetBufferString(__m_strLandSound);
 	}
 }

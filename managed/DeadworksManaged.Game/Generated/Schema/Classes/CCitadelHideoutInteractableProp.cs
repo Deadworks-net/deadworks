@@ -42,6 +42,10 @@ public static partial class Schema {
 		/// <summary><c>EHideoutButtonAction</c>. Networked: a write is sent to clients.</summary>
 		public EHideoutButtonAction m_eHideoutAction { get => Get<EHideoutButtonAction>(__m_eHideoutAction); set => Set(__m_eHideoutAction, value); }
 
+		private static readonly SchemaField __m_eInteractMusic = new("CCitadelHideoutInteractableProp", "m_eInteractMusic");
+		/// <summary><c>EHideoutButtonMusic</c>. Networked: a write is sent to clients.</summary>
+		public EHideoutButtonMusic m_eInteractMusic { get => Get<EHideoutButtonMusic>(__m_eInteractMusic); set => Set(__m_eInteractMusic, value); }
+
 		private static readonly SchemaField __m_eInteractStyle = new("CCitadelHideoutInteractableProp", "m_eInteractStyle");
 		/// <summary><c>EHideoutButtonInteractStyle</c>. Networked: a write is sent to clients.</summary>
 		public EHideoutButtonInteractStyle m_eInteractStyle { get => Get<EHideoutButtonInteractStyle>(__m_eInteractStyle); set => Set(__m_eInteractStyle, value); }
@@ -73,6 +77,14 @@ public static partial class Schema {
 		private static readonly SchemaField __m_strOpacityCurveString = new("CCitadelHideoutInteractableProp", "m_strOpacityCurveString");
 		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
 		public string m_strOpacityCurveString => GetString(__m_strOpacityCurveString);
+
+		private static readonly SchemaField __m_strPositionFieldName = new("CCitadelHideoutInteractableProp", "m_strPositionFieldName");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strPositionFieldName => GetString(__m_strPositionFieldName);
+
+		private static readonly SchemaField __m_strPositionStackName = new("CCitadelHideoutInteractableProp", "m_strPositionStackName");
+		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
+		public string m_strPositionStackName => GetString(__m_strPositionStackName);
 
 		private static readonly SchemaField __m_strWorldPanelEntity = new("CCitadelHideoutInteractableProp", "m_strWorldPanelEntity");
 		/// <summary><c>CUtlString</c>. Networked: a write is sent to clients.</summary>
