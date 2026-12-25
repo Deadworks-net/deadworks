@@ -23,10 +23,16 @@ public static partial class Keys {
 		public float? interact_distance { get => GetValue<float>("interact_distance"); set => SetKey("interact_distance", value); }
 		/// <summary><c>utlstring</c> key <c>interact_loc_string</c>, read into <c>CCitadelHideoutInteractableProp.m_strInteractLocString</c>.</summary>
 		public string? interact_loc_string { get => GetText("interact_loc_string"); set => SetKey("interact_loc_string", value); }
+		/// <summary><c>int32</c> key <c>interact_music</c>, read into <c>CCitadelHideoutInteractableProp.m_eInteractMusic</c>.</summary>
+		public Schema.EHideoutButtonMusic? interact_music { get => GetValue<Schema.EHideoutButtonMusic>("interact_music"); set => SetKey("interact_music", value); }
 		/// <summary><c>utlstring</c> key <c>interact_particle</c>, read into <c>CCitadelHideoutInteractableProp.m_strInteractParticle</c>.</summary>
 		public string? interact_particle { get => GetText("interact_particle"); set => SetKey("interact_particle", value); }
 		/// <summary><c>int32</c> key <c>interact_style</c>, read into <c>CCitadelHideoutInteractableProp.m_eInteractStyle</c>.</summary>
 		public Schema.EHideoutButtonInteractStyle? interact_style { get => GetValue<Schema.EHideoutButtonInteractStyle>("interact_style"); set => SetKey("interact_style", value); }
+		/// <summary><c>utlstring</c> key <c>position_field_name</c>, read into <c>CCitadelHideoutInteractableProp.m_strPositionFieldName</c>.</summary>
+		public string? position_field_name { get => GetText("position_field_name"); set => SetKey("position_field_name", value); }
+		/// <summary><c>utlstring</c> key <c>position_stack_name</c>, read into <c>CCitadelHideoutInteractableProp.m_strPositionStackName</c>.</summary>
+		public string? position_stack_name { get => GetText("position_stack_name"); set => SetKey("position_stack_name", value); }
 		/// <summary><c>utlstring</c> key <c>world_panel</c>, read into <c>CCitadelHideoutInteractableProp.m_strWorldPanelEntity</c>.</summary>
 		public string? world_panel { get => GetText("world_panel"); set => SetKey("world_panel", value); }
 		/// <summary><c>utlstring</c> key <c>world_panel_opacity_curve</c>, read into <c>CCitadelHideoutInteractableProp.m_strOpacityCurveString</c>.</summary>

@@ -884,7 +884,7 @@ public static class ConVars {
 	public static readonly GameConVar<float> citadel_catapult_on_damage_disable_time = new("citadel_catapult_on_damage_disable_time");
 	/// <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_check_walk_on_skyclip = new("citadel_check_walk_on_skyclip");
-	/// <summary>Is the Christmas broker enabled?. Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+	/// <summary>Is the Christmas broker enabled?. Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_christmas_broker_enabled = new("citadel_christmas_broker_enabled");
 	/// <summary>Give players a new broker offer every visit (normally one per stock tier). Default <c>False</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_christmas_broker_unlimited_offers = new("citadel_christmas_broker_unlimited_offers");
@@ -1210,6 +1210,8 @@ public static class ConVars {
 	public static readonly GameConVar<int> citadel_hideout_camera_level_enter = new("citadel_hideout_camera_level_enter");
 	/// <summary>Number of individual dolly steps the mouse wheel zoom has while in the hideout. Default <c>16</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<int> citadel_hideout_camera_level_max = new("citadel_hideout_camera_level_max");
+	/// <summary>Draw where modifier_citadel_hideout_look_at props are looking. Default <c>False</c>. Flags: developmentonly, gamedll.</summary>
+	public static readonly GameConVar<bool> citadel_hideout_look_at_debug = new("citadel_hideout_look_at_debug");
 	/// <summary>Cheat to make that map pretend its the hideout. Default <c>False</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
 	public static readonly GameConVar<bool> citadel_hideout_map_enabled = new("citadel_hideout_map_enabled");
 	/// <summary>Default <c>False</c>. Flags: developmentonly, gamedll.</summary>

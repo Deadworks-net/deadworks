@@ -17,6 +17,10 @@ public static partial class Schema {
 		/// <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
 		public CCitadelModifierVData? m_InteractModifier => EmbeddedSubclass<CCitadelModifierVData>(__m_InteractModifier);
 
+		private static readonly SchemaField __m_bInteractModifierOnParent = new("CCitadelHideoutInteractableModifierVData", "m_bInteractModifierOnParent");
+		/// <summary><c>bool</c>. Apply the interact modifier to the prop instead of the player. Interaction is disabled while the prop still has it.</summary>
+		public bool m_bInteractModifierOnParent { get => Get<bool>(__m_bInteractModifierOnParent); set => Set(__m_bInteractModifierOnParent, value); }
+
 		private static readonly SchemaField __m_flInteractDistance = new("CCitadelHideoutInteractableModifierVData", "m_flInteractDistance");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flInteractDistance { get => Get<float>(__m_flInteractDistance); set => Set(__m_flInteractDistance, value); }
