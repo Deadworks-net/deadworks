@@ -157,6 +157,14 @@ public static partial class Schema {
 		/// <summary><c>EModTier_t</c>.</summary>
 		public EModTier_t m_eChristmasBrokerPickAnnouncementMinTier { get => Get<EModTier_t>(__m_eChristmasBrokerPickAnnouncementMinTier); set => Set(__m_eChristmasBrokerPickAnnouncementMinTier, value); }
 
+		private static readonly SchemaField __m_flChristmasBrokerClosedAnnouncementDuration = new("CitadelGenericData_t", "m_flChristmasBrokerClosedAnnouncementDuration");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerClosedAnnouncementDuration { get => Get<float>(__m_flChristmasBrokerClosedAnnouncementDuration); set => Set(__m_flChristmasBrokerClosedAnnouncementDuration, value); }
+
+		private static readonly SchemaField __m_flChristmasBrokerClosedAnnouncementMinutes = new("CitadelGenericData_t", "m_flChristmasBrokerClosedAnnouncementMinutes");
+		/// <summary><c>float32</c>.</summary>
+		public float m_flChristmasBrokerClosedAnnouncementMinutes { get => Get<float>(__m_flChristmasBrokerClosedAnnouncementMinutes); set => Set(__m_flChristmasBrokerClosedAnnouncementMinutes, value); }
+
 		private static readonly SchemaField __m_flChristmasBrokerShoppingProtectionDelay = new("CitadelGenericData_t", "m_flChristmasBrokerShoppingProtectionDelay");
 		/// <summary><c>float32</c>.</summary>
 		public float m_flChristmasBrokerShoppingProtectionDelay { get => Get<float>(__m_flChristmasBrokerShoppingProtectionDelay); set => Set(__m_flChristmasBrokerShoppingProtectionDelay, value); }
@@ -240,6 +248,10 @@ public static partial class Schema {
 		private static readonly SchemaField __m_nItemPricePerTier = new("CitadelGenericData_t", "m_nItemPricePerTier");
 		/// <summary><c>int32[6]</c>.</summary>
 		public SchemaValueList<int> m_nItemPricePerTier => new(this, __m_nItemPricePerTier, 6);
+
+		private static readonly SchemaField __m_strChristmasBrokerClosedAnnouncementEndDate = new("CitadelGenericData_t", "m_strChristmasBrokerClosedAnnouncementEndDate");
+		/// <summary><c>CUtlString</c>.</summary>
+		public string m_strChristmasBrokerClosedAnnouncementEndDate => GetString(__m_strChristmasBrokerClosedAnnouncementEndDate);
 
 		private static readonly SchemaField __m_strExitCombatSound = new("CitadelGenericData_t", "m_strExitCombatSound");
 		/// <summary><c>CSoundEventName</c>.</summary>

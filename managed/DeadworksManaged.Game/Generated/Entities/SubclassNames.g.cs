@@ -350,6 +350,8 @@ public static class SubclassNames {
 	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string new_years_fireworks_random_hideout_80 = "new_years_fireworks_random_hideout_80";
 	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
+	public const string new_years_fireworks_random_hideout_85 = "new_years_fireworks_random_hideout_85";
+	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string new_years_fireworks_random_hideout_finale = "new_years_fireworks_random_hideout_finale";
 	/// <summary>A <c>citadel_new_years_fireworks</c>, from <c>scripts/misc.vdata</c>.</summary>
 	public const string new_years_fireworks_random_sphere_burst = "new_years_fireworks_random_sphere_burst";

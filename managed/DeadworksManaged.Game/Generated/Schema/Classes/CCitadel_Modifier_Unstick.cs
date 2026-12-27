@@ -13,6 +13,10 @@ public static partial class Schema {
 		static CCitadel_Modifier_Unstick ISchemaClass<CCitadel_Modifier_Unstick>.New() => new();
 		static string ISchemaClass<CCitadel_Modifier_Unstick>.NativeName => "CCitadel_Modifier_Unstick";
 
+		private static readonly SchemaField __m_bSuccess = new("CCitadel_Modifier_Unstick", "m_bSuccess");
+		/// <summary><c>bool</c>.</summary>
+		public bool m_bSuccess { get => Get<bool>(__m_bSuccess); set => Set(__m_bSuccess, value); }
+
 		private static readonly SchemaField __m_vStartPos = new("CCitadel_Modifier_Unstick", "m_vStartPos");
 		/// <summary><c>VectorWS</c>.</summary>
 		public Vector3 m_vStartPos { get => Get<Vector3>(__m_vStartPos); set => Set(__m_vStartPos, value); }

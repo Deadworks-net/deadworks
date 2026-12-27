@@ -1898,6 +1898,8 @@ public static class ModifierNames {
 	public const string modifier_citadel_hideout_intro = "modifier_citadel_hideout_intro";
 	/// <summary>Class <c>modifier_citadel_hideout_intro_exit</c>.</summary>
 	public const string modifier_citadel_hideout_intro_exit = "modifier_citadel_hideout_intro_exit";
+	/// <summary>Class <c>modifier_citadel_hideout_look_at</c>.</summary>
+	public const string modifier_citadel_hideout_look_at = "modifier_citadel_hideout_look_at";
 	/// <summary>Class <c>modifier_citadel_idol_return</c>.</summary>
 	public const string modifier_citadel_idol_return = "modifier_citadel_idol_return";
 	/// <summary>Class <c>modifier_citadel_idol_walkback</c>.</summary>
@@ -1978,8 +1980,16 @@ public static class ModifierNames {
 	public const string modifier_hero_upgrade_bonuses = "modifier_hero_upgrade_bonuses";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string modifier_hide_health = "modifier_hide_health";
+	/// <summary>Class <c>modifier_hideout_interactable</c>.</summary>
+	public const string modifier_hideout_music_box_interact = "modifier_hideout_music_box_interact";
+	/// <summary>Class <c>modifier_citadel_hideout_play_sequence</c>.</summary>
+	public const string modifier_hideout_music_box_interact__modifier_hideout_music_box_playing = "modifier_hideout_music_box_interact/modifier_hideout_music_box_playing";
 	/// <summary>Class <c>modifier_base</c>.</summary>
 	public const string modifier_hideout_snow_run = "modifier_hideout_snow_run";
+	/// <summary>Class <c>modifier_hideout_interactable</c>.</summary>
+	public const string modifier_hideout_spiked_eggnog_interact = "modifier_hideout_spiked_eggnog_interact";
+	/// <summary>Class <c>modifier_base</c>.</summary>
+	public const string modifier_hideout_spiked_eggnog_interact__modifier_hideout_spiked_eggnog_buff = "modifier_hideout_spiked_eggnog_interact/modifier_hideout_spiked_eggnog_buff";
 	/// <summary>Class <c>modifier_base_aura</c>.</summary>
 	public const string modifier_idol_pickup_aura = "modifier_idol_pickup_aura";
 	/// <summary>Class <c>modifier_base</c>.</summary>
