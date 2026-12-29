@@ -1002,7 +1002,7 @@ async fn already_current(
 ) -> Result<bool, String> {
     let managed = state.entry(&item.kind, &item.filename);
     if keeps_local_map(&item.kind, dest, managed, hashes, progress).await? {
-        eprintln!("[content] Keeping the local map {}: the launcher didn't install it, or it changed since", item.filename);
+        eprintln!("[content] Keeping the local map {}: the launcher didn't install it, or Steam restored it since", item.filename);
         return Ok(true);
     }
     let local_len = std::fs::metadata(dest).ok().map(|m| m.len());
@@ -1024,8 +1024,8 @@ async fn already_current(
 }
 
 /// Whether a map at `dest` stays as it is, whatever a server wants: the launcher didn't put it there (a stock
-/// map, one the player installed) or it changed since (a stock map Steam restored over ours). Installing and
-/// deciding whether the API's record can stand in for a server both go by this.
+/// map, one the player installed), or it is a stock map Steam restored over ours. Installing and deciding
+/// whether the API's record can stand in for a server both go by this.
 async fn keeps_local_map(
     kind: &str,
     dest: &Path,
@@ -1039,19 +1039,25 @@ async fn keeps_local_map(
     let Some(len) = std::fs::metadata(dest).ok().map(|m| m.len()) else {
         return Ok(false);
     };
-    let local_sha = match managed.and_then(|e| e.sha256.as_ref()) {
-        Some(_) => local_sha256(hashes, dest, progress, len).await?,
-        None => None,
-    };
-    Ok(!installed_by_launcher(managed, local_sha.as_deref()))
+    let Some(entry) = managed else { return Ok(true) };
+    let name = dest.file_stem().and_then(|n| n.to_str()).unwrap_or_default();
+    if !is_stock_map(name) {
+        return Ok(false);
+    }
+    // Launchers used to overwrite stock maps, so an entry for one may describe a file Steam has since put back.
+    // It is only ours while it has the hash we recorded; launchers before 0.6.0 recorded none.
+    let Some(recorded) = entry.sha256.as_deref() else { return Ok(true) };
+    let local = local_sha256(hashes, dest, progress, len).await?;
+    Ok(!local.is_some_and(|sha| sha.eq_ignore_ascii_case(recorded)))
 }
 
-/// Whether the launcher may treat a file on disk as its own: it recorded installing it, and the file still
-/// has the hash it recorded. An entry without a hash, from a launcher before 0.6.0, proves nothing: those
-/// launchers also overwrote stock maps, so the entry may well name one that Steam has since put back.
-fn installed_by_launcher(managed: Option<&VersionEntry>, local_sha: Option<&str>) -> bool {
-    let recorded = managed.and_then(|e| e.sha256.as_deref());
-    recorded.is_some_and(|recorded| local_sha.is_some_and(|sha| sha.eq_ignore_ascii_case(recorded)))
+/// The map names Valve ships or has shipped, as reserved by the Deadworks API (schema.sql in deadworks-api).
+const STOCK_MAPS: [&str; 8] = [
+    "1v1_test", "dl_hideout", "dl_midtown", "dl_streets", "hero_testing", "new_player_basics", "start", "street_test",
+];
+
+fn is_stock_map(name: &str) -> bool {
+    STOCK_MAPS.iter().any(|stock| stock.eq_ignore_ascii_case(name))
 }
 
 /// What progress events call an item.
@@ -1598,19 +1604,6 @@ mod tests {
         assert_eq!(error_code(&err), 1);
     }
 
-    #[test]
-    fn only_a_map_the_launcher_wrote_and_nobody_changed_is_its_own() {
-        let entry = |sha: Option<&str>| VersionEntry { kind: "map".into(), sha256: sha.map(String::from), ..Default::default() };
-        // Not recorded: a stock map or the player's own.
-        assert!(!installed_by_launcher(None, None));
-        // Recorded by a launcher before 0.6.0, which kept no hash and also overwrote stock maps: not proof.
-        assert!(!installed_by_launcher(Some(&entry(None)), None));
-        // Recorded with a hash: the file must still have it.
-        assert!(installed_by_launcher(Some(&entry(Some("ABC123"))), Some("abc123")));
-        assert!(!installed_by_launcher(Some(&entry(Some("abc123"))), Some("def456")));
-        assert!(!installed_by_launcher(Some(&entry(Some("abc123"))), None));
-    }
-
     /// The server's item has no hash (everything from the API today) and a newer version than ours.
     #[test]
     fn a_map_the_launcher_did_not_write_is_kept_without_a_hash() {
@@ -1636,6 +1629,19 @@ mod tests {
         let mut hashless = VersionsState::default();
         hashless.record("dl_midtown", VersionEntry { kind: "map".into(), version: 3, sha256: None });
         assert!(current(&hashless));
+        // A custom map the launcher recorded still updates, with no hash or a different one.
+        let custom_dest = dir.join("ware_arena.vpk");
+        std::fs::write(&custom_dest, b"old build").unwrap();
+        let mut custom = item("ware_arena", "map");
+        custom.version = 7;
+        for sha256 in [None, Some("00".repeat(32))] {
+            let mut state = VersionsState::default();
+            state.record("ware_arena", VersionEntry { kind: "map".into(), version: 3, sha256 });
+            assert!(!tauri::async_runtime::block_on(already_current(&custom, &custom_dest, &state, &hashes, &progress)).unwrap());
+        }
+        // One the player put there does not.
+        let none = VersionsState::default();
+        assert!(tauri::async_runtime::block_on(already_current(&custom, &custom_dest, &none, &hashes, &progress)).unwrap());
         // Ours and unchanged: the newer version is fetched.
         let sha = verify::sha256_file(&dest).unwrap();
         let mut ours = VersionsState::default();
@@ -1688,8 +1694,8 @@ mod tests {
         let ours = verify::sha256_file(&maps.join("ware_arena.vpk")).unwrap();
         state.record("ware_arena", VersionEntry { kind: "map".into(), sha256: Some(ours), ..Default::default() });
         // Recorded from an earlier install, but the file on disk is no longer what the launcher wrote.
-        std::fs::write(maps.join("restored.vpk"), b"stock again").unwrap();
-        state.record("restored", VersionEntry { kind: "map".into(), sha256: Some("00".repeat(32)), ..Default::default() });
+        std::fs::write(maps.join("hero_testing.vpk"), b"stock again").unwrap();
+        state.record("hero_testing", VersionEntry { kind: "map".into(), sha256: Some("00".repeat(32)), ..Default::default() });
 
         let hashes = Arc::new(Mutex::new(HashCache::load(&game_dir)));
         let covers = |api: &[ManifestItem], advertised: &[ManifestItem]| {
@@ -1706,7 +1712,7 @@ mod tests {
         // A map the launcher installed is fetched like any other content, so it must be named.
         assert!(!covers(&[], &[item("ware_arena", "map")]));
         // One that changed since is kept like a stock map, so it need not be.
-        assert!(covers(&[], &[item("restored", "map")]));
+        assert!(covers(&[], &[item("hero_testing", "map")]));
         assert!(covers(&[item("ware_arena", "map")], &[item("ware_arena", "map")]));
 
         std::fs::remove_dir_all(&game_dir).unwrap();
