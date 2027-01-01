@@ -29,9 +29,25 @@ public static partial class Schema {
 		/// <summary><c>CUtlString</c>. Name of particle control point config to use for the firework.</summary>
 		public string m_strPreviewParticleEffectConfig => GetString(__m_strPreviewParticleEffectConfig);
 
+		private static readonly SchemaField __m_unAudienceDurationSeconds = new("CCitadel_NewYears_FireworksVData", "m_unAudienceDurationSeconds");
+		/// <summary><c>uint32</c>.</summary>
+		public uint m_unAudienceDurationSeconds { get => Get<uint>(__m_unAudienceDurationSeconds); set => Set(__m_unAudienceDurationSeconds, value); }
+
 		private static readonly SchemaField __m_unShowDurationSeconds = new("CCitadel_NewYears_FireworksVData", "m_unShowDurationSeconds");
 		/// <summary><c>uint32</c>. How long the fireworks go for.</summary>
 		public uint m_unShowDurationSeconds { get => Get<uint>(__m_unShowDurationSeconds); set => Set(__m_unShowDurationSeconds, value); }
+
+		private static readonly SchemaField __m_vecAudienceEndInputs = new("CCitadel_NewYears_FireworksVData", "m_vecAudienceEndInputs");
+		/// <summary><c>CUtlVector&lt;CitadelFireworkAudienceInput_t&gt;</c>.</summary>
+		public SchemaObjectList<CitadelFireworkAudienceInput_t> m_vecAudienceEndInputs => new(this, __m_vecAudienceEndInputs, ListStorage.Vector);
+
+		private static readonly SchemaField __m_vecAudienceMembers = new("CCitadel_NewYears_FireworksVData", "m_vecAudienceMembers");
+		/// <summary><c>CUtlVector&lt;CitadelFireworkAudienceMember_t&gt;</c>.</summary>
+		public SchemaObjectList<CitadelFireworkAudienceMember_t> m_vecAudienceMembers => new(this, __m_vecAudienceMembers, ListStorage.Vector);
+
+		private static readonly SchemaField __m_vecAudienceStartInputs = new("CCitadel_NewYears_FireworksVData", "m_vecAudienceStartInputs");
+		/// <summary><c>CUtlVector&lt;CitadelFireworkAudienceInput_t&gt;</c>.</summary>
+		public SchemaObjectList<CitadelFireworkAudienceInput_t> m_vecAudienceStartInputs => new(this, __m_vecAudienceStartInputs, ListStorage.Vector);
 
 		private static readonly SchemaField __m_vecChoreography = new("CCitadel_NewYears_FireworksVData", "m_vecChoreography");
 		/// <summary><c>CUtlVector&lt;CitadelFireworkCue_t&gt;</c>.</summary>
